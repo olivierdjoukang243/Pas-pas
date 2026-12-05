@@ -556,7 +556,7 @@ function renderCompare() {
     ["Works offline", "PDFs and MP3s on any device", "Partly, in the app", "No"],
     ["Answer keys to keep", "For every exercise", "Instant grading, nothing to keep", "Depends on the tutor"],
     ["Talk with a teacher", `Optional live lessons, from ${price(byId("live-30"))}`, "Rarely", "Yes"],
-    ["Exam practice tests", "DELF A1 to B2 and all five TCF versions, timed like the real exam", "Rarely", "Depends on the tutor"],
+    ["Exam practice tests", "DELF A1 to B2, DALF C1 and C2, all five TCF versions and three TEF, timed like the real exam", "Rarely", "Depends on the tutor"],
     ["Try before you buy", "All of Module 1, free", "Free version or trial, then a subscription", "Sometimes a trial lesson"],
     ["Pay the way you're used to", "Card worldwide, plus local payment methods where you live", "Card or app store", "Varies"],
   ];
@@ -585,7 +585,7 @@ function formatHTML(x) {
 }
 
 function renderExams() {
-  $("#examSoon").innerHTML = EXAM_PACKS.map((p) => `<div class="pay-card exam-card" data-group="${p.level === "TCF" ? "tcf" : "delf"}">
+  $("#examSoon").innerHTML = EXAM_PACKS.map((p) => `<div class="pay-card exam-card" data-group="${p.level === "TCF" ? "tcf" : p.level === "TEF" ? "tef" : "delf"}">
     <span class="tag${isPre(p) ? " pre" : buyable(p) ? "" : " soon"}">${isPre(p) ? t("Pre-order", "Précommande") : buyable(p) ? p.level : waitTag(p)}</span>
     <h3>${p.exam}</h3>
     ${(examFormat(p.format) || {}).official ? `<p class="exam-official" lang="fr">${examFormat(p.format).official}</p>` : ""}
@@ -1264,7 +1264,7 @@ function openNext(id) {
   const p = byId(id);
   if (!p) return;
   if (p.kind === "exam") {
-    const tab = document.querySelector(`[data-exam-tab="${p.level === "TCF" ? "tcf" : "delf"}"]`);
+    const tab = document.querySelector(`[data-exam-tab="${p.level === "TCF" ? "tcf" : p.level === "TEF" ? "tef" : "delf"}"]`);
     if (tab) tab.click();
     return bringIntoView($("#exams"));
   }
@@ -1311,7 +1311,7 @@ function clampAll() {
 new MutationObserver(() => requestAnimationFrame(clampAll)).observe(document.body, { childList: true, subtree: true });
 clampAll();
 
-// Exam cards: DELF & DALF or TCF, one family at a time (every card stays on the page).
+// Exam cards: TCF, TEF or DELF & DALF, one family at a time (every card stays on the page).
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-exam-tab]");
   if (!t) return;

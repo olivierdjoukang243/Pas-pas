@@ -685,7 +685,7 @@ body { line-height: 1.65; }
 .exam-tabs { display: inline-flex; gap: .3rem; padding: .3rem; background: #fff; border: 1px solid var(--ligne); border-radius: 999px; margin: .5rem 0 1.5rem; }
 .exam-tabs button { border: 0; background: none; padding: .55em 1.3em; border-radius: 999px; font: 600 .95rem var(--sans); color: var(--bleu); cursor: pointer; }
 .exam-tabs button[aria-selected="true"] { background: var(--bleu); color: #fff; }
-#examSoon[data-show="delf"] .exam-card[data-group="tcf"], #examSoon[data-show="tcf"] .exam-card[data-group="delf"] { display: none; }
+#examSoon[data-show="delf"] .exam-card:not([data-group="delf"]), #examSoon[data-show="tcf"] .exam-card:not([data-group="tcf"]), #examSoon[data-show="tef"] .exam-card:not([data-group="tef"]) { display: none; }
 
 /* ====== Views: one part of the site at a time ====== */
 .view-off { display: none !important; }
@@ -902,7 +902,7 @@ body { font-size: 17px; }
 .exam-packs { font-size: .86rem; color: #4a4f5c; margin: .2em 0 .6em; }
 /* Choix de l'examen : deux grandes cartes, impossibles à manquer */
 .exam-choice-q { font: 700 clamp(1.15rem, 2.2vw, 1.4rem) var(--serif); color: var(--bleu); margin: 2.2rem 0 .8rem; }
-.exam-tabs.exam-choice { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; padding: 0; background: none; border: 0; border-radius: 0; margin: 0 0 1.8rem; max-width: 720px; }
+.exam-tabs.exam-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .9rem; padding: 0; background: none; border: 0; border-radius: 0; margin: 0 0 1.8rem; max-width: 1000px; }
 .exam-choice button { display: flex; flex-direction: column; align-items: flex-start; gap: .25em; text-align: left; padding: 1.1em 1.3em 1.1em 3.2em; position: relative;
   background: #fff; color: var(--bleu); border: 2px solid #d9dcea; border-radius: 16px; box-shadow: 0 4px 14px rgba(29,47,111,.08); transition: border-color .15s, box-shadow .15s, transform .15s; }
 .exam-choice button b { font: 700 1.25rem var(--serif); }
