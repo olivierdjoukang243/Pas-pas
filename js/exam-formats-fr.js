@@ -425,5 +425,173 @@ const EXAM_FORMATS_FR = {
    "pass": "Intégration, résidence et nationalité. Chaque épreuve donne un niveau du Cadre européen, jusqu’au B2",
    "source": "France Éducation international, page officielle du TCF IRN (relevée le 16/10/2026 : 25 + 25 questions, 20 et 35 min, EE 3 exercices 30 min, EO 3 exercices 10 min, 1 h 35) et épreuves d’exemple officielles (2022, 2023). Questions de A1 à B2 : choix de l’atelier"
   }
+ },
+ "tef": {
+  "tef-canada": {
+   "name": "TEF Canada et TEF Québec (TEFAQ)",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Compréhension orale",
+     "time": "40 min",
+     "marks": null,
+     "detail": "40 questions à choix multiple (4 choix), 8 sections, chaque document diffusé une seule fois ; questions de A1 à C2 dans nos sujets"
+    },
+    {
+     "name": "Compréhension écrite",
+     "time": "60 min",
+     "marks": null,
+     "detail": "40 questions à choix multiple (4 choix), 7 sections, retour possible sur ses réponses ; questions de A1 à C2 dans nos sujets"
+    },
+    {
+     "name": "Expression écrite",
+     "time": "60 min",
+     "marks": null,
+     "detail": "2 sections : écrire la suite d’un article (faits divers) (80 mots minimum, 25 minutes) ; exprimer son point de vue et le justifier (200 mots minimum, 35 minutes)"
+    },
+    {
+     "name": "Expression orale",
+     "time": "15 min",
+     "marks": null,
+     "detail": "2 sections : obtenir des informations (au téléphone, sur une annonce) (5 minutes) ; présenter un document et argumenter pour convaincre un(e) ami(e) (10 minutes), en face à face avec un examinateur"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "Pas de note de réussite : chaque épreuve donne un score de 0 à 699, un niveau du Cadre européen (A1 à C2) et, au TEF Canada, un niveau NCLC (1 à 12). Le TEF Québec a le même format ; chaque épreuve s’y passe indépendamment des autres. Toutes les épreuves du TEF Canada se passent le même jour",
+   "nclc": {
+    "source": "Le français des affaires, correspondance score TEF – niveau NCLC (TEF Canada)",
+    "levels": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10+"
+    ],
+    "rows": [
+     {
+      "name": "Compréhension orale",
+      "scores": [
+       "306–351",
+       "352–392",
+       "393–433",
+       "434–461",
+       "462–502",
+       "503–545",
+       "546–699"
+      ]
+     },
+     {
+      "name": "Compréhension écrite",
+      "scores": [
+       "306–351",
+       "352–392",
+       "393–433",
+       "434–461",
+       "462–502",
+       "503–545",
+       "546–699"
+      ]
+     },
+     {
+      "name": "Expression écrite",
+      "scores": [
+       "268–329",
+       "330–378",
+       "379–427",
+       "428–471",
+       "472–511",
+       "512–557",
+       "558–699"
+      ]
+     },
+     {
+      "name": "Expression orale",
+      "scores": [
+       "328–386",
+       "387–421",
+       "422–455",
+       "456–493",
+       "494–517",
+       "518–555",
+       "556–699"
+      ]
+     }
+    ],
+    "note": "Les quatre épreuves sur 699.",
+    "target": "Les programmes d’immigration qui évaluent le français demandent souvent le NCLC 7 dans les quatre compétences : un B2 solide, pas un B2 juste. Vérifiez les règles en vigueur auprès de l’autorité concernée."
+   }
+  },
+  "tef-etudes": {
+   "name": "TEF Études",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Compréhension orale",
+     "time": "40 min",
+     "marks": null,
+     "detail": "40 questions à choix multiple (4 choix), 8 sections, chaque document diffusé une seule fois ; questions de A1 à C2 dans nos sujets"
+    },
+    {
+     "name": "Compréhension écrite",
+     "time": "60 min",
+     "marks": null,
+     "detail": "40 questions à choix multiple (4 choix), 7 sections, retour possible sur ses réponses ; questions de A1 à C2 dans nos sujets"
+    },
+    {
+     "name": "Lexique et structure",
+     "time": "30 min",
+     "marks": null,
+     "detail": "40 questions à choix multiple (4 choix) : vocabulaire et structures grammaticales ; questions de A1 à C2 dans nos sujets"
+    },
+    {
+     "name": "Expression écrite",
+     "time": "60 min",
+     "marks": null,
+     "detail": "2 sections : écrire la suite d’un article (faits divers) (80 mots minimum, 25 minutes) ; exprimer son point de vue et le justifier (200 mots minimum, 35 minutes)"
+    },
+    {
+     "name": "Expression orale",
+     "time": "15 min",
+     "marks": null,
+     "detail": "2 sections : obtenir des informations (au téléphone, sur une annonce) (5 minutes) ; présenter un document et argumenter pour convaincre un(e) ami(e) (10 minutes), en face à face avec un examinateur (facultative)"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "Chaque épreuve donne un score de 0 à 699 et un niveau du Cadre européen. Pour une première année de licence en France (DAP), il faut au moins 400/699 aux quatre épreuves écrites ; l’expression orale y est facultative"
+  },
+  "tef-irn": {
+   "name": "TEF IRN",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Compréhension orale",
+     "time": "20 min",
+     "marks": null,
+     "detail": "20 questions à choix multiple (4 choix) en 2 parties, chaque document diffusé une seule fois ; questions de A1 à B2 dans nos sujets"
+    },
+    {
+     "name": "Compréhension écrite",
+     "time": "30 min",
+     "marks": null,
+     "detail": "20 questions à choix multiple (4 choix) en 2 parties, retour possible sur ses réponses ; questions de A1 à B2 dans nos sujets"
+    },
+    {
+     "name": "Expression écrite",
+     "time": "30 min",
+     "marks": null,
+     "detail": "2 sections : rédiger un message pour prendre des nouvelles d’un(e) ami(e) (40 mots minimum, 10 minutes conseillées) ; exposer ses motivations pour convaincre (réponse à une annonce) (100 mots minimum, 20 minutes conseillées)"
+    },
+    {
+     "name": "Expression orale",
+     "time": "10 min",
+     "marks": null,
+     "detail": "2 sections : téléphoner pour obtenir des informations (5 minutes) ; aider un(e) ami(e) à prendre une décision (5 minutes), en face à face avec un examinateur"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "Intégration, résidence et nationalité. Chaque épreuve donne un score de 0 à 699 ; A1 : 100 ou plus dans chaque épreuve ; A2 : 200 ou plus dans trois épreuves et 167 ou plus dans la quatrième ; B1 : 300 et 267 ; B2 : 400 et 367. Toutes les épreuves se passent le même jour"
+  }
  }
 };

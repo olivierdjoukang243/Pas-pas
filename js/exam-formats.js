@@ -425,5 +425,173 @@ const EXAM_FORMATS = {
    "pass": "No pass mark: each paper gives a CEFR level; 1 h 35 in all",
    "source": "France Éducation international, page officielle du TCF IRN (relevée le 16/10/2026 : 25 + 25 questions, 20 et 35 min, EE 3 exercices 30 min, EO 3 exercices 10 min, 1 h 35) et épreuves d’exemple officielles (2022, 2023). Questions de A1 à B2 : choix de l’atelier"
   }
+ },
+ "tef": {
+  "tef-canada": {
+   "name": "TEF Canada et TEF Québec (TEFAQ)",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Listening",
+     "time": "40 min",
+     "marks": null,
+     "detail": "40 multiple-choice questions (4 choices) in 8 sections, each document heard once; questions from A1 to C2 in our tests"
+    },
+    {
+     "name": "Reading",
+     "time": "60 min",
+     "marks": null,
+     "detail": "40 multiple-choice questions (4 choices) in 7 sections, you can go back over your answers; questions from A1 to C2 in our tests"
+    },
+    {
+     "name": "Writing",
+     "time": "60 min",
+     "marks": null,
+     "detail": "2 sections: continuing a news article (80 words minimum, 25 min); a letter to a newspaper giving and justifying your point of view, with at least 3 arguments (200 words minimum, 35 min)"
+    },
+    {
+     "name": "Speaking",
+     "time": "15 min",
+     "marks": null,
+     "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "No pass mark: each paper is scored from 0 to 699 and gives a CEFR level (A1 to C2) and, for TEF Canada, an NCLC level (1 to 12). TEF Québec has the same format, and each of its papers can be taken on its own",
+   "nclc": {
+    "source": "Le français des affaires, correspondance score TEF – niveau NCLC (TEF Canada)",
+    "levels": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10+"
+    ],
+    "rows": [
+     {
+      "name": "Listening",
+      "scores": [
+       "306–351",
+       "352–392",
+       "393–433",
+       "434–461",
+       "462–502",
+       "503–545",
+       "546–699"
+      ]
+     },
+     {
+      "name": "Reading",
+      "scores": [
+       "306–351",
+       "352–392",
+       "393–433",
+       "434–461",
+       "462–502",
+       "503–545",
+       "546–699"
+      ]
+     },
+     {
+      "name": "Writing",
+      "scores": [
+       "268–329",
+       "330–378",
+       "379–427",
+       "428–471",
+       "472–511",
+       "512–557",
+       "558–699"
+      ]
+     },
+     {
+      "name": "Speaking",
+      "scores": [
+       "328–386",
+       "387–421",
+       "422–455",
+       "456–493",
+       "494–517",
+       "518–555",
+       "556–699"
+      ]
+     }
+    ],
+    "note": "All four papers out of 699.",
+    "target": "Immigration programmes that score French usually ask for NCLC 7 in all four skills: a solid B2, not a low one. Check the current rules with the authority concerned."
+   }
+  },
+  "tef-etudes": {
+   "name": "TEF Études",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Listening",
+     "time": "40 min",
+     "marks": null,
+     "detail": "40 multiple-choice questions (4 choices) in 8 sections, each document heard once; questions from A1 to C2 in our tests"
+    },
+    {
+     "name": "Reading",
+     "time": "60 min",
+     "marks": null,
+     "detail": "40 multiple-choice questions (4 choices) in 7 sections, you can go back over your answers; questions from A1 to C2 in our tests"
+    },
+    {
+     "name": "Vocabulary and grammar",
+     "time": "30 min",
+     "marks": null,
+     "detail": "40 multiple-choice questions (4 choices): vocabulary and grammar; questions from A1 to C2 in our tests"
+    },
+    {
+     "name": "Writing",
+     "time": "60 min",
+     "marks": null,
+     "detail": "2 sections: continuing a news article (80 words minimum, 25 min); a letter to a newspaper giving and justifying your point of view, with at least 3 arguments (200 words minimum, 35 min)"
+    },
+    {
+     "name": "Speaking",
+     "time": "15 min",
+     "marks": null,
+     "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner (optional)"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "Each paper is scored from 0 to 699 and gives a CEFR level. For the first year of a bachelor’s degree in France (DAP), you need at least 400/699 in the four written papers; Speaking is optional there"
+  },
+  "tef-irn": {
+   "name": "TEF IRN",
+   "official": "Test d’évaluation de français · CCI Paris Île-de-France",
+   "papers": [
+    {
+     "name": "Listening",
+     "time": "20 min",
+     "marks": null,
+     "detail": "20 multiple-choice questions (4 choices) in 2 parts, each document heard once; questions from A1 to B2 in our tests"
+    },
+    {
+     "name": "Reading",
+     "time": "30 min",
+     "marks": null,
+     "detail": "20 multiple-choice questions (4 choices) in 2 parts, you can go back over your answers; questions from A1 to B2 in our tests"
+    },
+    {
+     "name": "Writing",
+     "time": "30 min",
+     "marks": null,
+     "detail": "2 sections: a message asking a friend for news, in standard French, not text-speak (40 words minimum, 10 min advised); answering an advert, explaining your motivation to convince (100 words minimum, 20 min advised)"
+    },
+    {
+     "name": "Speaking",
+     "time": "10 min",
+     "marks": null,
+     "detail": "2 sections: a phone call to get information (5 min); helping a friend make a decision (5 min), face to face with an examiner"
+    }
+   ],
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "pass": "Integration, residence and citizenship. Each paper is scored from 0 to 699; A1: 100 or more in each paper; A2: 200 or more in three papers and 167 or more in the fourth; B1: 300 and 267; B2: 400 and 367"
+  }
  }
 };
