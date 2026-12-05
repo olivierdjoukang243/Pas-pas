@@ -812,6 +812,9 @@ async function payOnline(order) {
   }
 }
 
+// Gmail often files our emails under Promotions (Olivier, 05/12/2026): said wherever an email is announced.
+const MAIL_TIP = () => t(" If you can't find our email, look in the Promotions tab or your spam folder.",
+  " Si vous ne trouvez pas notre e-mail, regardez dans l'onglet Promotions ou dans les courriers indésirables.");
 // Back from the payment page: the server tells whether the payment is complete. The files take a
 // few seconds to prepare (watermarked for the buyer): the page waits for them, then offers the course.
 async function checkReturn() {
@@ -831,14 +834,14 @@ async function checkReturn() {
     }
     if (d.booking) return paidBooking(d);
     if (d.preorder) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through and your pre-order is confirmed. We'll send the files to ${esc(d.email)} as soon as they're ready, and you can cancel for a full refund until then.`,
-      `Votre paiement est passé et votre précommande est confirmée. Nous enverrons les fichiers à ${esc(d.email)} dès qu'ils seront prêts, et vous pouvez annuler jusque-là pour un remboursement intégral.`)}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
+      `Votre paiement est passé et votre précommande est confirmée. Nous enverrons les fichiers à ${esc(d.email)} dès qu'ils seront prêts, et vous pouvez annuler jusque-là pour un remboursement intégral.`)}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
     if (d.account_url) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${d.online ? t(`Your payment went through and your course is ready: all seven levels, from A0 to C2. Start reading online now, and pick up where you left off at any time: your access never expires. We've also emailed the link to ${esc(d.email)}.`,
       `Votre paiement est passé et votre cours est prêt : les sept niveaux, de A0 à C2. Ouvrez-le en ligne dès maintenant et reprenez où vous en étiez à tout moment : votre accès n'expire jamais. Le lien vous a aussi été envoyé à ${esc(d.email)}.`) : t(`Your payment went through and your course is ready. Start reading online now, and pick up where you left off at any time over the next 12 months. We've also emailed the link and the download to ${esc(d.email)}.`,
-      `Votre paiement est passé et vos fichiers sont prêts. Ouvrez-les en ligne dès maintenant, pendant 12 mois. Le lien et le téléchargement vous ont aussi été envoyés à ${esc(d.email)}.`)}</p>
+      `Votre paiement est passé et vos fichiers sont prêts. Ouvrez-les en ligne dès maintenant, pendant 12 mois. Le lien et le téléchargement vous ont aussi été envoyés à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
       <a class="btn btn-primary" href="${esc(d.account_url)}">${t("Open my course", "Ouvrir mes cours")}</a> <button class="btn btn-ghost" data-modal-close>${t("Later", "Plus tard")}</button></div>`);
-    openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through. Your files will be emailed to ${esc(d.email)} shortly.`, `Votre paiement est passé. Vos fichiers seront envoyés à ${esc(d.email)} dans quelques instants.`)}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
+    openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through. Your files will be emailed to ${esc(d.email)} shortly.`, `Votre paiement est passé. Vos fichiers seront envoyés à ${esc(d.email)} dans quelques instants.`)}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
   } catch {
-    openModal(`<div class="checkout"><h2>${t("Checking your payment…", "Vérification du paiement…")}</h2><p>${t("We can't confirm it just yet. You'll get an email as soon as it goes through.", "Nous ne pouvons pas encore le confirmer. Vous recevrez un e-mail dès qu'il sera passé.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
+    openModal(`<div class="checkout"><h2>${t("Checking your payment…", "Vérification du paiement…")}</h2><p>${t("We can't confirm it just yet. You'll get an email as soon as it goes through.", "Nous ne pouvons pas encore le confirmer. Vous recevrez un e-mail dès qu'il sera passé.")}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
   }
 }
 
