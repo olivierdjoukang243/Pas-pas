@@ -30,8 +30,8 @@
     fenetre(`<form class="checkout essai-form" novalidate>
       <p class="eyebrow">${t("Free", "Gratuit")}${nom ? " · " + esc(nom) : ""}</p>
       <h2>${t("Try the listening paper, free", "Essayez la compréhension orale, gratuitement")}</h2>
-      <p>${t("The listening paper of Test 1 from Pack 1, online, timed and marked like on exam day. We email you the link: open it when you have a quiet moment and headphones.",
-             "La compréhension orale du sujet 1 du pack 1, en ligne, chronométrée et notée comme le jour de l’examen. Nous vous envoyons le lien par e-mail : ouvrez-le au calme, avec un casque.")}</p>
+      <p>${t("The listening paper of Test 1 from Pack 1, online, timed and marked like on exam day. We email you the link: open it when you have a quiet moment and headphones. If you buy, Pack 1 is sent last, so your first packs are entirely new to you.",
+             "La compréhension orale du sujet 1 du pack 1, en ligne, chronométrée et notée comme le jour de l’examen. Nous vous envoyons le lien par e-mail : ouvrez-le au calme, avec un casque. Si vous achetez, le pack 1 vous est envoyé en dernier : vos premiers packs sont entièrement nouveaux.")}</p>
       <div class="form-grid">${choix}
         <label>${t("First name", "Prénom")}<input name="name" autocomplete="given-name"></label>
         <label>${t("Email", "E-mail")}<input name="email" type="email" required autocomplete="email"></label>
