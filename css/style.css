@@ -921,3 +921,25 @@ body { font-size: 17px; }
 
 /* The Complete Method Online, under the Complete Method */
 .method-online { margin-top: 1.2em; background: linear-gradient(140deg, #2b1c5e, #6a1f4a); }
+
+/* Pages par examen (tools/pages_examens.py) */
+.crumbs { font-size: .85rem; color: #5f6b80; margin: 0 0 1.2rem; }
+.crumbs a { color: var(--bleu); }
+.exam-page h1 { margin-bottom: .3em; }
+.exam-page h3 { font-family: var(--serif); color: var(--bleu); font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+.exam-page-buy { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1.2em; margin: 1.2rem 0 .4rem; }
+.exam-page-buy .price { font-size: 1.4rem; }
+.exam-format-page { font-size: 1rem; }
+.exam-format-page th, .exam-format-page td { font-size: .95rem; }
+.exam-format-page p { font-size: .92rem; margin: .5em 0; }
+.exam-source { font-style: italic; }
+.exam-links-list { columns: 2; }
+.exam-index { list-style: none; padding: 0 !important; display: grid; gap: .7rem; }
+.exam-index li { display: grid; gap: .2em; padding: .9rem 1rem; border: 1px solid #e3e7f0; border-radius: 12px; background: #fff; margin: 0 !important; }
+.exam-index span { font-size: .9rem; color: #4a4f5c; }
+.exam-index .price { font-size: 1rem; color: var(--bleu); }
+.exam-links { padding: 1rem 0 .4rem; font-size: .88rem; }
+.exam-links h4 { margin: 0 0 .4rem; }
+.exam-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.exam-more { font-size: .86rem; font-weight: 600; color: var(--bleu); margin: 0 0 .6em; }
+@media (max-width: 560px) { .exam-links-list { columns: 1; } }
