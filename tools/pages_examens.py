@@ -30,7 +30,7 @@ process.stdout.write(JSON.stringify(X));
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' "
        "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; "
-       "media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com; frame-src 'none'; "
+       "media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; "
        "object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com")
 
 # L'habillage, dans les deux langues (aucun contenu d'examen ici).
@@ -48,7 +48,25 @@ T = {
            'legal': 'DELF, DALF and TCF are diplomas and tests of France Éducation international; TEF is a '
                     'test of the CCI Paris Île-de-France. Pas à Pas FRENCH is an independent course and its '
                     'practice tests are not endorsed by either.',
-           'langue': 'Version française', 'politique': 'policies.html', 'politique_nom': 'Policies'},
+           'langue': 'Version française', 'politique': 'policies.html', 'politique_nom': 'Policies',
+           'essai': 'Try the listening paper free', 'essai_court': 'Try it free', 'obtenir': 'Get Pack 1',
+           'essai_note': 'No card needed · the link arrives in your inbox within a minute',
+           'b_sujets': '%d complete tests per pack, in the current official format',
+           'b_chrono': 'Taken online with a timer, exactly like exam day',
+           'b_note': 'Listening and reading marked instantly',
+           'b_699': ', with an estimated score out of 699',
+           'b_nclc': ' and your NCLC level',
+           'b_prod': 'Writing and speaking: a marking guide with the official grids, or send them to Olivier',
+           'b_packs': '%d packs, all different: no exercise is ever repeated',
+           'etapes_t': 'How it works',
+           'etapes': [('Try it free', 'Take the listening paper of Test 1, timed and marked, in exchange for your email.'),
+                      ('Get your pack', 'Pay securely by card or a local payment method: your pack arrives by email at once.'),
+                      ('Train like on exam day', 'Six complete tests, online with a timer or on paper, with the audio.'),
+                      ('Track your progress', 'Your marks are saved in My courses, test after test.')],
+           'pack_t': 'What you get in each pack', 'final_t': 'Ready to see where you stand?',
+           'final_p': 'Start with the free listening paper: in under an hour you will know where you stand on the real format.',
+           'exemple': 'Example result', 'q': 'Question', 'enligne': 'Online exam',
+           'liste_essai': 'Every exam has a free listening paper: try it before you buy.'},
     'fr': {'dir': 'fr/examens', 'racine': '../../', 'autre': 'en', 'locale': 'fr_FR', 'home': 'fr/index.html',
            'accueil': 'Accueil', 'liste': 'Préparation aux examens', 'retour': 'Retour à la boutique',
            'acheter': 'Acheter', 'format': "Format de l'examen", 'ecrit': 'Épreuves collectives : %s d’affilée.',
@@ -63,7 +81,25 @@ T = {
            'legal': 'Le DELF, le DALF et le TCF sont des diplômes et des tests de France Éducation '
                     'international ; le TEF est un test de la CCI Paris Île-de-France. Pas à Pas FRENCH est une '
                     "préparation indépendante, et ses sujets d'entraînement ne sont approuvés par aucun des deux.",
-           'langue': 'English version', 'politique': 'fr/conditions.html', 'politique_nom': 'Conditions'},
+           'langue': 'English version', 'politique': 'fr/conditions.html', 'politique_nom': 'Conditions',
+           'essai': 'Essayer la compréhension orale gratuitement', 'essai_court': 'Essai gratuit', 'obtenir': 'Obtenir le pack 1',
+           'essai_note': 'Sans carte bancaire · le lien arrive dans votre boîte e-mail en une minute',
+           'b_sujets': '%d sujets complets par pack, au format officiel actuel',
+           'b_chrono': 'En ligne, chronométrés, exactement comme le jour de l’examen',
+           'b_note': 'Compréhensions orale et écrite notées immédiatement',
+           'b_699': ', avec un score estimé sur 699',
+           'b_nclc': ' et votre niveau NCLC',
+           'b_prod': 'Expressions écrite et orale : un corrigé avec les grilles officielles, ou la correction par Olivier',
+           'b_packs': '%d packs, tous différents : aucun exercice n’est jamais répété',
+           'etapes_t': 'Comment ça marche',
+           'etapes': [('Essayez gratuitement', 'Passez la compréhension orale du sujet 1, chronométrée et notée, contre votre e-mail.'),
+                      ('Recevez votre pack', 'Paiement sécurisé par carte ou moyen de paiement local : votre pack arrive aussitôt par e-mail.'),
+                      ('Entraînez-vous comme le jour J', 'Six sujets complets, en ligne avec minuteur ou sur papier, avec les écoutes.'),
+                      ('Suivez vos progrès', 'Vos notes sont gardées dans Mes cours, sujet après sujet.')],
+           'pack_t': 'Ce que contient chaque pack', 'final_t': 'Prêt à savoir où vous en êtes ?',
+           'final_p': 'Commencez par la compréhension orale gratuite : en moins d’une heure, vous saurez où vous en êtes sur le vrai format.',
+           'exemple': 'Exemple de résultat', 'q': 'Question', 'enligne': 'Examen en ligne',
+           'liste_essai': 'Chaque examen a sa compréhension orale gratuite : essayez avant d’acheter.'},
 }
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -192,9 +228,10 @@ def pied(lg, v):
   <div class="container legal-row"><p class="legal legal-text">%s · <a href="%s%s">%s</a></p></div>
 </footer>
 <script src="%sjs/i18n.js?v=%s"></script>
+<script src="%sjs/essai.js?v=%s"></script>
 </body>
 </html>
-''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v)
+''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v)
 
 
 def fil(lg, nom=None):
@@ -212,6 +249,85 @@ def fil_ld(lg, nom=None, page=None):
         els.append({'@type': 'ListItem', 'position': 3, 'name': nom, 'item': page})
     return {'@type': 'BreadcrumbList', 'itemListElement': els}
 
+
+
+def ecoute(p, c):
+    """La compréhension orale du format (en français : la page d'examen est en français) : nom,
+    durée et nombre de questions, tels que l'atelier les a écrits."""
+    x = (c['FF'].get(p['format'][0]) or {}).get(p['format'][1]) or {}
+    q = (x.get('papers') or [{}])[0]
+    n = re.search(r'(\d+) questions', q.get('detail', ''))
+    return q.get('name', 'Compréhension orale'), q.get('time', ''), int(n.group(1)) if n else None, bool(x.get('nclc'))
+
+
+def maquette(p, c, lg):
+    """Le visuel de l'examen en ligne : une épreuve en cours et un exemple de résultat. Décor seulement
+    (aria-hidden) : ni question ni réponse n'y sont écrites, les choix sont des barres grises."""
+    t = T[lg]
+    nom, duree, n, nclc = ecoute(p, c)
+    g = groupe(p)
+    if g == 'tcf':
+        res = '<b>512 <small>/ 699</small></b><span>%sC1</span>' % ('NCLC 8 · ' if nclc else '')
+    elif g == 'tef':
+        res = '<b>C1</b><span>%s</span>' % ('NCLC 8' if nclc else '')
+    else:
+        res = '<b>18 <small>/ 25</small></b><span>%s</span>' % e(nom)
+    pas = min(12, n) if n else 12
+    return ('<div class="mock" aria-hidden="true">'
+            '<div class="mock-bar"><i></i><i></i><i></i><span>%(examen)s · %(nom)s</span></div>'
+            '<div class="mock-body"><div class="mock-top"><span>%(q)s %(pas)d%(sur)s</span><span class="mock-timer">%(chrono)s</span></div>'
+            '<div class="mock-prog"><b style="width:%(pc)d%%"></b></div>'
+            '<div class="mock-audio"><span class="mock-play"></span>%(ondes)s</div>'
+            '<div class="mock-opts"><p><i></i><s style="width:72%%"></s></p><p class="on"><i></i><s style="width:58%%"></s></p>'
+            '<p><i></i><s style="width:80%%"></s></p><p><i></i><s style="width:64%%"></s></p></div></div>'
+            '<div class="mock-result"><small>%(exemple)s</small>%(res)s</div></div>') % dict(
+        examen=e(p['exam']), nom=e(nom), q=t['q'], pas=pas, sur=(' / %d' % n) if n else '',
+        chrono='24:35', pc=int(100 * pas / n) if n else 30,
+        ondes=''.join('<i style="height:%d%%"></i>' % h for h in (30, 55, 80, 45, 95, 60, 35, 70, 90, 50, 25, 65, 85, 40, 60, 30)),
+        exemple=t['exemple'], res=res)
+
+
+def avantages(p, c, lg):
+    t = T[lg]
+    x, _ = format_de(p, c, lg)
+    note = t['b_note'] + (t['b_699'] if groupe(p) == 'tcf' else '') + (t['b_nclc'] if (x or {}).get('nclc') else '')
+    items = [t['b_sujets'] % 6, t['b_chrono'], note, t['b_prod']]
+    if p.get('packs'):
+        items.append(t['b_packs'] % p['packs'])
+    coche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>'
+    return '<ul class="lp-checks">%s</ul>' % ''.join('<li>%s%s</li>' % (coche, e(i)) for i in items)
+
+
+def boutons(p, lg, clair=False):
+    t, r = T[lg], T[lg]['racine']
+    return ('<div class="lp-cta"><button type="button" class="btn btn-rouge btn-lg" data-essai="%s" data-essai-nom="%s">%s</button>'
+            '<a class="btn %s btn-lg" href="%s%s?buy=%s#exams">%s · %s</a></div>') % (
+        p['id'], e(p['exam']), t['essai'], 'btn-clair' if clair else 'btn-ghost', r, t['home'], p['id'], t['obtenir'],
+        '$%s' % p['usd'])
+
+
+def etapes(lg):
+    t = T[lg]
+    return '<section class="container lp-steps"><h2 class="section-title">%s</h2><ol>%s</ol></section>' % (
+        t['etapes_t'], ''.join('<li><b>%d</b><h3>%s</h3><p>%s</p></li>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(t['etapes'])))
+
+
+def bande_essai(c, lg):
+    """La bande de la section examens des accueils : avantages, essai gratuit, visuel (repères essai:)."""
+    t = T[lg]
+    p = next(q for q in c['E'] if q['id'] == 'tcf-canada')
+    coche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>'
+    items = [t['b_sujets'] % 6, t['b_chrono'], t['b_note'] + (' (TCF and TEF: estimated level and NCLC)' if lg == 'en' else ' (TCF et TEF : niveau estimé et NCLC)'), t['b_prod']]
+    return ('<!-- essai:debut -->\n    <div class="trial-band"><div class="trial-text"><p class="eyebrow">%s</p><h3>%s</h3>'
+            '<ul class="lp-checks">%s</ul><div class="lp-cta"><button type="button" class="btn btn-rouge btn-lg" data-essai="">%s</button></div>'
+            '<p class="lp-note">%s</p></div><div class="trial-visual">%s</div></div>\n    <!-- essai:fin -->') % (
+        t['enligne'], t['liste_essai'], ''.join('<li>%s%s</li>' % (coche, e(i)) for i in items), t['essai'],
+        t['essai_note'], maquette(p, c, lg))
+
+
+def visuel_accueil(c, lg):
+    p = next(q for q in c['E'] if q['id'] == 'tcf-canada')
+    return '<!-- maquette:debut -->%s<!-- maquette:fin -->' % maquette(p, c, lg)
 
 def page_examen(p, c, lg, v):
     t, r = T[lg], T[lg]['racine']
@@ -233,22 +349,46 @@ def page_examen(p, c, lg, v):
     soeurs = [q for q in c['E'] if groupe(q) == groupe(p) and q['id'] != p['id'] and q.get('ready') is not False]
     autres = ''.join('<li><a href="%s.html">%s</a></li>' % (q['id'], e(q['exam'])) for q in soeurs)
     off = (x or {}).get('official')
-    corps = '''<main class="container policies exam-page">
+    corps = '''<main class="exam-lp">
+<section class="lp-hero"><div class="container lp-hero-inner">
+<div class="lp-hero-text">
 %(fil)s
 <p class="eyebrow">%(niveau)s</p>
-<h1 class="section-title">%(nom)s</h1>
-%(off)s<p class="exam-levels">%(cont)s</p>
+<h1>%(nom)s</h1>
+%(off)s<p class="lp-lead">%(premiere)s</p>
+%(avantages)s
+%(boutons)s
+<p class="lp-note">%(note)s</p>
+</div>
+<div class="lp-hero-visual">%(maquette)s</div>
+</div></section>
+%(etapes)s
+<section class="container lp-pack">
+<h2 class="section-title">%(pack_t)s</h2>
+<p class="exam-levels">%(cont)s</p>
 <p>%(desc)s</p>
 <div class="exam-page-buy"><span class="price">%(prix)s</span><a class="btn btn-primary" href="%(r)s%(home)s?buy=%(id)s#exams">%(acheter)s</a></div>
 <p class="exam-packs">%(packs)s</p>
+</section>
+<section class="container lp-format">
 %(format)s
+</section>
+<section class="lp-final"><div class="container">
+<h2>%(final_t)s</h2><p>%(final_p)s</p>
+%(boutons_clairs)s
+</div></section>
+<section class="container lp-others">
 <h2>%(autres_t)s</h2>
 <ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul>
+</section>
 </main>
-''' % dict(fil=fil(lg, nom), niveau=e(p['level']), nom=e(nom),
+''' % dict(fil=fil(lg, nom), niveau=e(p['level']), nom=e(nom), premiere=e(premiere),
            off=('<p class="exam-official" lang="fr">%s</p>\n' % e(off)) if off else '', cont=e(cont), desc=e(desc),
+           avantages=avantages(p, c, lg), boutons=boutons(p, lg, clair=True), note=t['essai_note'],
+           maquette=maquette(p, c, lg), etapes=etapes(lg), pack_t=t['pack_t'],
            prix=prix(p, lg), r=r, home=t['home'], id=p['id'], acheter=t['acheter'],
            packs=t['packs'] % p['packs'] if p.get('packs') else '', format=format_html(x, src, lg),
+           final_t=t['final_t'], final_p=t['final_p'], boutons_clairs=boutons(p, lg, clair=True),
            autres_t=t['autres'], autres=autres, tous=t['tous'])
     alt_en, alt_fr = url('en', p['id'] + '.html'), url('fr', p['id'] + '.html')
     return (tete(lg, '%s | Pas à Pas FRENCH' % nom, meta, canon, alt_en, alt_fr, ld, v)
@@ -265,19 +405,32 @@ def page_liste(c, lg, v):
         if not ps:
             continue
         blocs += '<h2>%s</h2>\n<ul class="exam-index">%s</ul>\n' % (t['groupes'][g], ''.join(
-            '<li><a href="%s.html"><strong>%s</strong></a><span>%s</span><span class="price">%s</span></li>'
-            % (p['id'], e(texte(p, c, lg, 'name')), e(texte(p, c, lg, 'contents')), prix(p, lg)) for p in ps))
+            '<li><a href="%s.html"><strong>%s</strong></a><span>%s</span><span class="price">%s</span>'
+            '<span class="exam-index-cta"><button type="button" class="btn btn-rouge mini" data-essai="%s" data-essai-nom="%s">%s</button>'
+            '<a class="btn btn-ghost mini" href="%s.html">%s</a></span></li>'
+            % (p['id'], e(texte(p, c, lg, 'name')), e(texte(p, c, lg, 'contents')), prix(p, lg), p['id'], e(p['exam']),
+               t['essai_court'], p['id'], t['voir']) for p in ps))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ItemList', 'name': t['liste_titre'], 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'url': url(lg, p['id'] + '.html'),
              'name': texte(p, c, lg, 'name')} for i, p in enumerate(vendus)]},
         fil_ld(lg)]}
-    corps = '''<main class="container policies exam-page">
+    p0 = next(q for q in c['E'] if q['id'] == 'tcf-canada')
+    corps = '''<main class="exam-lp">
+<section class="lp-hero"><div class="container lp-hero-inner">
+<div class="lp-hero-text">
 %s
-<h1 class="section-title">%s</h1>
-<p class="sub">%s</p>
-%s</main>
-''' % (fil(lg), t['liste_titre'], t['liste_desc'], blocs)
+<h1>%s</h1>
+<p class="lp-lead">%s</p>
+<p class="lp-lead"><b>%s</b></p>
+</div>
+<div class="lp-hero-visual">%s</div>
+</div></section>
+<section class="container exam-page">
+%s</section>
+%s
+</main>
+''' % (fil(lg), t['liste_titre'], t['liste_desc'], t['liste_essai'], maquette(p0, c, lg), blocs, etapes(lg))
     autre_lien = r + ('fr/examens/index.html' if lg == 'en' else 'exams/index.html')
     return (tete(lg, '%s | Pas à Pas FRENCH' % t['liste_titre'], t['liste_desc'], canon,
                  url('en', ''), url('fr', ''), ld, v) + entete(lg, autre_lien) + corps + pied(lg, v))
@@ -291,6 +444,14 @@ def poser(chemin, bloc, avant):
         if avant not in h:
             sys.exit('Repère introuvable dans %s : %s' % (chemin, avant))
         h = h.replace(avant, bloc + '\n' + avant, 1)
+    open(chemin, 'w', encoding='utf-8').write(h)
+
+
+def poser_entre(chemin, debut, fin, bloc):
+    h = open(chemin, encoding='utf-8').read()
+    if debut not in h or fin not in h:
+        sys.exit('Repères %s … %s introuvables dans %s' % (debut, fin, chemin))
+    h = re.sub(re.escape(debut) + '.*?' + re.escape(fin), lambda m: bloc, h, count=1, flags=re.S)
     open(chemin, 'w', encoding='utf-8').write(h)
 
 
@@ -330,7 +491,10 @@ def main():
             open(os.path.join(d, p['id'] + '.html'), 'w', encoding='utf-8').write(page_examen(p, c, lg, v))
             n += 1
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_liste(c, lg, v))
-        poser(os.path.join(ICI, *T[lg]['home'].split('/')), liens_accueil(c, lg), '<div class="container legal-row">')
+        accueil = os.path.join(ICI, *T[lg]['home'].split('/'))
+        poser(accueil, liens_accueil(c, lg), '<div class="container legal-row">')
+        poser_entre(accueil, '<!-- maquette:debut -->', '<!-- maquette:fin -->', visuel_accueil(c, lg))
+        poser_entre(accueil, '<!-- essai:debut -->', '<!-- essai:fin -->', bande_essai(c, lg))
     poser(os.path.join(ICI, 'sitemap.xml'), plan(c), '</urlset>')
     print('%d pages d’examen et 2 listes écrites (cache v=%s) ; liens des accueils et sitemap.xml à jour.' % (n, v))
 
