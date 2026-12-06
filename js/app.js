@@ -592,6 +592,7 @@ function renderExams() {
     <p class="exam-levels">${L(p, "contents")}</p>
     <p class="exam-packs">${p.packs ? t(`${p.packs} packs, all different: each purchase sends your next one.`, `${p.packs} packs, tous différents : chaque achat vous envoie le suivant.`) : t("At least 5 packs, all different: each purchase sends your next one.", "Au moins 5 packs, tous différents : chaque achat vous envoie le suivant.")}</p>
     ${formatHTML(examFormat(p.format))}
+    <a class="exam-more" href="${t("exams/", "examens/")}${p.id}.html">${t("Full format and details →", "Format complet et détails →")}</a>
     <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
     ${isPre(p) ? `<p class="pre-note">${t("Emailed as soon as they're written. Cancel anytime for a full refund.", "Envoyés dès qu'ils sont rédigés. Annulable à tout moment, remboursement intégral.")}</p>` : ""}
   </div>`).join("") + EXAMS_SOON.map((e) => `<div class="pay-card exam-card" data-group="delf">
@@ -1290,6 +1291,9 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   if (d.card !== undefined && d.card !== CARD) { CARD = d.card; renderPayCurrency(); if ($("#checkoutForm")) renderPayDetails(); }
 }).catch(() => { /* the server refuses unstocked courses anyway */ });
 { const n = new URLSearchParams(location.search).get("next"); if (n) setTimeout(() => openNext(n), 300); }
+// Link from an exam page (exams/<id>.html): ?buy=<id> opens that product's purchase window.
+{ const b = new URLSearchParams(location.search).get("buy");
+  if (b && byId(b)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
 if (new URLSearchParams(location.search).has("test") && typeof LEVEL_TEST !== "undefined") setTimeout(openTest, 300);
 
