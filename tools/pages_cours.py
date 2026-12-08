@@ -347,8 +347,8 @@ def poser(chemin, bloc, avant):
 
 def liens_accueil(c):
     return ('%s\n  <nav class="container exam-links" aria-label="French courses"><h4><a href="courses/index.html">All French courses</a></h4>'
-            '<ul>%s</ul></nav>\n  %s') % (DEBUT, ''.join('<li><a href="courses/%s">%s</a></li>' % (
-                nom_page(l), e(titre_niveau(l))) for l in c['L'] if produits(c, l)), FIN)
+            '<ul>%s</ul></nav>\n  %s') % (DEBUT, ''.join('<li><a href="courses/%s" title="%s">%s · %s</a></li>' % (
+                nom_page(l), e(titre_niveau(l)), e(l['code']), e(l['name'])) for l in c['L'] if produits(c, l)), FIN)
 
 
 def plan(c):

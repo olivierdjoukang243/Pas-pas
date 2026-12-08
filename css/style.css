@@ -1165,3 +1165,12 @@ body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 body:has(.buy-bar) .exam-lp ~ .footer { padding-bottom: 5.5rem; }
 .buy-bar-in .btn { white-space: nowrap; flex-shrink: 0; }
 @media (max-width: 700px) { .lp-others .exam-links-list a { padding: .5em .95em; font-size: .88rem; } }
+/* pied de page des accueils : cours et examens en pastilles sur fond sombre */
+.footer .exam-links { padding: .6rem 0 .4rem; }
+.footer .exam-links h4 { margin: 0 0 .6rem; font-size: .95rem; }
+.footer .exam-links h4 a { color: #fff; text-decoration: none; }
+.footer .exam-links h4 a::after { content: " →"; color: #ffb3bb; }
+.footer .exam-links ul { display: flex; flex-wrap: wrap; gap: .45em; }
+.footer .exam-links li { margin: 0; }
+.footer .exam-links li a { display: inline-block; padding: .4em .9em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); color: #dfe3f2; font-size: .86rem; font-weight: 500; transition: background .15s, border-color .15s; }
+.footer .exam-links li a:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); color: #fff; }
