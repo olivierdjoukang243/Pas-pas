@@ -1212,3 +1212,53 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
 .exam-index li { align-content: start; }
 .footer:has(> .legal-row:only-child) { padding: 1.2rem 0 1.4rem; }
 .footer > .legal-row:only-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Cours en direct : la photo et les chiffres de l'auteur (chiffres.py), Olivier 08/12/2026 */
+.live-head { display: grid; grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: auto auto; gap: .8rem 2.4rem; align-items: center; }
+.live-head > .live-visual { grid-row: 1 / span 2; }
+.live-head > div:nth-child(2) { align-self: end; }
+.live-head > .btn { justify-self: start; align-self: start; }
+.live-visual { --p: 210px; --x: 105px; --y: 38px; position: relative; width: 420px; height: 300px; }
+.live-visual::before { content: ""; position: absolute; left: calc(var(--x) + 6px); top: calc(var(--y) - 6px); width: var(--p); height: var(--p); border-radius: 34px; background: linear-gradient(135deg, var(--rouge), #2b1c5e 70%); transform: rotate(8deg); }
+.live-visual::after { content: ""; position: absolute; left: calc(var(--x) - 36px); top: calc(var(--y) - 26px); width: 90px; height: 90px; background: radial-gradient(circle, rgba(29, 47, 111, .22) 2px, transparent 2.6px) 0 0 / 13px 13px; }
+.live-visual .live-face.author-mark { position: absolute; left: var(--x); top: var(--y); width: var(--p); height: var(--p); margin: 0; border-radius: 30px; transform: rotate(-3deg); box-shadow: 0 22px 44px rgba(29, 47, 111, .32); z-index: 1; }
+.live-stat { position: absolute; z-index: 2; margin: 0; display: grid; gap: .1em; max-width: 165px; padding: .5em .85em .55em; border-radius: 14px; background: #fff; box-shadow: 0 12px 28px rgba(20, 25, 60, .16); border-left: 4px solid var(--rouge); line-height: 1.2; }
+.live-stat b { font-family: var(--serif); font-size: 1.45rem; color: var(--bleu); letter-spacing: -.01em; white-space: nowrap; }
+.live-stat span { font-size: .74rem; font-weight: 600; color: #5a5f6d; }
+.live-stat-1 { left: calc(var(--x) + var(--p) - 58px); top: 6px; }
+.live-stat-2 { left: 0; top: calc(var(--y) + var(--p) - 82px); border-left-color: var(--bleu); }
+.live-stat-3 { left: calc(var(--x) + var(--p) - 70px); bottom: 0; background: var(--bleu); }
+.live-stat-3 b { color: #fff; } .live-stat-3 span { color: rgba(255, 255, 255, .85); }
+@media (max-width: 960px) {
+  .live-head { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .live-head > .live-visual { grid-row: auto; justify-self: center; }
+}
+@media (max-width: 760px) {
+  .live-head > .btn { justify-self: stretch; }
+  .live-visual { --p: 176px; --x: 86px; --y: 34px; width: 348px; height: 268px; }
+  .live-stat { max-width: 140px; padding: .45em .7em .5em; }
+  .live-stat b { font-size: 1.25rem; }
+  .live-stat span { font-size: .7rem; }
+}
+
+/* Bandes fixes plus fines au téléphone (Olivier, 08/12/2026) */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: nowrap; gap: .4em; padding: .45em 0; }
+  .logo { font-size: 1.12rem; gap: .35em; flex: 0 1 auto; min-width: 0; }
+  .logo-flag { width: 20px; height: 14px; }
+  .logo-sub { font-size: .6rem; letter-spacing: .1em; }
+  .lang-link { min-width: 2.2em; padding: .3em .45em; font-size: .75rem; }
+  .account-link { font-size: 0; gap: 0; padding: 0; width: 34px; height: 34px; justify-content: center; flex: 0 0 34px; }
+  .account-link::before { width: 15px; height: 15px; }
+  .header-tools .picker-btn { min-width: 0; padding: .35em .5em; font-size: .8rem; }
+  .header-inner > .btn.mini { padding: .4em .8em; font-size: .78rem; white-space: nowrap; }
+  .nav { padding-bottom: .35em; gap: .1em; }
+  .nav button, .nav a { padding: .3em .7em; font-size: .88rem; }
+  .mobile-cta { padding-top: .45em; padding-bottom: calc(.45em + env(safe-area-inset-bottom)); }
+  .mobile-cta .btn { padding: .6em .5em; font-size: .84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body:has(.mobile-cta) { padding-bottom: 72px; }
+  body:has(.mobile-cta) .chatbot:not(.open) { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  body:has(.mobile-cta) .chatbot:not(.open) .chat-bubble { padding: .55em .7em; }
+  .buy-bar-in { padding: .4em 12px calc(.4em + env(safe-area-inset-bottom)); }
+  .buy-bar-in .btn { padding: .6em 1.1em; font-size: .88rem; }
+}
