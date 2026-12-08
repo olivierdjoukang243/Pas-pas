@@ -265,7 +265,8 @@ def page_niveau(l, c, v):
     offres = ''.join(offre(p, parties, p is principal) for p in ([niveau] if niveau else []) + parties)
     enligne = next((p for p in c['P'] if p['id'] == 'complete-online' and p.get('ready') is not False), None)
     i = [x['code'] for x in c['L']].index(l['code'])
-    voisins = ''.join('<li><a href="%s">%s</a></li>' % (nom_page(x), e(titre_niveau(x))) for x in c['L'] if x is not l)
+    voisins = ''.join('<li><a href="%s" title="%s">%s · %s</a></li>' % (
+        nom_page(x), e(titre_niveau(x)), e(x['code']), e(x['name'])) for x in c['L'] if x is not l)
     suite = ''
     if i + 1 < len(c['L']):
         n = c['L'][i + 1]

@@ -1153,3 +1153,15 @@ body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 .clamp4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .exam-format-d { margin-top: 1.6rem; }
 .exam-format-d .exam-format-page { padding: .4em 1.2em 1em; margin: 0; }
+/* « Autres examens / Other levels » en pastilles, pied de page court (pages d'examen, de cours, par objectif) */
+.lp-others { padding: 2.4rem 0 2.6rem; text-align: center; }
+.lp-others h2 { font-family: var(--serif); color: var(--bleu); font-size: 1.4rem; margin: 0 0 1rem; }
+.lp-others .exam-links-list { columns: auto; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; }
+.lp-others .exam-links-list li { margin: 0; }
+.lp-others .exam-links-list a { display: inline-block; padding: .55em 1.1em; border-radius: 999px; background: #fff; border: 1.5px solid #d7ddf2; color: var(--bleu); font-weight: 600; font-size: .92rem; text-decoration: none; box-shadow: 0 2px 8px rgba(20, 25, 60, .06); transition: border-color .15s, background .15s; }
+.lp-others .exam-links-list a:hover { border-color: var(--bleu); background: #eef1fb; }
+.lp-others .exam-links-list li:last-child a { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.exam-lp + .footer, .exam-lp ~ .footer { padding: 1.4rem 0 1.4rem; }
+body:has(.buy-bar) .exam-lp ~ .footer { padding-bottom: 5.5rem; }
+.buy-bar-in .btn { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 700px) { .lp-others .exam-links-list a { padding: .5em .95em; font-size: .88rem; } }
