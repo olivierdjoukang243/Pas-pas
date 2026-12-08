@@ -108,13 +108,21 @@ def tete_cours(titre, desc, canon, ld, v):
     return h.replace('href="../../', 'href="../')
 
 
+def resumes(c, p):
+    """Les résumés des modules sans leur en-tête « Module n of 8 — … . » ; un résumé répété d'un module à
+    l'autre (le même texte générique) n'apprend rien : il est omis. Le texte reste celui des sources."""
+    xs = (c['M'].get(p['id']) or {}).get('modules', [])
+    r = [re.sub(r'^Module \d+ of \d+ — [^.]*\.\s*', '', x.get('resume', '')) for x in xs]
+    return [('' if r.count(t) > 2 else t) for t in r]
+
+
 def modules_html(c, p):
     """Les modules et le bilan d'une partie (ou du niveau A0), tels que l'export de l'atelier les donne."""
     m = c['M'].get(p['id'])
     if not m:
         return ''
-    lis = ''.join('<li><span class="mod-n">%d</span><div><b>%s</b><p>%s</p></div></li>' % (
-        x['n'], e(x['titre']), e(x.get('resume', ''))) for x in m.get('modules', []))
+    lis = ''.join('<li><span class="mod-n">%d</span><div><b>%s</b>%s</div></li>' % (
+        x['n'], e(x['titre']), ('<p>%s</p>' % e(t)) if t else '') for x, t in zip(m.get('modules', []), resumes(c, p)))
     b = m.get('bilan')
     if b:
         lis += '<li class="mod-bilan"><span class="mod-n">✓</span><div><b>%s</b><p>%s</p></div></li>' % (
@@ -123,20 +131,112 @@ def modules_html(c, p):
 
 
 def carte(p, principal=False):
+    """Carte d'offre de la liste des cours."""
     return ('<li class="obj-card%s"><h3>%s</h3><p class="eyebrow">%s</p><p>%s</p><p class="price">%s</p>'
             '<div class="lp-cta"><a class="btn %s mini" href="../index.html?buy=%s#levels">Buy · $%s</a></div></li>') % (
         ' obj-card-main' if principal else '', e(p['name']), e(p['contents']), e(p['desc']), prix(p),
         'btn-rouge' if principal else 'btn-ghost', p['id'], p['usd'])
 
 
-def appel(l):
-    if l['code'] == 'A0':
-        return ('<div class="lp-cta"><a class="btn btn-rouge btn-lg" href="../index.html?free#levels">Get Module 1 free</a>'
-                '<a class="btn btn-clair btn-lg" href="../index.html?test">Take the free level test</a></div>'
-                '<p class="lp-note">The full module sent to your inbox, with the PDF, the MP3 audio and the web edition.</p>')
-    return ('<div class="lp-cta"><a class="btn btn-rouge btn-lg" href="../index.html?test">Is this your level? Take the free test</a>'
-            '<a class="btn btn-clair btn-lg" href="#syllabus">See the modules</a></div>'
-            '<p class="lp-note">The level test starts easy and gets harder step by step, then tells you which course to start with.</p>')
+def nb_modules(p):
+    m = re.search(r'(\d+) modules', p.get('contents', ''))
+    if m:
+        return int(m.group(1))
+    m = re.search(r'Modules (\d+)–(\d+)', p.get('contents', ''))
+    return int(m.group(2)) - int(m.group(1)) + 1 if m else None
+
+
+def par_module(p):
+    n = nb_modules(p)
+    return ('$%.2f per module' % (p['usd'] / n)) if n else ''
+
+
+# Ce que contient chaque module et ce que l'achat donne : les phrases de l'accueil (index.html, « What's inside »
+# et « Start for free, decide later »), reprises telles quelles.
+INCLUS = ['Grammar explained in English, two points at most per module',
+          'A themed vocabulary list with English translations',
+          '9 or more exercises, with a full answer key',
+          'A listening dialogue and a dictation, both recorded',
+          'Two role-plays and homework',
+          'A test scored out of 20',
+          'A one-page summary sheet']
+EDITIONS = [('PDF edition', 'Ready to print, with the answer key, MP3 audio files and a one-page PDF summary sheet.'),
+            ('Web edition', 'Work through each module online on this site, with instant answer checking and the audio built into the page.'),
+            ('Recurring characters', 'Léa, Thomas and Amina stay with you from level to level, so each new point comes up in a story you already know.'),
+            ('Time per module', 'About four 40-minute study sessions. Short, regular sessions work better than one long one.')]
+SANS_RISQUE = [('The full Module 1, free', 'PDF, audio and web edition, sent to your inbox.'),
+               ('A free level test', 'Grammar, then listening and reading up to C2, with your result at once.'),
+               ('Files that are yours', 'Download, print and keep them. A faulty file is replaced.')]
+PAIEMENT = 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · ready to download today'
+
+
+def coches(items, classe='lp-checks'):
+    return '<ul class="%s">%s</ul>' % (classe, ''.join('<li>%s%s</li>' % (COCHE, i) for i in items))
+
+
+def acheter(p, classe='btn-rouge btn-lg', texte=None):
+    return '<a class="btn %s" href="../index.html?buy=%s#levels">%s</a>' % (
+        classe, p['id'], texte or 'Get it now · $%s' % p['usd'])
+
+
+def offre(p, parties, principal):
+    """Une carte d'offre : contenu, prix, prix par module, économie du niveau complet (calculée)."""
+    eco = ''
+    if principal and parties:
+        diff = sum(x['usd'] for x in parties) - p['usd']
+        if diff > 0:
+            eco = '<span class="offer-flag">Best value · save $%g</span>' % diff
+    quoi = ('the full level' if p['kind'] == 'level' and parties else
+            'Part %s' % p['part'] if p['kind'] == 'part' else 'the course')
+    return ('<li class="offer%s">%s<h3>%s</h3><p class="offer-contents">%s</p><p class="offer-price"><b>$%s</b>'
+            '<span>%s FCFA</span></p><p class="offer-per">%s</p><p class="offer-desc">%s</p>%s</li>') % (
+        ' offer-main' if principal else '', eco, e(p['name']), e(p['contents']), p['usd'],
+        '{:,}'.format(p['xaf']).replace(',', ' '), par_module(p), e(p['desc']),
+        acheter(p, 'btn-rouge btn-lg' if principal else 'btn-ghost btn-lg', 'Get %s · $%s' % (quoi, p['usd'])))
+
+
+AUTEUR = '''<section class="course-author"><div class="container author">
+<div class="author-visual"><div class="author-mark" oncontextmenu="return false" ondragstart="return false"><span aria-hidden="true">OD</span><i class="author-photo" role="img" aria-label="Olivier Djoukang"></i></div>
+<p class="author-name">Olivier Djoukang<small>Qualified teacher of French</small></p></div>
+<div class="author-body"><p class="eyebrow">Meet your teacher</p><h2 class="section-title">Learn with the teacher who wrote your course</h2>
+<p class="author-lead">Olivier has taught French in person since 2011 and online since 2023, to adults and children, almost all of them English speakers. Every text, dialogue, exercise and test in Pas à Pas was written from scratch, not adapted from an existing textbook, so his live lessons pick up exactly where your course leaves off.</p>
+<div class="author-stats"><div><b>Since 2011</b><span>teaching in person</span></div><div><b>Since 2023</b><span>teaching online</span></div><div><b>8,000+</b><span>lessons online</span></div><div><b>300+</b><span>learners online</span></div></div>
+</div></div></section>'''
+
+GABARIT = '''<main class="exam-lp course-lp">
+<section class="lp-hero"><div class="container lp-hero-inner">
+<div class="lp-hero-text">
+%(fil)s
+<p class="eyebrow">French course for English speakers · Level %(code)s</p>
+<h1>%(titre)s</h1>
+<p class="lp-lead">%(intro)s</p>
+%(points)s
+<div class="hero-buy"><p class="hero-price"><b>$%(prix)s</b><span>%(per)s</span></p>%(acheter)s</div>
+<div class="lp-cta">%(gratuit)s</div>
+<p class="lp-note">%(paiement)s</p>
+</div>
+<div class="lp-hero-visual"><div class="course-cover" aria-hidden="true"><span class="sample-level">%(code)s</span><span class="sample-kicker">Module 1</span><strong>%(m1)s</strong><small>%(contenu)s</small></div></div>
+</div></section>
+<section class="trust-strip"><div class="container trust-row"><div><b>104</b><span>modules, step by step</span></div><div><b>Since 2011</b><span>teaching French</span></div><div><b>8,000+</b><span>lessons online since 2023</span></div><div><b>300+</b><span>learners online</span></div></div></section>
+<section class="container course-block"><p class="eyebrow">By the end of this level</p><h2 class="section-title">What you will be able to do</h2>
+<div class="course-outcome">%(desc)s</div></section>
+<section class="container course-block" id="buy"><p class="eyebrow">Choose your course</p><h2 class="section-title">One payment, files yours to keep</h2><ul class="offers">%(offres)s</ul>
+<p class="lp-note center">%(paiement)s</p></section>
+<section class="block-band"><div class="container course-block"><p class="eyebrow">What's inside</p><h2 class="section-title">Every module includes</h2>
+<div class="inside-grid">%(inclus)s<div class="inside-side">%(editions)s</div></div></div></section>
+<section class="container course-block" id="syllabus"><p class="eyebrow">The programme</p><h2 class="section-title">What you will learn, module by module</h2>%(syllabus)s%(suite)s
+<div class="lp-cta center">%(acheter)s</div></section>
+%(auteur)s
+<section class="container course-block"><div class="guarantee"><div class="guarantee-head"><p class="eyebrow">Try before you pay</p><h2>Start for free, decide later</h2></div>
+<ul class="guarantee-list">%(risque)s</ul><div class="guarantee-cta"><a class="btn btn-primary btn-lg" href="../index.html?free#levels">Get Module 1 free</a><a class="btn btn-ghost btn-lg" href="../index.html?test">Take the level test</a></div></div></section>
+%(methode)s
+<section class="course-final"><div class="container"><h2>Start %(titre)s today</h2><p>%(intro)s</p><div class="lp-cta center">%(acheter)s</div><p class="lp-note">%(paiement)s</p></div></section>
+<section class="container lp-others"><h2>Other levels</h2><ul class="exam-links-list">%(voisins)s<li><a href="index.html">All French courses</a></li></ul></section>
+</main>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · $%(prix)s</span>%(barre)s</div></div>
+<script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
+new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
+'''
 
 
 def page_niveau(l, c, v):
@@ -145,22 +245,24 @@ def page_niveau(l, c, v):
     titre = titre_niveau(l)
     parties = [p for p in ps if p['kind'] == 'part']
     niveau = next((p for p in ps if p['kind'] == 'level'), None)
+    principal = niveau or ps[0]
     if parties:
         syllabus = ''.join('<h3>%s</h3>%s' % (e(p['name']), modules_html(c, p)) for p in parties)
     else:
-        syllabus = modules_html(c, niveau) if niveau else ''
-    principal = niveau or (ps[0] if ps else None)
-    resume = (principal or {}).get('contents', '')
-    cartes = ''.join(carte(p, p is principal) for p in ([niveau] if niveau else []) + parties)
+        syllabus = modules_html(c, principal)
+    premier = ((c['M'].get((parties[0] if parties else principal)['id']) or {}).get('modules') or [{}])[0]
+    offres = ''.join(offre(p, parties, p is principal) for p in ([niveau] if niveau else []) + parties)
     enligne = next((p for p in c['P'] if p['id'] == 'complete-online' and p.get('ready') is not False), None)
-    methode = ('<section class="container lp-pack"><h2 class="section-title">Every level, online</h2><ul class="obj-cards">%s</ul></section>'
-               % carte(enligne)) if enligne else ''
     i = [x['code'] for x in c['L']].index(l['code'])
     voisins = ''.join('<li><a href="%s">%s</a></li>' % (nom_page(x), e(titre_niveau(x))) for x in c['L'] if x is not l)
     suite = ''
     if i + 1 < len(c['L']):
         n = c['L'][i + 1]
-        suite = '<p class="lp-lead">Next step: <a href="%s">%s</a>.</p>' % (nom_page(n), e(titre_niveau(n)))
+        suite = '<p class="course-next">After %s: <a href="%s">%s &rarr;</a></p>' % (e(l['code']), nom_page(n), e(titre_niveau(n)))
+    gratuit = ('<a class="btn btn-clair btn-lg" href="../index.html?free#levels">Try Module 1 free</a>' if l['code'] == 'A0'
+               else '<a class="btn btn-clair btn-lg" href="../index.html?test">Not sure of your level? Free test</a>')
+    points = ['<b>%s</b>' % e(principal['contents']), 'Grammar explained in plain English',
+              'A recorded dialogue and dictation in every module', 'PDF and web editions, files yours to keep']
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Course', 'name': titre, 'description': c['I'].get(l['code'], ''), 'url': canon, 'inLanguage': 'en',
          'educationalLevel': l['code'], 'teaches': 'French (%s)' % l['code'],
@@ -168,26 +270,19 @@ def page_niveau(l, c, v):
          'offers': [{'@type': 'Offer', 'name': p['name'], 'price': p['usd'], 'priceCurrency': 'USD',
                      'category': 'Paid', 'availability': 'https://schema.org/InStock', 'url': canon} for p in ps]},
         fil_ld(titre, canon)]}
-    corps = '''<main class="exam-lp">
-<section class="lp-hero"><div class="container lp-hero-inner">
-<div class="lp-hero-text">
-%(fil)s
-<p class="eyebrow">French course for English speakers · Level %(code)s</p>
-<h1>%(titre)s</h1>
-<p class="lp-lead">%(intro)s</p>
-%(appel)s
-</div>
-<div class="lp-hero-visual"><div class="level-badge" aria-hidden="true"><b>%(code)s</b><span>%(nom)s</span><small>%(resume)s</small></div></div>
-</div></section>
-<section class="container lp-pack"><h2 class="section-title">Choose your course</h2><ul class="obj-cards">%(cartes)s</ul></section>
-<section class="container lp-format" id="syllabus"><h2 class="section-title">What you will learn, module by module</h2>%(syllabus)s%(suite)s</section>
-%(methode)s
-<section class="container lp-others"><h2>Other levels</h2><ul class="exam-links-list">%(voisins)s<li><a href="index.html">All French courses</a></li></ul></section>
-</main>
-''' % dict(fil=fil(titre), code=e(l['code']), titre=e(titre), intro=e(c['I'].get(l['code'], '')), appel=appel(l),
-           nom=e(l['name']), resume=e(resume), cartes=cartes, syllabus=syllabus, suite=suite, methode=methode,
-           voisins=voisins)
-    desc = '%s %s, written for English speakers, with audio in every module.' % (c['I'].get(l['code'], ''), resume)
+    corps = GABARIT % dict(
+        fil=fil(titre), code=e(l['code']), titre=e(titre), intro=e(c['I'].get(l['code'], '')), points=coches(points),
+        prix=principal['usd'], per=par_module(principal), acheter=acheter(principal), gratuit=gratuit, paiement=PAIEMENT,
+        m1=e(premier.get('titre', '')), contenu=e(principal['contents']),
+        desc=''.join('<p>%s</p>' % e(p['desc']) for p in (parties or [principal])),
+        offres=offres, inclus='<ul class="ticks inside-list">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in INCLUS),
+        editions=''.join('<div class="pay-card"><h3>%s</h3><p>%s</p></div>' % (e(a), e(b)) for a, b in EDITIONS),
+        syllabus=syllabus, suite=suite, auteur=AUTEUR,
+        risque=''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (COCHE, e(a), e(b)) for a, b in SANS_RISQUE),
+        methode=('<section class="container course-block"><p class="eyebrow">Going further?</p><h2 class="section-title">'
+                 'Every level, online</h2><ul class="offers">%s</ul></section>' % offre(enligne, [], False)) if enligne else '',
+        voisins=voisins, barre=acheter(principal, 'btn-rouge', 'Get it · $%s' % principal['usd']))
+    desc = '%s %s, written for English speakers, with audio in every module.' % (c['I'].get(l['code'], ''), principal['contents'])
     return tete_cours('%s · French course for English speakers | Pas à Pas FRENCH' % titre, desc, canon, ld, v) + entete() + corps + pied(v)
 
 
