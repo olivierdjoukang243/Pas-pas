@@ -1149,3 +1149,7 @@ body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 .syl[open] summary { border-bottom: 1px solid var(--ligne); }
 .syl .syllabus { margin: 0; border: 0; box-shadow: none; }
 .course-final .lp-cta .btn-clair { border-color: #fff; }
+/* pages d'examen plus courtes */
+.clamp4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.exam-format-d { margin-top: 1.6rem; }
+.exam-format-d .exam-format-page { padding: .4em 1.2em 1em; margin: 0; }
