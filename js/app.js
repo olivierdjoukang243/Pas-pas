@@ -25,6 +25,7 @@ function showView(v) {
     if (on && !s.hidden) first = false;
   });
   document.body.dataset.view = v;
+  if (v === "levels" || v === "inside") typeof loadModules === "function" && setTimeout(loadModules, 0);
   document.querySelectorAll("nav.nav a[href^='#']").forEach((a) => {
     const t = document.getElementById(a.getAttribute("href").slice(1));
     a.classList.toggle("on", v !== "home" && viewOf(t) === v);
@@ -593,7 +594,7 @@ function renderExams() {
     <p class="exam-packs">${p.packs ? t(`${p.packs} packs, all different: each purchase sends your next one.`, `${p.packs} packs, tous différents : chaque achat vous envoie le suivant.`) : t("At least 5 packs, all different: each purchase sends your next one.", "Au moins 5 packs, tous différents : chaque achat vous envoie le suivant.")}</p>
     ${formatHTML(examFormat(p.format))}
     <div class="exam-try"><button type="button" class="btn btn-rouge mini" data-essai="${p.id}" data-essai-nom="${p.exam}">${t("Try the listening paper free", "Essai gratuit : compréhension orale")}</button><a class="exam-more" href="${t("exams/", "examens/")}${p.id}.html">${t("Full format and details →", "Format complet et détails →")}</a></div>
-    <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
+    <div class="exam-buy"><span class="price">${price(p)}<small class="per-test">${t("6 complete tests · ", "6 sujets complets · ")}${amount(Math.round(p.usd / 6 * 100) / 100, Math.round(p.xaf / 6 / 25) * 25)} ${t("per test", "le sujet")}</small></span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
     ${isPre(p) ? `<p class="pre-note">${t("Emailed as soon as they're written. Cancel anytime for a full refund.", "Envoyés dès qu'ils sont rédigés. Annulable à tout moment, remboursement intégral.")}</p>` : ""}
   </div>`).join("") + EXAMS_SOON.map((e) => `<div class="pay-card exam-card" data-group="delf">
     <span class="tag soon">${t("Coming soon", "Bientôt")}</span>
@@ -883,8 +884,27 @@ function drawStep(step) {
   });
 }
 
+// Heavy data loaded only when needed (08/12/2026): the level test (js/leveltest.js) at the first
+// click, the module titles (js/modules.js) when the courses are shown or the page is idle.
+const loaded = {};
+function loadScript(name) {
+  if (loaded[name]) return loaded[name];
+  const app = document.querySelector('script[src*="js/app.js"]');
+  return (loaded[name] = new Promise((ok, ko) => {
+    if (!app) return ko(new Error("no app.js"));
+    const s = document.createElement("script");
+    s.src = app.getAttribute("src").replace("app.js", name);
+    s.onload = ok; s.onerror = () => { delete loaded[name]; ko(new Error(name)); };
+    document.head.appendChild(s);
+  }));
+}
+function loadModules() {
+  if (typeof MODULES !== "undefined" || !document.getElementById("levelPanel")) return;
+  loadScript("modules.js").then(() => { renderLevelPanel(); }).catch(() => {});
+}
+
 function openTest() {
-  if (typeof LEVEL_TEST === "undefined") return;
+  if (typeof LEVEL_TEST === "undefined") { loadScript("leveltest.js").then(openTest).catch(() => {}); return; }
   testStep = 0; testDone = []; compDone = [];
   const comp = LEVEL_TEST.comprehension && LEVEL_TEST.comprehension.length;
   openModal(`<div class="quiz quiz-intro">
@@ -1146,6 +1166,14 @@ async function loadReviews() {
 
 function renderReviews() {
   if (!$("#reviews")) return;
+  // near the exam offers: the 3 latest reviews of 4 or 5 stars, verified buyers only (no invented review)
+  const proof = $("#proofReviews");
+  if (proof) {
+    const best = [...reviewList].filter((r) => r.rating >= 4).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
+    proof.hidden = !best.length;
+    proof.innerHTML = best.map((r) => `<figure class="review mini-review"><div class="stars" aria-label="${r.rating} / 5">${"★".repeat(r.rating)}</div>
+      <blockquote>${esc(r.text.length > 220 ? r.text.slice(0, 217) + "…" : r.text)}</blockquote><figcaption>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ""}</figcaption></figure>`).join("");
+  }
   if (!reviewList.length) { $("#reviews").hidden = true; return; }
   const list = [...reviewList].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const avg = list.reduce((t, r) => t + r.rating, 0) / list.length;
@@ -1295,7 +1323,9 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
 { const b = new URLSearchParams(location.search).get("buy");
   if (b && byId(b)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
-if (new URLSearchParams(location.search).has("test") && typeof LEVEL_TEST !== "undefined") setTimeout(openTest, 300);
+if (new URLSearchParams(location.search).has("test")) setTimeout(openTest, 300);
+// the module titles: as soon as the courses are opened, otherwise once the page is idle
+if ("requestIdleCallback" in window) requestIdleCallback(loadModules, { timeout: 4000 }); else setTimeout(loadModules, 2500);
 
 // ====== Long texts: first lines shown, "Read more" unfolds the rest (nothing is removed) ======
 const CLAMPED = ".prod-body > p, .exam-card > p:not(.exam-levels):not(.exam-official):not(.pre-note):not(.exam-packs), .motive > p:not(.motive-tag):not(.motive-path), .clamp-me";
