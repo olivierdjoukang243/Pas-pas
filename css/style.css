@@ -1204,3 +1204,11 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .guarantee { padding: 1.4rem 1.1rem; }
   .footer-grid { gap: 1.2rem; }
 }
+
+/* Finitions (08/12/2026) : liste des examens sur deux colonnes, encadré du format, pied de page des pages d'examen */
+.exam-format-d { padding: 0; }
+.exam-page > h2 { font-family: var(--serif); color: var(--bleu); font-size: 1.5rem; margin: 1.6rem 0 .8rem; }
+@media (min-width: 760px) { .exam-index { grid-template-columns: 1fr 1fr; } }
+.exam-index li { align-content: start; }
+.footer:has(> .legal-row:only-child) { padding: 1.2rem 0 1.4rem; }
+.footer > .legal-row:only-child { margin-top: 0; padding-top: 0; border-top: 0; }
