@@ -195,13 +195,15 @@ def offre(p, parties, principal):
         acheter(p, 'btn-rouge btn-lg' if principal else 'btn-ghost btn-lg', 'Get %s · $%s' % (quoi, p['usd'])))
 
 
-AUTEUR = '''<section class="course-author"><div class="container author">
-<div class="author-visual"><div class="author-mark" oncontextmenu="return false" ondragstart="return false"><span aria-hidden="true">OD</span><i class="author-photo" role="img" aria-label="Olivier Djoukang"></i></div>
-<p class="author-name">Olivier Djoukang<small>Qualified teacher of French</small></p></div>
-<div class="author-body"><p class="eyebrow">Meet your teacher</p><h2 class="section-title">Learn with the teacher who wrote your course</h2>
-<p class="author-lead">Olivier has taught French in person since 2011 and online since 2023, to adults and children, almost all of them English speakers. Every text, dialogue, exercise and test in Pas à Pas was written from scratch, not adapted from an existing textbook, so his live lessons pick up exactly where your course leaves off.</p>
-<div class="author-stats"><div><b>Since 2011</b><span>teaching in person</span></div><div><b>Since 2023</b><span>teaching online</span></div><div><b>8,000+</b><span>lessons online</span></div><div><b>300+</b><span>learners online</span></div></div>
-</div></div></section>'''
+# Les chiffres de l'auteur (chiffres.py de l'atelier : en présentiel depuis 2011, 8,000+ leçons en ligne
+# depuis 2023, plus de 300 élèves) et les 104 modules du catalogue, sans photo (Olivier, 08/12/2026).
+CHIFFRES = ('<section class="proof-figures"><div class="container"><p class="eyebrow">Written by your teacher, not by an app</p>'
+            '<h2>A course built from thousands of real lessons</h2><div class="proof-grid">'
+            '<div><b>8,000+</b><span>online lessons taught since 2023</span></div>'
+            '<div><b>300+</b><span>learners taught online, adults and children</span></div>'
+            '<div><b>Since 2011</b><span>teaching French, in person then online</span></div>'
+            '<div><b>104</b><span>modules written from scratch for English speakers</span></div>'
+            '</div></div></section>')
 
 GABARIT = '''<main class="exam-lp course-lp">
 <section class="lp-hero"><div class="container lp-hero-inner">
@@ -215,9 +217,9 @@ GABARIT = '''<main class="exam-lp course-lp">
 <div class="lp-cta">%(gratuit)s</div>
 <p class="lp-note">%(paiement)s</p>
 </div>
-<div class="lp-hero-visual"><div class="course-cover" aria-hidden="true"><span class="sample-level">%(code)s</span><span class="sample-kicker">Module 1</span><strong>%(m1)s</strong><small>%(contenu)s</small></div></div>
+<div class="lp-hero-visual">%(apercu)s</div>
 </div></section>
-<section class="trust-strip"><div class="container trust-row"><div><b>104</b><span>modules, step by step</span></div><div><b>Since 2011</b><span>teaching French</span></div><div><b>8,000+</b><span>lessons online since 2023</span></div><div><b>300+</b><span>learners online</span></div></div></section>
+%(chiffres)s
 <section class="container course-block"><p class="eyebrow">By the end of this level</p><h2 class="section-title">What you will be able to do</h2>
 <div class="course-outcome">%(desc)s</div></section>
 <section class="container course-block" id="buy"><p class="eyebrow">Choose your course</p><h2 class="section-title">One payment, files yours to keep</h2><ul class="offers">%(offres)s</ul>
@@ -226,7 +228,6 @@ GABARIT = '''<main class="exam-lp course-lp">
 <div class="inside-grid">%(inclus)s<div class="inside-side">%(editions)s</div></div></div></section>
 <section class="container course-block" id="syllabus"><p class="eyebrow">The programme</p><h2 class="section-title">What you will learn, module by module</h2>%(syllabus)s%(suite)s
 <div class="lp-cta center">%(acheter)s</div></section>
-%(auteur)s
 <section class="container course-block"><div class="guarantee"><div class="guarantee-head"><p class="eyebrow">Try before you pay</p><h2>Start for free, decide later</h2></div>
 <ul class="guarantee-list">%(risque)s</ul><div class="guarantee-cta"><a class="btn btn-primary btn-lg" href="../index.html?free#levels">Get Module 1 free</a><a class="btn btn-ghost btn-lg" href="../index.html?test">Take the level test</a></div></div></section>
 %(methode)s
@@ -237,6 +238,22 @@ GABARIT = '''<main class="exam-lp course-lp">
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 '''
+
+
+def apercu(l, m):
+    """Le visuel du haut : un module ouvert dans l'édition web. Décor seulement (aria-hidden) : le titre du
+    module 1 vient des sources ; les rubriques sont celles de chaque module (accueil, « What's inside ») ;
+    l'exercice est fait de barres grises, aucune question ni réponse n'y est écrite."""
+    ondes = ''.join('<i style="height:%d%%"></i>' % h for h in (35, 60, 85, 50, 95, 65, 40, 75, 90, 55, 30, 70, 85, 45, 60, 35, 80, 50))
+    rubriques = ''.join('<span class="%s">%s</span>' % ('on' if i == 2 else '', x) for i, x in enumerate(
+        ('Vocabulary', 'Grammar', 'Listening', 'Dictation', 'Conversation', 'Test /20')))
+    return ('<div class="mock mod-mock" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><span>%s · Module 1</span></div>'
+            '<div class="mock-body"><p class="mod-mock-t">%s</p><div class="mod-tabs">%s</div>'
+            '<div class="mock-audio"><span class="mock-play"></span>%s</div><p class="mod-mock-q">Listening · recorded dialogue</p>'
+            '<div class="mock-opts"><p><i></i><s style="width:70%%"></s></p><p class="on"><i></i><s style="width:55%%"></s></p>'
+            '<p><i></i><s style="width:80%%"></s></p></div></div>'
+            '<div class="mock-result"><small>Example result</small><b>17 <small>/ 20</small></b><span>Module test</span></div></div>') % (
+        e(l['code']), e(m.get('titre', '')), rubriques, ondes)
 
 
 def page_niveau(l, c, v):
@@ -273,11 +290,11 @@ def page_niveau(l, c, v):
     corps = GABARIT % dict(
         fil=fil(titre), code=e(l['code']), titre=e(titre), intro=e(c['I'].get(l['code'], '')), points=coches(points),
         prix=principal['usd'], per=par_module(principal), acheter=acheter(principal), gratuit=gratuit, paiement=PAIEMENT,
-        m1=e(premier.get('titre', '')), contenu=e(principal['contents']),
+        apercu=apercu(l, premier),
         desc=''.join('<p>%s</p>' % e(p['desc']) for p in (parties or [principal])),
         offres=offres, inclus='<ul class="ticks inside-list">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in INCLUS),
         editions=''.join('<div class="pay-card"><h3>%s</h3><p>%s</p></div>' % (e(a), e(b)) for a, b in EDITIONS),
-        syllabus=syllabus, suite=suite, auteur=AUTEUR,
+        syllabus=syllabus, suite=suite, chiffres=CHIFFRES,
         risque=''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (COCHE, e(a), e(b)) for a, b in SANS_RISQUE),
         methode=('<section class="container course-block"><p class="eyebrow">Going further?</p><h2 class="section-title">'
                  'Every level, online</h2><ul class="offers">%s</ul></section>' % offre(enligne, [], False)) if enligne else '',

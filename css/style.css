@@ -1123,3 +1123,17 @@ body { font-size: 17px; }
 body:has(.buy-bar) { padding-bottom: 72px; }
 body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 @media (max-width: 700px) { .course-cover { max-width: 230px; } .hero-buy .btn { width: 100%; } .offer-main { transform: none; } }
+/* chiffres de l'auteur, sans photo, et aperçu de module (pages des cours) */
+.proof-figures { background: var(--bleu); color: #fff; padding: 2.6rem 0; text-align: center; }
+.proof-figures .eyebrow { color: #ffb3bb; }
+.proof-figures h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem); margin: .1em 0 1.4rem; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.proof-grid div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; padding: 1.2em 1em; }
+.proof-grid b { display: block; font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; color: #fff; }
+.proof-grid span { display: block; margin-top: .4em; font-size: .92rem; color: #d5daec; }
+@media (max-width: 760px) { .proof-grid { grid-template-columns: 1fr 1fr; } }
+.mod-mock-t { font-family: var(--serif); font-size: 1.25rem; color: var(--bleu); margin: 0 0 .7em; line-height: 1.2; }
+.mod-tabs { display: flex; flex-wrap: wrap; gap: .35em; margin-bottom: .9em; }
+.mod-tabs span { font-size: .72rem; font-weight: 600; padding: .3em .7em; border-radius: 999px; background: #eef1fb; color: var(--bleu); }
+.mod-tabs span.on { background: var(--rouge); color: #fff; }
+.mod-mock-q { font-size: .78rem; color: var(--gris); margin: .5em 0 .6em; }
