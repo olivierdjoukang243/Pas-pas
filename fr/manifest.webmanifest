@@ -1,0 +1,33 @@
+{
+  "name": "Pas à Pas FRENCH",
+  "short_name": "Pas à Pas",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#1d2f6f",
+  "icons": [
+    {
+      "src": "/img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/fr/",
+  "start_url": "/fr/",
+  "lang": "fr",
+  "dir": "ltr",
+  "description": "Sujets d'entraînement au DELF, au DALF, au TCF (Canada, Québec, tout public, DAP, IRN) et au TEF (Canada, Québec, Études, IRN) au format officiel, chronométrés comme le vrai examen, et cours en direct avec un professeur de français diplômé."
+}

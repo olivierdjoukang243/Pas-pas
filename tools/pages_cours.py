@@ -82,9 +82,10 @@ def pied(v):
   <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="../policies.html">Policies</a></p></div>
 </footer>
 <script src="../js/i18n.js?v=%s"></script>
+<script src="../js/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % v
+''' % (v, v)
 
 
 def fil(nom=None):
