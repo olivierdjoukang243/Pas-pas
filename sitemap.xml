@@ -282,4 +282,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/study-in-french.html"/>
   </url>
   <!-- examens:fin -->
-</urlset>
+<!-- cours:debut -->
+  <url>
+    <loc>https://pasapasfrench.com/courses/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-a0.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-a1.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-a2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-b1.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-b2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-c1.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/courses/french-c2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <!-- cours:fin -->
+  </urlset>

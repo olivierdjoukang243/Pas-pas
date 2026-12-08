@@ -1324,6 +1324,8 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   if (b && byId(b)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
 if (new URLSearchParams(location.search).has("test")) setTimeout(openTest, 300);
+// ?free: the free Module 1 window opens at once (link from the course pages, courses/*.html).
+if (new URLSearchParams(location.search).has("free")) setTimeout(openFree, 300);
 // the module titles: as soon as the courses are opened, otherwise once the page is idle
 if ("requestIdleCallback" in window) requestIdleCallback(loadModules, { timeout: 4000 }); else setTimeout(loadModules, 2500);
 
