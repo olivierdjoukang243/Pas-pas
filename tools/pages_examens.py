@@ -37,7 +37,7 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 
 T = {
     'en': {'dir': 'exams', 'racine': '../', 'autre': 'fr', 'locale': 'en_US', 'home': 'index.html',
            'accueil': 'Home', 'liste': 'Practice tests', 'retour': 'Back to the shop', 'acheter': 'Buy',
-           'format': 'Test format', 'ecrit': 'Written sections: %s in one sitting.', 'prep': 'preparation time',
+           'format': 'Test format', 'format_s': 'papers, timings, marking', 'ecrit': 'Written sections: %s in one sitting.', 'prep': 'preparation time',
            'source': 'Source:', 'nclc': 'NCLC levels', 'autres': 'Other practice tests',
            'packs': '%d packs, all different: each purchase sends your next one.',
            'tous': 'All practice tests', 'groupes': {'delf': 'DELF and DALF', 'tcf': 'TCF', 'tef': 'TEF'},
@@ -69,7 +69,7 @@ T = {
            'liste_essai': 'Every exam has a free listening paper: try it before you buy.'},
     'fr': {'dir': 'fr/examens', 'racine': '../../', 'autre': 'en', 'locale': 'fr_FR', 'home': 'fr/index.html',
            'accueil': 'Accueil', 'liste': 'Préparation aux examens', 'retour': 'Retour à la boutique',
-           'acheter': 'Acheter', 'format': "Format de l'examen", 'ecrit': 'Épreuves collectives : %s d’affilée.',
+           'acheter': 'Acheter', 'format': "Format de l'examen", 'format_s': 'épreuves, durées, notation', 'ecrit': 'Épreuves collectives : %s d’affilée.',
            'prep': 'préparation', 'source': 'Source :', 'nclc': 'Niveaux NCLC',
            'autres': "Autres sujets d'entraînement",
            'packs': '%d packs, tous différents : chaque achat vous envoie le suivant.',
@@ -164,6 +164,16 @@ def format_html(x, src, lg):
             t['nclc'], e(n['target']), tete, corps, e(n['note']), t['source'], e(n['source']))
     h += '\n<p class="exam-source">%s %s</p></div>' % (t['source'], e(src)) if src else '</div>'
     return h
+
+
+def format_replie(x, src, lg):
+    """Le format de l'examen replié sous un titre cliquable : le texte reste dans la page (Google le lit)."""
+    h = format_html(x, src, lg)
+    if not h:
+        return ''
+    h = h.replace('<h2>%s</h2>\n' % T[lg]['format'], '', 1)
+    return '<details class="syl exam-format-d"><summary><b>%s</b><span>%s</span></summary>%s</details>' % (
+        T[lg]['format'], T[lg]['format_s'], h)
 
 
 def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
@@ -287,11 +297,11 @@ def maquette(p, c, lg):
         exemple=t['exemple'], res=res)
 
 
-def avantages(p, c, lg):
+def avantages(p, c, lg, court=False):
     t = T[lg]
     x, _ = format_de(p, c, lg)
     note = t['b_note'] + (t['b_699'] if groupe(p) == 'tcf' else '') + (t['b_nclc'] if (x or {}).get('nclc') else '')
-    items = [t['b_sujets'] % 6, t['b_chrono'], note, t['b_prod']]
+    items = ([] if court else [t['b_sujets'] % 6]) + [t['b_chrono'], note, t['b_prod']]
     if p.get('packs'):
         items.append(t['b_packs'] % p['packs'])
     coche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>'
@@ -362,15 +372,12 @@ def page_examen(p, c, lg, v):
 </div>
 <div class="lp-hero-visual">%(maquette)s</div>
 </div></section>
-%(etapes)s
 <section class="container lp-pack">
 <h2 class="section-title">%(pack_t)s</h2>
 <p class="exam-levels">%(cont)s</p>
-<p>%(desc)s</p>
+<p class="clamp4">%(desc)s</p>
 <div class="exam-page-buy"><span class="price">%(prix)s</span><a class="btn btn-primary" href="%(r)s%(home)s?buy=%(id)s#exams">%(acheter)s</a></div>
 <p class="exam-packs">%(packs)s</p>
-</section>
-<section class="container lp-format">
 %(format)s
 </section>
 <section class="lp-final"><div class="container">
@@ -384,10 +391,10 @@ def page_examen(p, c, lg, v):
 </main>
 ''' % dict(fil=fil(lg, nom), niveau=e(p['level']), nom=e(nom), premiere=e(premiere),
            off=('<p class="exam-official" lang="fr">%s</p>\n' % e(off)) if off else '', cont=e(cont), desc=e(desc),
-           avantages=avantages(p, c, lg), boutons=boutons(p, lg, clair=True), note=t['essai_note'],
-           maquette=maquette(p, c, lg), etapes=etapes(lg), pack_t=t['pack_t'],
+           avantages=avantages(p, c, lg, court=True), boutons=boutons(p, lg, clair=True), note=t['essai_note'],
+           maquette=maquette(p, c, lg), pack_t=t['pack_t'],
            prix=prix(p, lg), r=r, home=t['home'], id=p['id'], acheter=t['acheter'],
-           packs=t['packs'] % p['packs'] if p.get('packs') else '', format=format_html(x, src, lg),
+           packs=t['packs'] % p['packs'] if p.get('packs') else '', format=format_replie(x, src, lg),
            final_t=t['final_t'], final_p=t['final_p'], boutons_clairs=boutons(p, lg, clair=True),
            autres_t=t['autres'], autres=autres, tous=t['tous'])
     alt_en, alt_fr = url('en', p['id'] + '.html'), url('fr', p['id'] + '.html')
