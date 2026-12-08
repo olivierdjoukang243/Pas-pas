@@ -1,0 +1,33 @@
+{
+  "name": "Pas à Pas FRENCH",
+  "short_name": "Pas à Pas",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#1d2f6f",
+  "icons": [
+    {
+      "src": "/img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "start_url": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "description": "Learn French from Introduction to Advanced (C2) with 104 modules and 13 progress tests, written for English speakers by a qualified teacher, and try Module 1 for free."
+}

@@ -204,6 +204,7 @@ def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
   <link rel="alternate" hreflang="x-default" href="%(alt_en)s">
   <link rel="icon" href="%(r)simg/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="%(r)simg/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="manifest" href="%(man)s">
   <link rel="apple-touch-icon" href="%(r)simg/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -212,7 +213,8 @@ def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
 </head>
 <body>
 ''' % dict(lg=lg, canon=canon, csp=CSP, titre=e(titre), desc=e(desc), locale=T[lg]['locale'], site=SITE,
-           alt_en=alt_en, alt_fr=alt_fr, r=r, v=v, ld=json.dumps(ld, ensure_ascii=False, separators=(',', ':')))
+           alt_en=alt_en, alt_fr=alt_fr, r=r, v=v,
+           man=r + ('fr/' if lg == 'fr' else '') + 'manifest.webmanifest', ld=json.dumps(ld, ensure_ascii=False, separators=(',', ':')))
 
 
 def entete(lg, autre_lien):
@@ -239,9 +241,10 @@ def pied(lg, v):
 </footer>
 <script src="%sjs/i18n.js?v=%s"></script>
 <script src="%sjs/essai.js?v=%s"></script>
+<script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v)
+''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):
