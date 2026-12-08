@@ -1043,8 +1043,11 @@ body { font-size: 17px; }
   .mobile-cta { display: flex; gap: .5em; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: .6em 12px calc(.6em + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--ligne); box-shadow: 0 -6px 20px rgba(20, 25, 60, .12); backdrop-filter: blur(6px); }
   .mobile-cta .btn { flex: 1; padding: .75em .6em; font-size: .92rem; }
   .mobile-cta .btn-clair { border-color: var(--bleu); }
-  body { padding-bottom: 76px; }
-  .chatbot { bottom: 84px !important; }
+  body:has(.mobile-cta) { padding-bottom: 100px; }
+  /* la bulle d'aide se range dans la barre, à droite des deux boutons : elle ne couvre plus le texte */
+  .mobile-cta { padding-right: 74px; }
+  body:has(.mobile-cta) .chatbot:not(.open) { right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body:has(.mobile-cta) .chatbot:not(.open) .chat-bubble { box-shadow: none; padding: .7em .85em; }
 }
 .per-test { display: block; font-size: .78rem; font-weight: 500; color: var(--vert); }
 .hero-proofline { margin: 0 0 .8em; font-size: .95rem; color: #3b3f4a; }
