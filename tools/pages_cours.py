@@ -220,18 +220,10 @@ GABARIT = '''<main class="exam-lp course-lp">
 <div class="lp-hero-visual">%(apercu)s</div>
 </div></section>
 %(chiffres)s
-<section class="container course-block"><p class="eyebrow">By the end of this level</p><h2 class="section-title">What you will be able to do</h2>
-<div class="course-outcome">%(desc)s</div></section>
-<section class="container course-block" id="buy"><p class="eyebrow">Choose your course</p><h2 class="section-title">One payment, files yours to keep</h2><ul class="offers">%(offres)s</ul>
-<p class="lp-note center">%(paiement)s</p></section>
-<section class="block-band"><div class="container course-block"><p class="eyebrow">What's inside</p><h2 class="section-title">Every module includes</h2>
-<div class="inside-grid">%(inclus)s<div class="inside-side">%(editions)s</div></div></div></section>
-<section class="container course-block" id="syllabus"><p class="eyebrow">The programme</p><h2 class="section-title">What you will learn, module by module</h2>%(syllabus)s%(suite)s
-<div class="lp-cta center">%(acheter)s</div></section>
-<section class="container course-block"><div class="guarantee"><div class="guarantee-head"><p class="eyebrow">Try before you pay</p><h2>Start for free, decide later</h2></div>
-<ul class="guarantee-list">%(risque)s</ul><div class="guarantee-cta"><a class="btn btn-primary btn-lg" href="../index.html?free#levels">Get Module 1 free</a><a class="btn btn-ghost btn-lg" href="../index.html?test">Take the level test</a></div></div></section>
-%(methode)s
-<section class="course-final"><div class="container"><h2>Start %(titre)s today</h2><p>%(intro)s</p><div class="lp-cta center">%(acheter)s</div><p class="lp-note">%(paiement)s</p></div></section>
+<section class="container course-block" id="buy"><p class="eyebrow">Choose your course</p><h2 class="section-title">One payment, files yours to keep</h2><ul class="offers">%(offres)s</ul></section>
+<section class="container course-block"><div class="inside-strip"><b>Every module includes</b>%(inclus)s</div></section>
+<section class="container course-block" id="syllabus"><p class="eyebrow">The programme</p><h2 class="section-title">What you will learn</h2>%(syllabus)s%(suite)s</section>
+<section class="course-final"><div class="container"><h2>Start %(titre)s today</h2><div class="lp-cta center">%(acheter)s%(gratuit)s</div><p class="lp-note">%(paiement)s</p></div></section>
 <section class="container lp-others"><h2>Other levels</h2><ul class="exam-links-list">%(voisins)s<li><a href="index.html">All French courses</a></li></ul></section>
 </main>
 <div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · $%(prix)s</span>%(barre)s</div></div>
@@ -264,9 +256,11 @@ def page_niveau(l, c, v):
     niveau = next((p for p in ps if p['kind'] == 'level'), None)
     principal = niveau or ps[0]
     if parties:
-        syllabus = ''.join('<h3>%s</h3>%s' % (e(p['name']), modules_html(c, p)) for p in parties)
+        syllabus = ''.join('<details class="syl"%s><summary><b>%s</b><span>%s</span></summary>%s</details>' % (
+            '', e(p['name']), e(p['contents']), modules_html(c, p)) for k, p in enumerate(parties))
     else:
-        syllabus = modules_html(c, principal)
+        syllabus = '<details class="syl"><summary><b>%s</b><span>%s</span></summary>%s</details>' % (
+            e(principal['name']), e(principal['contents']), modules_html(c, principal))
     premier = ((c['M'].get((parties[0] if parties else principal)['id']) or {}).get('modules') or [{}])[0]
     offres = ''.join(offre(p, parties, p is principal) for p in ([niveau] if niveau else []) + parties)
     enligne = next((p for p in c['P'] if p['id'] == 'complete-online' and p.get('ready') is not False), None)
@@ -292,7 +286,7 @@ def page_niveau(l, c, v):
         prix=principal['usd'], per=par_module(principal), acheter=acheter(principal), gratuit=gratuit, paiement=PAIEMENT,
         apercu=apercu(l, premier),
         desc=''.join('<p>%s</p>' % e(p['desc']) for p in (parties or [principal])),
-        offres=offres, inclus='<ul class="ticks inside-list">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in INCLUS),
+        offres=offres, inclus='<ul class="inside-chips">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in INCLUS),
         editions=''.join('<div class="pay-card"><h3>%s</h3><p>%s</p></div>' % (e(a), e(b)) for a, b in EDITIONS),
         syllabus=syllabus, suite=suite, chiffres=CHIFFRES,
         risque=''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (COCHE, e(a), e(b)) for a, b in SANS_RISQUE),

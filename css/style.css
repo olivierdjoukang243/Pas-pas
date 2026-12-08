@@ -1137,3 +1137,15 @@ body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 .mod-tabs span { font-size: .72rem; font-weight: 600; padding: .3em .7em; border-radius: 999px; background: #eef1fb; color: var(--bleu); }
 .mod-tabs span.on { background: var(--rouge); color: #fff; }
 .mod-mock-q { font-size: .78rem; color: var(--gris); margin: .5em 0 .6em; }
+/* pages des cours plus courtes : contenu d'un module en une bande, programme replié */
+.inside-strip { background: #eef1fb; border-radius: 18px; padding: 1.1em 1.3em; display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; }
+.inside-strip > b { color: var(--bleu); }
+.inside-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4em; }
+.inside-chips li { background: #fff; border: 1px solid #d7ddf2; border-radius: 999px; padding: .3em .8em; font-size: .85rem; }
+.offer-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.syl { background: #fff; border: 1px solid var(--ligne); border-radius: 16px; margin: 0 0 .8rem; box-shadow: var(--shadow); }
+.syl summary { cursor: pointer; padding: 1em 1.2em; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3em 1em; color: var(--bleu); }
+.syl summary span { color: var(--gris); font-size: .88rem; }
+.syl[open] summary { border-bottom: 1px solid var(--ligne); }
+.syl .syllabus { margin: 0; border: 0; box-shadow: none; }
+.course-final .lp-cta .btn-clair { border-color: #fff; }
