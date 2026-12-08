@@ -1174,3 +1174,33 @@ body:has(.buy-bar) .exam-lp ~ .footer { padding-bottom: 5.5rem; }
 .footer .exam-links li { margin: 0; }
 .footer .exam-links li a { display: inline-block; padding: .4em .9em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .05); color: #dfe3f2; font-size: .86rem; font-weight: 500; transition: background .15s, border-color .15s; }
 .footer .exam-links li a:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); color: #fff; }
+
+/* Espacements resserrés sur tout le site (Olivier, 08/12/2026 : « trop d'espacement inutile ») */
+.hero { padding-block: clamp(1.6rem, 4vw, 3rem); }
+.hero-cta { margin: 1.3em 0 .9em; }
+.hero-caption { margin-top: 1.2rem; }
+main > section.view-first:not(.hero) { padding-top: 2.2rem; }
+.steps { margin-block: .6rem 1rem; }
+.trust-strip { margin-top: 1.6rem; }
+.block { padding: 2.6rem 0 .6rem; }
+.block-head { margin-bottom: 1.2rem; }
+.block-band { margin-top: 2rem; padding-bottom: 2rem; }
+.guarantee { padding: 1.8rem 2.2rem; gap: 1.2rem 3rem; }
+.block:has(> .guarantee) { padding-bottom: 1.8rem; }
+.faq { padding: 1.6rem 0 2.4rem; }
+.footer { padding: 2rem 0 3.5rem; }
+.lp-hero { padding: clamp(1.2rem, 3vw, 2.2rem) 0 clamp(1.8rem, 4vw, 2.8rem); }
+.lp-steps { padding: 2rem 0 .6rem; }
+.lp-pack, .lp-format { padding-top: 1.6rem; }
+.lp-others { padding: 1.6rem 0 1.8rem; }
+.lp-final { margin-top: 2rem; padding: 2rem 0; }
+.exam-lp .exam-page { padding-top: 1.6rem; }
+.course-block { padding-top: 2rem; }
+.course-final { margin-top: 2rem; padding: 2rem 0; }
+.proof-figures { padding: 1.8rem 0; }
+.proof-figures h2 { margin-bottom: 1rem; }
+@media (max-width: 700px) {
+  .block { padding-top: 2rem; }
+  .guarantee { padding: 1.4rem 1.1rem; }
+  .footer-grid { gap: 1.2rem; }
+}
