@@ -395,6 +395,94 @@ def page_examen(p, c, lg, v):
             + entete(lg, autre_lien) + corps + pied(lg, v))
 
 
+
+# ---- Pages par objectif (Olivier, 08/12/2026) : un projet, les examens qui y mènent, l'essai gratuit.
+# Les textes reprennent ceux de « Quel examen vous faut-il ? » des accueils ; les examens, leurs noms,
+# contenus et prix viennent de products.js, la cible NCLC de exam-formats(-fr).js.
+OBJECTIFS = [
+    {'id': {'en': 'immigrate-to-canada', 'fr': 'immigrer-au-canada'}, 'examens': ['tcf-canada', 'tef-canada', 'tcf-quebec'],
+     'titre': {'en': 'Immigrate to Canada or Québec', 'fr': 'Immigrer au Canada ou au Québec'},
+     'texte': {'en': 'The TCF Canada and the TEF Canada, the TCF Québec and the TEF Québec (TEFAQ) give the French scores required '
+                     'for immigration applications (NCLC levels or the Québec scale). Each program sets its own minimum level, so '
+                     'check the current rules with the relevant authority.',
+               'fr': 'Le TCF Canada et le TEF Canada, le TCF Québec et le TEF Québec (TEFAQ) donnent les résultats de français '
+                     'exigés pour les demandes d’immigration (niveaux NCLC ou échelle québécoise). Chaque programme fixe son '
+                     'propre niveau minimum : vérifiez les règles en vigueur auprès de l’autorité concernée.'},
+     'nclc': 'tcf-canada'},
+    {'id': {'en': 'france-residence-citizenship', 'fr': 'sejour-nationalite-france'}, 'examens': ['tcf-irn', 'tef-irn'],
+     'titre': {'en': 'Residence permit or citizenship in France', 'fr': 'Titre de séjour ou nationalité française'},
+     'texte': {'en': 'The TCF IRN and the TEF IRN are the tests for residence permits and citizenship in France. Each program '
+                     'sets its own minimum level, so check the current rules with the relevant authority.',
+               'fr': 'Le TCF IRN et le TEF IRN sont les tests des titres de séjour et de la nationalité en France. Chaque '
+                     'programme fixe son propre niveau minimum : vérifiez les règles en vigueur auprès de l’autorité concernée.'}},
+    {'id': {'en': 'study-in-french', 'fr': 'etudier-en-francais'}, 'examens': ['delf-b2', 'dalf-c1', 'tcf-dap', 'tef-etudes'],
+     'titre': {'en': 'Study at a French-speaking university', 'fr': 'Étudier dans une université francophone'},
+     'texte': {'en': 'DELF B2 is the level many universities require of international students. In France, DALF C1 or C2 '
+                     'exempts you from the language test for admission. To apply for the first year of an undergraduate '
+                     'degree in France, you need the TCF DAP or the TEF Études.',
+               'fr': 'Le DELF B2 est le niveau demandé par beaucoup d’universités aux étudiants internationaux. En France, le '
+                     'DALF C1 ou C2 dispense du test de langue à l’admission. Pour une demande d’admission en première année '
+                     'de licence en France, il faut le TCF DAP ou le TEF Études.'}},
+]
+OBJ_T = {'en': {'eyebrow': 'Your goal', 'examens': 'The exams for this goal', 'choisir': 'Which one?',
+                'details': 'Format and details', 'buts': 'Other goals', 'par': 'per test'},
+         'fr': {'eyebrow': 'Votre projet', 'examens': 'Les examens pour ce projet', 'choisir': 'Lequel choisir ?',
+                'details': 'Format et détails', 'buts': 'Autres projets', 'par': 'le sujet'}}
+
+
+def par_sujet(p):
+    return '$%.2f · %s FCFA' % (p['usd'] / 6, '{:,}'.format(int(round(p['xaf'] / 6 / 25) * 25)).replace(',', ' '))
+
+
+def page_objectif(o, c, lg, v):
+    t, r, ot = T[lg], T[lg]['racine'], OBJ_T[lg]
+    ps = [next(q for q in c['E'] if q['id'] == i) for i in o['examens']]
+    ps = [p for p in ps if p.get('ready') is not False]
+    canon = url(lg, o['id'][lg] + '.html')
+    titre = o['titre'][lg]
+    cible = ''
+    if o.get('nclc'):
+        x, _ = format_de(next(q for q in c['E'] if q['id'] == o['nclc']), c, lg)
+        if x and x.get('nclc'):
+            cible = '<p class="lp-lead"><b>%s</b></p>' % e(x['nclc']['target'])
+    cartes = ''.join(
+        '<li class="obj-card"><p class="eyebrow">%s</p><h3>%s</h3><p>%s</p><p class="price">%s<small class="per-test">%s %s</small></p>'
+        '<div class="lp-cta"><button type="button" class="btn btn-rouge mini" data-essai="%s" data-essai-nom="%s">%s</button>'
+        '<a class="btn btn-ghost mini" href="%s.html">%s</a></div></li>' % (
+            e(p['level']), e(texte(p, c, lg, 'name')), e(texte(p, c, lg, 'contents')), prix(p, lg), par_sujet(p), ot['par'],
+            p['id'], e(p['exam']), t['essai_court'], p['id'], ot['details']) for p in ps)
+    autres = ''.join('<li><a href="%s.html">%s</a></li>' % (x['id'][lg], e(x['titre'][lg])) for x in OBJECTIFS if x is not o)
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ItemList', 'name': titre, 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'url': url(lg, p['id'] + '.html'), 'name': texte(p, c, lg, 'name')}
+            for i, p in enumerate(ps)]}, fil_ld(lg, titre, canon)]}
+    corps = """<main class="exam-lp">
+<section class="lp-hero"><div class="container lp-hero-inner">
+<div class="lp-hero-text">
+%(fil)s
+<p class="eyebrow">%(eyebrow)s</p>
+<h1>%(titre)s</h1>
+<p class="lp-lead">%(texte)s</p>
+%(cible)s
+<div class="lp-cta"><button type="button" class="btn btn-rouge btn-lg" data-essai="%(premier)s" data-essai-nom="%(premier_nom)s">%(essai)s</button></div>
+<p class="lp-note">%(note)s</p>
+</div>
+<div class="lp-hero-visual">%(maquette)s</div>
+</div></section>
+<section class="container lp-pack"><h2 class="section-title">%(examens)s</h2><ul class="obj-cards">%(cartes)s</ul></section>
+%(etapes)s
+<section class="container lp-others"><h2>%(buts)s</h2><ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul></section>
+</main>
+""" % dict(fil=fil(lg, titre), eyebrow=ot['eyebrow'], titre=e(titre), texte=e(o['texte'][lg]), cible=cible,
+           premier=ps[0]['id'], premier_nom=e(ps[0]['exam']), essai=t['essai'], note=t['essai_note'],
+           maquette=maquette(ps[0], c, lg), examens=ot['examens'], cartes=cartes, etapes=etapes(lg), buts=ot['buts'],
+           autres=autres, tous=t['tous'])
+    autre = 'fr' if lg == 'en' else 'en'
+    autre_lien = r + ('fr/examens/' if lg == 'en' else 'exams/') + o['id'][autre] + '.html'
+    meta = o['texte'][lg].split('. ')[0] + '.'
+    return (tete(lg, '%s | Pas à Pas FRENCH' % titre, meta, canon, url('en', o['id']['en'] + '.html'),
+                 url('fr', o['id']['fr'] + '.html'), ld, v) + entete(lg, autre_lien) + corps + pied(lg, v))
+
 def page_liste(c, lg, v):
     t, r = T[lg], T[lg]['racine']
     vendus = [p for p in c['E'] if p.get('ready') is not False]
@@ -427,10 +515,13 @@ def page_liste(c, lg, v):
 <div class="lp-hero-visual">%s</div>
 </div></section>
 <section class="container exam-page">
+<ul class="goal-links">%s</ul>
 %s</section>
 %s
 </main>
-''' % (fil(lg), t['liste_titre'], t['liste_desc'], t['liste_essai'], maquette(p0, c, lg), blocs, etapes(lg))
+''' % (fil(lg), t['liste_titre'], t['liste_desc'], t['liste_essai'], maquette(p0, c, lg),
+       ''.join('<li><a href="%s.html"><b>%s</b><span>%s</span></a></li>' % (o['id'][lg], e(o['titre'][lg]), e(', '.join(
+           next(q['exam'] for q in c['E'] if q['id'] == i) for i in o['examens']))) for o in OBJECTIFS), blocs, etapes(lg))
     autre_lien = r + ('fr/examens/index.html' if lg == 'en' else 'exams/index.html')
     return (tete(lg, '%s | Pas à Pas FRENCH' % t['liste_titre'], t['liste_desc'], canon,
                  url('en', ''), url('fr', ''), ld, v) + entete(lg, autre_lien) + corps + pied(lg, v))
@@ -466,10 +557,11 @@ def liens_accueil(c, lg):
 
 def plan(c):
     vendus = [p for p in c['E'] if p.get('ready') is not False]
-    noms = ['index.html'] + [p['id'] + '.html' for p in vendus]
+    paires = [('index.html', 'index.html')] + [(p['id'] + '.html',) * 2 for p in vendus] + [
+        (o['id']['en'] + '.html', o['id']['fr'] + '.html') for o in OBJECTIFS]
     out = []
-    for n in noms:
-        en_, fr_ = url('en', n), url('fr', n)
+    for n, nf in paires:
+        en_, fr_ = url('en', n), url('fr', nf)
         en_, fr_ = (en_[:-len('index.html')], fr_[:-len('index.html')]) if n == 'index.html' else (en_, fr_)
         alt = ('\n    <xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                '\n    <xhtml:link rel="alternate" hreflang="fr" href="%s"/>'
@@ -491,6 +583,9 @@ def main():
             open(os.path.join(d, p['id'] + '.html'), 'w', encoding='utf-8').write(page_examen(p, c, lg, v))
             n += 1
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_liste(c, lg, v))
+        for o in OBJECTIFS:
+            open(os.path.join(d, o['id'][lg] + '.html'), 'w', encoding='utf-8').write(page_objectif(o, c, lg, v))
+            n += 1
         accueil = os.path.join(ICI, *T[lg]['home'].split('/'))
         poser(accueil, liens_accueil(c, lg), '<div class="container legal-row">')
         poser_entre(accueil, '<!-- maquette:debut -->', '<!-- maquette:fin -->', visuel_accueil(c, lg))
