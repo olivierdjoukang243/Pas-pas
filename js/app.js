@@ -446,6 +446,22 @@ function methodSaving() {
   return { usd: levels.reduce((s, p) => s + p.usd, 0) - m.usd, xaf: levels.reduce((s, p) => s + p.xaf, 0) - m.xaf };
 }
 
+// ====== Covers ======
+// One illustration per product, with no text in it (atelier: couvertures.py); the page lays the level
+// on it in English or French. COVERS lists the covers already in img/covers/: any other product shows
+// the graphic cover in its level colours, so a missing image never leaves a hole.
+const COVERS = new Set([]);
+const COVER_HUE = { DELF: 168, DALF: 286, TCF: 227, TEF: 7, Live: 38 };
+function coverHTML(p, cls = "") {
+  const id = p.kind === "live" ? "live" : p.id, img = COVERS.has(id), l = levelOf(p.level);
+  const hue = l ? l.hue : COVER_HUE[p.level] ?? 227;
+  const [big, ...rest] = p.kind === "exam" ? p.exam.split(" ") : [p.kind === "live" ? t("Live", "Direct") : p.level];
+  const small = p.kind === "exam" ? rest.join(" ") : p.kind === "part" ? t(`Part ${p.part}`, `Partie ${p.part}`)
+    : p.kind === "level" ? t("Full level", "Niveau entier") : p.kind === "method" ? t("Complete method", "Méthode complète")
+    : p.kind === "live" ? t("With Olivier", "Avec Olivier") : "";
+  return `<div class="cover${img ? " has-img" : ""}${cls ? " " + cls : ""}" style="--h:${hue}" aria-hidden="true">${img ? `<img src="${FR ? "../" : ""}img/covers/${id}.webp" alt="" loading="lazy" width="1200" height="800">` : ""}<b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
+}
+
 // ====== Levels ======
 function renderLevelTabs() {
   if (!$("#levelTabs")) return;
@@ -478,6 +494,7 @@ function modulesHTML(p) {
 function productRow(p) {
   const saving = p.kind === "level" ? levelSaving(p.level) : null;
   return `<li class="prod">
+    ${coverHTML(p, "cover-prod")}
     <div class="prod-body">
       <strong>${p.name}</strong>
       <small>${p.contents}${saving ? ` · <span class="ok">save ${amount(saving.usd, saving.xaf)} vs. buying both parts</span>` : ""}</small>
@@ -512,7 +529,7 @@ function renderMethod() {
   if (!$("#methodBand")) return;
   const m = byId("complete-method");
   const s = methodSaving();
-  $("#methodBand").innerHTML = `<div>
+  $("#methodBand").innerHTML = `${coverHTML(m, "cover-method")}<div>
       <p class="eyebrow">Best value · A0 to B1 · files to keep</p>
       <h2>The Foundations Method</h2>
       <p>${m.desc}</p>
@@ -534,7 +551,7 @@ function renderMethodOnline() {
   if (!box || !o) return;
   const levels = o.includes.map(byId);
   const s = levels.every(Boolean) ? { usd: levels.reduce((a, p) => a + p.usd, 0) - o.usd, xaf: levels.reduce((a, p) => a + p.xaf, 0) - o.xaf } : null;
-  box.innerHTML = `<div>
+  box.innerHTML = `${coverHTML(o, "cover-method")}<div>
       <p class="eyebrow">Introduction to Advanced · lifetime access</p>
       <h2>The Complete Method Online</h2>
       <p>${o.desc}</p>
@@ -587,6 +604,7 @@ function formatHTML(x) {
 
 function renderExams() {
   $("#examSoon").innerHTML = EXAM_PACKS.map((p) => `<div class="pay-card exam-card" data-group="${p.level === "TCF" ? "tcf" : p.level === "TEF" ? "tef" : "delf"}">
+    ${coverHTML(p, "cover-exam")}
     <span class="tag${isPre(p) ? " pre" : buyable(p) ? "" : " soon"}">${isPre(p) ? t("Pre-order", "Précommande") : buyable(p) ? p.level : waitTag(p)}</span>
     <h3>${p.exam}</h3>
     ${(examFormat(p.format) || {}).official ? `<p class="exam-official" lang="fr">${examFormat(p.format).official}</p>` : ""}
