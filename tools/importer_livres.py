@@ -38,7 +38,7 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-
 T = {
     'en': {'dir': 'books', 'racine': '../', 'home': 'index.html', 'autre': 'fr', 'langue': 'Version française',
            'locale': 'en_US', 'accueil': 'Home', 'liste': 'French readers', 'retour': 'Back to the shop',
-           'eyebrow': 'French reader · Level %s', 'serie': 'Pas à Pas FRENCH readers',
+           'eyebrow': 'French reader · %s', 'serie': 'Pas à Pas FRENCH readers',
            'checks': ['<b>%d illustrated stories</b>, each one complete', '%s',
                       'A glossary and comprehension questions after every story, with the answer key',
                       'A PDF to read or print, and a web edition that corrects your answers',
@@ -50,11 +50,12 @@ T = {
                    'sent to you today',
            'comment': 'How to read this book', 'histoires': 'The %d stories', 'offerte': 'free',
            'final': 'Read all %d stories', 'autres': 'Other books in the collection', 'tous': 'All the books',
-           'liste_titre': 'French readers: short stories by level', 'liste_h1': 'French readers, from A0 to B2',
+           'liste_titre': 'French readers: short stories by level', 'liste_h1': 'French readers, from absolute beginner to upper intermediate',
            'liste_lead': 'Twenty illustrated stories in every book, written for your level, with a glossary and '
-                         'questions after each one. Story 1 of every book is free.',
-           'voir': 'See the book', 'prix_de': '%s', 'niveau': 'Level %s',
-           'desc': '%s. %d illustrated stories in French for level %s, with a glossary and questions. Story 1 free.',
+                         'questions after each one. Story 1 of every book is free. Read them on your own, with '
+                         'your teenagers, or aloud to your children at bedtime.',
+           'voir': 'See the book', 'prix_de': '%s', 'niveau': '%s',
+           'desc': '%s. %d illustrated stories in French for %s learners, with a glossary and questions. Story 1 free.',
            'produit_contenu': '%d illustrated stories · PDF and web edition',
            'apropos': 'About the series'},
     'fr': {'dir': 'fr/livres', 'racine': '../../', 'home': 'fr/index.html', 'autre': 'en', 'langue': 'English version',
@@ -74,12 +75,69 @@ T = {
            'liste_titre': 'Livres de lecture en français facile, par niveau',
            'liste_h1': 'Des livres de lecture, de A0 à B2',
            'liste_lead': 'Vingt histoires illustrées dans chaque livre, écrites pour votre niveau, avec un glossaire '
-                         'et des questions après chacune. L’histoire 1 de chaque livre est offerte.',
+                         'et des questions après chacune. L’histoire 1 de chaque livre est offerte. Lisez-les seul, '
+                         'avec vos ados, ou à voix haute à vos enfants le soir.',
            'voir': 'Voir le livre', 'prix_de': '%s', 'niveau': 'Niveau %s',
            'desc': '%s. %d histoires illustrées en français, niveau %s, avec glossaire et questions. Histoire 1 offerte.',
            'produit_contenu': '%d histoires illustrées · PDF et édition web',
            'apropos': 'À propos de la collection'},
 }
+
+# Le niveau sur le site anglais (Olivier, 13/12/2026) : les mots que tout anglophone comprend, au lieu des codes
+# du CECR ; le site français garde A0 … B2. Les données structurées gardent le code (educationalLevel).
+NIVEAU_EN = {'A0': 'Absolute beginner', 'A1': 'Beginner', 'A2': 'Elementary', 'B1': 'Intermediate',
+             'B2': 'Upper intermediate', 'C1': 'Advanced', 'C2': 'Mastery'}
+
+
+def niv(b, lg):
+    return NIVEAU_EN.get(b['niveau'], b['niveau']) if lg == 'en' else b['niveau']
+
+
+# Lire en famille (Olivier, 13/12/2026 : « inviter à lire les histoires aux enfants ou à les faire lire par les
+# enfants ») : à qui chaque livre convient, choix de l'atelier d'après ses histoires. Enfants : A0 (petites
+# mésaventures drôles) et A1 (enquêtes douces à Montmartre, un chien, un chat) ; ados (12 ans et plus) : A2
+# (suspense) et B1 (enquêtes) ; le B2 (romans noirs : meurtres, chantage) reste pour adultes, sans invitation.
+# Un livre absent de la table n'en reçoit aucune.
+PUBLIC = {'a0-quotidien': 'enfants', 'a1-enquetes': 'enfants', 'a2-suspense': 'ados', 'b1-detective': 'ados'}
+FAMILLE = {
+    'en': {
+        'enfants': {'check': 'Perfect for story time: read it to your children, or let them read it on their own',
+                    'tag': 'Family reading', 'titre': 'Story time, in French',
+                    'texte': ['Tonight, read one story aloud to your children. Each one is short, complete and told in '
+                              'four pictures, so even the youngest follow along before they know every word.',
+                              'Then hand them the book. With the glossary after each story, they read on their own, '
+                              'answer the questions and see their progress. French becomes a moment you share, '
+                              'not homework.'],
+                    'bouton': 'Read story 1 together, free'},
+        'ados': {'check': 'Teenagers love it too (12+): gripping French, far from the textbook',
+                 'tag': 'Teens 12+', 'titre': 'For the whole family, from age 12',
+                 'texte': ['Suspense, clues and twists keep teenagers turning the pages, and every page is real '
+                           'French at their level. Give it to a teen learning French at school: the glossary and '
+                           'questions after each story make it reading they do on their own.',
+                           'Even better, read the same story, then compare your answers at dinner.'],
+                 'bouton': 'Read story 1 free'}},
+    'fr': {
+        'enfants': {'check': 'Idéal pour l’heure de l’histoire : lisez-le à vos enfants, ou laissez-les le lire seuls',
+                    'tag': 'Lecture en famille', 'titre': 'L’heure de l’histoire, en français',
+                    'texte': ['Ce soir, lisez une histoire à voix haute à vos enfants. Chacune est courte, complète et '
+                              'racontée en quatre images : même les plus jeunes suivent avant de connaître tous les mots.',
+                              'Puis confiez-leur le livre. Avec le glossaire après chaque histoire, ils lisent seuls, '
+                              'répondent aux questions et voient leurs progrès. Le français devient un moment partagé, '
+                              'pas un devoir.'],
+                    'bouton': 'Lire l’histoire 1 ensemble, offerte'},
+        'ados': {'check': 'Les ados l’adorent aussi (dès 12 ans) : du français captivant, loin du manuel',
+                 'tag': 'Ados 12 ans et +', 'titre': 'Pour toute la famille, dès 12 ans',
+                 'texte': ['Suspense, indices et rebondissements : les ados tournent les pages, et chaque page est du '
+                           'vrai français à leur niveau. Offrez-le à un ado qui apprend le français à l’école : le '
+                           'glossaire et les questions après chaque histoire en font une lecture qu’il mène seul.',
+                           'Mieux encore : lisez la même histoire, puis comparez vos réponses au dîner.'],
+                 'bouton': 'Lire l’histoire 1 gratuitement'}},
+}
+
+
+def famille(b, lg):
+    return FAMILLE[lg].get(PUBLIC.get(b['id']))
+
 
 STYLE = '''<style>
 .book-cover{width:100%;height:auto;max-width:340px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto;
@@ -93,6 +151,9 @@ box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .book-stories b{display:block}.book-stories span{color:#5a6273}
 .book-stories .tag{font-size:.75rem;background:#d6283b;color:#fff;border-radius:99px;padding:.05em .6em;margin-left:.4em}
 .book-about{background:#f6f1e7;border-radius:14px;padding:1.4rem 1.5rem}
+.book-family{background:#fff4e0;border:2px solid #f2c46b;border-radius:16px;padding:1.5rem 1.6rem}
+.book-family h2{margin-top:0}.book-family p{margin:0 0 .8em;line-height:1.6;font-size:1.05rem}
+.book-card .fam{font-size:.75rem;font-weight:700;background:#fff4e0;color:#8a5a00;border-radius:99px;padding:.15em .7em;align-self:flex-start}
 .book-about p{margin:0 0 .7em}
 .book-grid{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;gap:1.4rem;
 grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
@@ -108,6 +169,37 @@ flex-direction:column}
 @media (max-width:860px){.book-cover{max-width:240px}}
 </style>
 '''
+
+
+def rogner_couverture(chemin, taille=(600, 900), seuil=6, maxi=.25):
+    """Comme rogner_bords de livres_site.py (atelier) : enlève un cadre uni presque blanc ou presque noir laissé par
+    le générateur d'images, puis recadre en 2:3 ; une couverture sans cadre n'est pas touchée."""
+    from PIL import Image, ImageStat
+    im = Image.open(chemin).convert('RGB')
+
+    def uni(boite):
+        st = ImageStat.Stat(im.crop(boite))
+        clair = min(st.mean) > 225 and max(st.mean) - min(st.mean) < 30
+        return max(st.stddev) < seuil and (clair or max(st.mean) < 30)
+    W, H = im.size
+    h, b, g, d = 0, H, 0, W
+    while h < H * maxi and uni((0, h, W, h + 1)):
+        h += 1
+    while H - b < H * maxi and uni((0, b - 1, W, b)):
+        b -= 1
+    while g < W * maxi and uni((g, h, g + 1, b)):
+        g += 1
+    while W - d < W * maxi and uni((d - 1, h, d, b)):
+        d -= 1
+    if (g, h, d, b) == (0, 0, W, H):
+        return False
+    im = im.crop((g, h, d, b))
+    w, t = taille
+    r = max(w / im.width, t / im.height)
+    im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - t) // 2
+    im.crop((x, y, x + w, y + t)).save(chemin, 'WEBP', quality=72, method=6)
+    return True
 
 
 def prix(b):
@@ -185,7 +277,7 @@ def page_livre(b, tous, auteur, lg, v):
     t, r, x = T[lg], T[lg]['racine'], b[lg]
     n = b['histoires']
     st = sous_titre(b, lg)
-    desc = t['desc'] % (st or x['titre'], n, b['niveau'])
+    desc = t['desc'] % (st or x['titre'], n, niv(b, lg))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Book', 'name': x['titre'], 'description': desc, 'url': page_url(b, lg), 'inLanguage': 'fr',
          'image': '%s/%s' % (SITE, b['couverture']), 'bookFormat': 'https://schema.org/EBook',
@@ -197,12 +289,15 @@ def page_livre(b, tous, auteur, lg, v):
     ech = b['extraits'][lg]
     autre = '%s%s' % (r, b['pages']['fr' if lg == 'en' else 'en'])
     checks = [t['checks'][0] % n, t['images'].get(b['images'], t['images'][4])] + t['checks'][2:]
+    fam = famille(b, lg)
+    if fam:
+        checks.insert(1, '<b>%s</b>' % fam['check'])
     hist = ''.join('<li%s><b>%d. %s%s</b><span>%s</span></li>' % (
         ' class="free"' if h['gratuit'] else '', h['n'], e(h['titre']),
         ' <span class="tag">%s</span>' % t['offerte'] if h['gratuit'] else '', e(h['resume'])) for h in x['histoires'])
     autres = [o for o in tous if o['id'] != b['id']]
     apropos = auteur.get(lg) or {}
-    h = tete(lg, '%s · %s | Pas à Pas FRENCH' % (x['titre'], t['eyebrow'] % b['niveau']), desc, page_url(b, lg),
+    h = tete(lg, '%s · %s | Pas à Pas FRENCH' % (x['titre'], t['eyebrow'] % niv(b, lg)), desc, page_url(b, lg),
              page_url(b, 'en'), page_url(b, 'fr'), ld, v)
     h += entete(lg, autre)
     h += '''<main class="exam-lp course-lp book-lp">
@@ -221,6 +316,7 @@ def page_livre(b, tous, auteur, lg, v):
 <div class="lp-hero-visual"><img class="book-cover" src="%(r)s%(couv)s" alt="%(titre)s" width="600" height="900"></div>
 </div></section>
 <section class="container book-block book-intro">%(comment)s%(intro)s</section>
+%(famille)s
 <section class="container book-block"><h2 class="section-title">%(nh)s</h2><ol class="book-stories">%(hist)s</ol></section>
 %(apropos)s
 <section class="course-final"><div class="container"><h2>%(final)s</h2><div class="lp-cta center">
@@ -232,7 +328,11 @@ def page_livre(b, tous, auteur, lg, v):
 <div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(usd)s</span><a class="btn btn-rouge" href="%(buy)s">%(court)s</a></div></div>
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
-''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % b['niveau'], titre=e(x['titre']),
+''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % niv(b, lg), titre=e(x['titre']),
+           famille=('<section class="container book-block"><div class="book-family"><h2 class="section-title">%s</h2>%s'
+                    '<a class="btn btn-rouge" href="%s%s" target="_blank" rel="noopener">%s</a></div></section>' % (
+                        fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte']), r, ech['web'], fam['bouton'])
+                    if fam else ''),
            st='<p class="book-sub">%s</p>' % e(st) if st else '', checks=''.join('<li>%s<span>%s</span></li>' % (CHECK, c) for c in checks),
            prix=prix(b), buy=acheter(b, lg), acheter=t['acheter'] % ('$%s' % b['usd']), r=r, web=ech['web'], pdf=ech['pdf'],
            extrait=t['extrait'], extrait_pdf=t['extrait_pdf'], note=t['note'], couv=b['couverture'],
@@ -241,7 +341,7 @@ new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})
            apropos='<section class="container book-block"><div class="book-about"><h2 class="section-title">%s</h2>%s</div></section>'
            % (e(apropos.get('titre') or t['apropos']), ''.join('<p>%s</p>' % p for p in apropos.get('texte', []))) if apropos else '',
            final=t['final'] % n, autres_t=t['autres'],
-           autres=''.join('<li><a href="%s.html">%s · %s</a></li>' % (o['id'], o['niveau'], e(o[lg]['titre'])) for o in autres),
+           autres=''.join('<li><a href="%s.html">%s · %s</a></li>' % (o['id'], niv(o, lg), e(o[lg]['titre'])) for o in autres),
            tous=t['tous'], usd='$%s' % b['usd'], court=t['acheter_court'] % ('$%s' % b['usd']))
     return h + pied(lg, v)
 
@@ -254,9 +354,10 @@ def page_liste(tous, lg, v):
             {'@type': 'ListItem', 'position': i + 1, 'url': page_url(b, lg), 'name': b[lg]['titre']}
             for i, b in enumerate(tous)]}, fil_ld(lg)]}
     cartes = ''.join('''<li class="book-card"><a href="%(id)s.html"><img src="%(r)s%(couv)s" alt="" loading="lazy" width="600" height="900"></a>
-<div><span class="lvl">%(niv)s</span><h3><a href="%(id)s.html">%(titre)s</a></h3><p>%(st)s</p><p><b>%(prix)s</b></p>
+<div><span class="lvl">%(niv)s</span>%(fam)s<h3><a href="%(id)s.html">%(titre)s</a></h3><p>%(st)s</p><p><b>%(prix)s</b></p>
 <a class="btn btn-rouge mini" href="%(id)s.html">%(voir)s</a></div></li>''' % dict(
-        id=b['id'], r=r, couv=b['couverture'], niv=t['niveau'] % b['niveau'], titre=e(b[lg]['titre']),
+        id=b['id'], r=r, couv=b['couverture'], niv=t['niveau'] % niv(b, lg), titre=e(b[lg]['titre']),
+        fam='<span class="fam">%s</span>' % famille(b, lg)['tag'] if famille(b, lg) else '',
         st=e(sous_titre(b, lg)), prix='$%s' % b['usd'], voir=t['voir']) for b in tous)
     h = tete(lg, '%s | Pas à Pas FRENCH' % t['liste_titre'], t['liste_lead'], canon,
              '%s/%s/' % (SITE, T['en']['dir']), '%s/%s/' % (SITE, T['fr']['dir']), ld, v)
@@ -282,7 +383,7 @@ def produits(tous):
             out.append('  { id: %s, kind: "book", lang: "%s", book: "%s", level: %s, name: %s, contents: %s, usd: %s, '
                        'xaf: %s, page: "%s", cover: "%s", desc: %s },' % (
                            json.dumps(pid(b, lg)), lg, b['id'],
-                           json.dumps(('Reader · %s' if lg == 'en' else 'Livre · %s') % b['niveau']),
+                           json.dumps(('Reader · %s' if lg == 'en' else 'Livre · %s') % niv(b, lg)),
                            json.dumps(x['titre'], ensure_ascii=False),
                            json.dumps(T[lg]['produit_contenu'] % b['histoires'], ensure_ascii=False),
                            b['usd'], b['xaf'], b['pages'][lg], b['couverture'],
@@ -312,6 +413,9 @@ def main():
             if os.path.isdir(d):
                 shutil.rmtree(d)
             shutil.copytree(os.path.join(src, *sous.split('/')), d)
+        for f in sorted(glob.glob(os.path.join(ICI, 'img', 'books', '*.webp'))):
+            if rogner_couverture(f):
+                print('couverture recadrée (cadre uni enlevé) : %s' % os.path.basename(f))
         v = PE.version()
         for lg in ('en', 'fr'):
             d = os.path.join(ICI, *T[lg]['dir'].split('/'))
