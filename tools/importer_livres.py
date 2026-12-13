@@ -15,6 +15,8 @@ lots du livre et de son complément en français ; seuls les intitulés de la pa
                                                      anglaise) et book-<livre>-fr (édition entièrement française),
                                                      au prix de l'export ; le serveur les livre (stock-prive)
   sitemap.xml, entre <!-- livres:debut --> et <!-- livres:fin -->
+  index.html, fr/index.html                          le lien du menu (Readers, Livres) et, entre les mêmes repères,
+                                                     la liste des livres au pied de la page
 
 Un livre absent de l'export disparaît du site à l'import suivant.
 """
@@ -371,6 +373,33 @@ def page_liste(tous, lg, v):
     return h + pied(lg, v)
 
 
+ACCUEIL = {'en': ('index.html', '<a href="#exams">Exams</a>', '<a href="books/index.html">Readers</a>',
+                   'books/', 'French readers', 'All French readers'),
+           'fr': (os.path.join('fr', 'index.html'), '<a href="#exams">Examens</a>', '<a href="livres/index.html">Livres</a>',
+                  'livres/', 'Livres de lecture', 'Tous les livres de lecture')}
+
+
+def accueil(tous, lg):
+    """Le lien du menu (une fois) et la liste des livres au pied de la page d'accueil (entre repères)."""
+    chemin, apres, lien, base, aria, tous_t = ACCUEIL[lg]
+    chemin = os.path.join(ICI, chemin)
+    h = open(chemin, encoding='utf-8').read()
+    if lien not in h:
+        if apres not in h:
+            sys.exit('Menu introuvable dans %s : %s' % (chemin, apres))
+        h = h.replace(apres, apres + '\n    ' + lien, 1)
+    bloc = ('<!-- livres:debut -->\n  <nav class="container exam-links" aria-label="%s"><h4><a href="%sindex.html">%s</a></h4>'
+            '<ul>%s</ul></nav>\n  <!-- livres:fin -->' % (aria, base, tous_t, ''.join(
+                '<li><a href="%s%s.html">%s · %s</a></li>' % (base, b['id'], niv(b, lg), e(b[lg]['titre'])) for b in tous)))
+    if '<!-- livres:debut -->' in h:
+        h = re.sub(r'<!-- livres:debut -->.*?<!-- livres:fin -->', lambda m: bloc, h, count=1, flags=re.S)
+    elif '<!-- examens:fin -->' in h:
+        h = h.replace('<!-- examens:fin -->', '<!-- examens:fin -->\n  ' + bloc, 1)
+    else:
+        sys.exit('Repère <!-- examens:fin --> introuvable dans %s' % chemin)
+    open(chemin, 'w', encoding='utf-8').write(h)
+
+
 def produits(tous):
     """Une ligne par produit : le serveur lit les prix ligne par ligne (serveur.catalogue)."""
     out = ['// livres:debut — écrit par tools/importer_livres.py d’après l’export de l’atelier (livres_site.py) ;',
@@ -426,6 +455,8 @@ def main():
                 open(os.path.join(ICI, *b['pages'][lg].split('/')), 'w', encoding='utf-8').write(
                     page_livre(b, tous, data.get('auteur', {}), lg, v))
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_liste(tous, lg, v))
+        for lg in ('en', 'fr'):
+            accueil(tous, lg)
         js = os.path.join(ICI, 'js', 'products.js')
         s = open(js, encoding='utf-8').read()
         bloc = produits(tous)
