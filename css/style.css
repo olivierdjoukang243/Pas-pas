@@ -1262,3 +1262,37 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .buy-bar-in { padding: .4em 12px calc(.4em + env(safe-area-inset-bottom)); }
   .buy-bar-in .btn { padding: .6em 1.1em; font-size: .88rem; }
 }
+
+/* Couvertures (atelier : couvertures.py) : l'illustration n'a pas de texte, la page pose le niveau.
+   Sans illustration, une couverture graphique aux couleurs du niveau. */
+.cover { --h: 227; position: relative; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 14px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: .7em .9em; isolation: isolate;
+  background: radial-gradient(120% 90% at 85% 10%, hsl(calc(var(--h) + 25) 70% 55% / .55), transparent 60%), linear-gradient(150deg, hsl(var(--h) 58% 34%), hsl(calc(var(--h) + 18) 60% 17%)); }
+.cover::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .16; background: radial-gradient(circle at 1px 1px, #fff 1px, transparent 1.5px) 0 0 / 14px 14px; }
+.cover::after { content: ""; position: absolute; right: -18%; top: -30%; width: 75%; aspect-ratio: 1; border-radius: 50%; z-index: -1; border: 2px solid hsl(0 0% 100% / .18); box-shadow: 0 0 0 18px hsl(0 0% 100% / .05), 0 0 0 40px hsl(0 0% 100% / .04); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.cover.has-img::before { opacity: 1; background: linear-gradient(90deg, hsl(var(--h) 60% 14% / .78), hsl(var(--h) 60% 14% / .15) 55%, transparent); }
+.cover.has-img::after { display: none; }
+.cover b { font-family: var(--serif); font-size: clamp(1.5rem, 4.4vw, 2.4rem); line-height: 1; letter-spacing: -.01em; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.cover span { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .92; margin-top: .3em; }
+.cover span::before { content: ""; display: inline-block; width: 1.4em; height: 3px; margin: 0 .5em .22em 0; vertical-align: middle; border-radius: 2px; background: linear-gradient(90deg, #2c4bb5 33%, #fff 33% 66%, #e1414f 66%); }
+.prod { grid-template-columns: 150px 1fr auto; }
+.cover-prod { width: 150px; padding: .55em .7em; }
+.cover-prod b { font-size: 1.7rem; }
+.cover-prod span { font-size: .66rem; }
+.method { grid-template-columns: 260px 1fr auto; }
+.cover-method { width: 260px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.cover-method b { font-size: 2.6rem; }
+.exam-card .cover-exam { align-self: stretch; margin: 0 0 .2em; aspect-ratio: 16 / 7; }
+.exam-card .cover-exam b { font-size: 2rem; }
+@media (max-width: 960px) {
+  .method { grid-template-columns: 1fr; }
+  .cover-method { width: 100%; max-width: 420px; aspect-ratio: 16 / 7; }
+}
+@media (max-width: 640px) {
+  .prod { grid-template-columns: 96px 1fr; }
+  .prod .prod-buy { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .cover-prod { width: 96px; padding: .4em .5em; border-radius: 10px; }
+  .cover-prod b { font-size: 1.25rem; }
+  .cover-prod span { font-size: .56rem; letter-spacing: .03em; }
+  .cover-prod span::before { display: none; }
+}
