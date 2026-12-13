@@ -1,0 +1,354 @@
+# -*- coding: utf-8 -*-
+"""
+Importe dans le site les livres de lecture exportés par l'atelier (livres_site.py).
+
+    python tools/importer_livres.py <chemin>/livraison/site/livres.zip     (ou le dossier livres/)
+
+Écrit, d'après livres.json et rien d'autre (titres, sous-titres, pages d'accueil et résumés viennent des
+lots du livre et de son complément en français ; seuls les intitulés de la page sont écrits ici) :
+
+  books/<livre>.html, books/index.html               les pages anglaises (adresses fixées par l'atelier :
+  fr/livres/<livre>.html, fr/livres/index.html       PAGE_LIVRE de livres_rendre.py, liens des extraits)
+  img/books/<livre>.webp, books/samples/…            couvertures et extraits gratuits (tatoués « Free sample »)
+  js/products.js, entre // livres:debut et // livres:fin
+                                                     un produit par livre et par site : book-<livre> (édition
+                                                     anglaise) et book-<livre>-fr (édition entièrement française),
+                                                     au prix de l'export ; le serveur les livre (stock-prive)
+  sitemap.xml, entre <!-- livres:debut --> et <!-- livres:fin -->
+
+Un livre absent de l'export disparaît du site à l'import suivant.
+"""
+import glob
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import zipfile
+
+ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ICI, 'tools'))
+import pages_examens as PE  # noqa: E402  (en-tête, CSP, pied : les mêmes que les pages d'examen)
+
+e = PE.e
+SITE = PE.SITE
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>'
+
+T = {
+    'en': {'dir': 'books', 'racine': '../', 'home': 'index.html', 'autre': 'fr', 'langue': 'Version française',
+           'locale': 'en_US', 'accueil': 'Home', 'liste': 'French readers', 'retour': 'Back to the shop',
+           'eyebrow': 'French reader · Level %s', 'serie': 'Pas à Pas FRENCH readers',
+           'checks': ['<b>%d illustrated stories</b>, each one complete', '%s',
+                      'A glossary and comprehension questions after every story, with the answer key',
+                      'A PDF to read or print, and a web edition that corrects your answers',
+                      'Story 1 is free: read it before you buy'],
+           'images': {4: 'Four pictures sum up every story', 1: 'One picture opens every story'},
+           'acheter': 'Get the book · %s', 'acheter_court': 'Get it · %s',
+           'extrait': 'Read story 1 free', 'extrait_pdf': 'Free sample (PDF)',
+           'note': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · files yours to keep, '
+                   'sent to you today',
+           'comment': 'How to read this book', 'histoires': 'The %d stories', 'offerte': 'free',
+           'final': 'Read all %d stories', 'autres': 'Other books in the collection', 'tous': 'All the books',
+           'liste_titre': 'French readers: short stories by level', 'liste_h1': 'French readers, from A0 to B2',
+           'liste_lead': 'Twenty illustrated stories in every book, written for your level, with a glossary and '
+                         'questions after each one. Story 1 of every book is free.',
+           'voir': 'See the book', 'prix_de': '%s', 'niveau': 'Level %s',
+           'desc': '%s. %d illustrated stories in French for level %s, with a glossary and questions. Story 1 free.',
+           'produit_contenu': '%d illustrated stories · PDF and web edition',
+           'apropos': 'About the series'},
+    'fr': {'dir': 'fr/livres', 'racine': '../../', 'home': 'fr/index.html', 'autre': 'en', 'langue': 'English version',
+           'locale': 'fr_FR', 'accueil': 'Accueil', 'liste': 'Livres de lecture', 'retour': 'Retour à la boutique',
+           'eyebrow': 'Livre de lecture · Niveau %s', 'serie': 'Les livres de lecture Pas à Pas FRENCH',
+           'checks': ['<b>%d histoires illustrées</b>, chacune complète', '%s',
+                      'Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé',
+                      'Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses',
+                      'L’histoire 1 est offerte : lisez-la avant d’acheter'],
+           'images': {4: 'Quatre images résument chaque histoire', 1: 'Une image ouvre chaque histoire'},
+           'acheter': 'Obtenir le livre · %s', 'acheter_court': 'Obtenir · %s',
+           'extrait': 'Lire l’histoire 1 gratuitement', 'extrait_pdf': 'Extrait gratuit (PDF)',
+           'note': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, '
+                   'envoyés aujourd’hui',
+           'comment': 'Comment lire ce livre', 'histoires': 'Les %d histoires', 'offerte': 'offerte',
+           'final': 'Lisez les %d histoires', 'autres': 'Les autres livres de la collection', 'tous': 'Tous les livres',
+           'liste_titre': 'Livres de lecture en français facile, par niveau',
+           'liste_h1': 'Des livres de lecture, de A0 à B2',
+           'liste_lead': 'Vingt histoires illustrées dans chaque livre, écrites pour votre niveau, avec un glossaire '
+                         'et des questions après chacune. L’histoire 1 de chaque livre est offerte.',
+           'voir': 'Voir le livre', 'prix_de': '%s', 'niveau': 'Niveau %s',
+           'desc': '%s. %d histoires illustrées en français, niveau %s, avec glossaire et questions. Histoire 1 offerte.',
+           'produit_contenu': '%d histoires illustrées · PDF et édition web',
+           'apropos': 'À propos de la collection'},
+}
+
+STYLE = '''<style>
+.book-cover{width:100%;max-width:340px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto;
+box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.book-sub{font-size:1.15rem;margin:0 0 .4em;color:rgba(255,255,255,.88)}
+.book-block{max-width:900px;padding:2.5rem 0 0}
+.book-intro p{margin:0 0 .9em;line-height:1.65}
+.book-stories{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.book-stories li{border-left:3px solid #e3e7ef;padding:.2rem 0 .2rem .9rem}
+.book-stories li.free{border-color:#d6283b}
+.book-stories b{display:block}.book-stories span{color:#5a6273}
+.book-stories .tag{font-size:.75rem;background:#d6283b;color:#fff;border-radius:99px;padding:.05em .6em;margin-left:.4em}
+.book-about{background:#f6f1e7;border-radius:14px;padding:1.4rem 1.5rem}
+.book-about p{margin:0 0 .7em}
+.book-grid{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;gap:1.4rem;
+grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.book-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,70,.1);display:flex;
+flex-direction:column}
+.book-card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.book-card div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.book-card .lvl{font-size:.78rem;font-weight:700;color:#d6283b;letter-spacing:.04em;text-transform:uppercase}
+.book-card h3{margin:0;font-size:1.05rem;line-height:1.25}
+.book-card p{margin:0;color:#5a6273;font-size:.92rem}
+.book-card .btn{margin-top:auto;align-self:flex-start}
+.book-lp .lp-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+@media (max-width:860px){.book-cover{max-width:240px}}
+</style>
+'''
+
+
+def prix(b):
+    return '$%s · %s FCFA' % (b['usd'], '{:,}'.format(b['xaf']).replace(',', ' ')) if b.get('xaf') else '$%s' % b['usd']
+
+
+def pid(b, lg):
+    return 'book-%s%s' % (b['id'], '-fr' if lg == 'fr' else '')
+
+
+def acheter(b, lg):
+    return '%s?buy=%s' % ('../index.html', pid(b, lg))     # books/ → index.html, fr/livres/ → fr/index.html
+
+
+def page_url(b, lg):
+    return '%s/%s' % (SITE, b['pages'][lg])
+
+
+def entete(lg, autre_lien):
+    t, r = T[lg], T[lg]['racine']
+    return '''<header class="header">
+  <div class="container header-inner">
+    <a href="%(r)s%(home)s" class="logo" aria-label="Pas à Pas FRENCH">
+      <span class="logo-flag" aria-hidden="true"><i></i><i></i><i></i></span>
+      Pas à Pas <span class="logo-sub">French</span>
+    </a>
+    <a class="lang-link" href="%(autre_lien)s" data-lang="%(a)s" hreflang="%(a)s" lang="%(a)s" title="%(langue)s">%(A)s</a>
+    <a class="btn btn-ghost mini" href="%(r)s%(home)s">%(retour)s</a>
+  </div>
+</header>
+''' % dict(r=r, home=t['home'], autre_lien=autre_lien, a=t['autre'], A=t['autre'].upper(), langue=t['langue'],
+           retour=t['retour'])
+
+
+def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
+    PE.T[lg]['racine'] = T[lg]['racine']
+    return PE.tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v).replace('</head>', STYLE + '</head>', 1)
+
+
+def pied(lg, v):
+    r = T[lg]['racine']
+    pol, nom = ('fr/conditions.html', 'Conditions') if lg == 'fr' else ('policies.html', 'Policies')
+    return '''<footer class="footer">
+  <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="%s%s">%s</a></p></div>
+</footer>
+<script src="%sjs/i18n.js?v=%s"></script>
+<script src="%sjs/pwa.js?v=%s"></script>
+</body>
+</html>
+''' % (r, pol, nom, r, v, r, v)
+
+
+def fil(lg, nom=None):
+    t, r = T[lg], T[lg]['racine']
+    h = '<nav class="crumbs" aria-label="breadcrumb"><a href="%s%s">%s</a> › ' % (r, t['home'], t['accueil'])
+    return h + ('<a href="index.html">%s</a> › <span>%s</span></nav>' % (t['liste'], e(nom)) if nom
+                else '<span>%s</span></nav>' % t['liste'])
+
+
+def fil_ld(lg, nom=None, page=None):
+    t = T[lg]
+    els = [{'@type': 'ListItem', 'position': 1, 'name': t['accueil'], 'item': SITE + ('/fr/' if lg == 'fr' else '/')},
+           {'@type': 'ListItem', 'position': 2, 'name': t['liste'], 'item': '%s/%s/' % (SITE, t['dir'])}]
+    if nom:
+        els.append({'@type': 'ListItem', 'position': 3, 'name': nom, 'item': page})
+    return {'@type': 'BreadcrumbList', 'itemListElement': els}
+
+
+def sous_titre(b, lg):
+    x = b[lg]
+    return x.get('sous_titre') or x.get('sous_titre_livre') or ''
+
+
+def page_livre(b, tous, auteur, lg, v):
+    t, r, x = T[lg], T[lg]['racine'], b[lg]
+    n = b['histoires']
+    st = sous_titre(b, lg)
+    desc = t['desc'] % (st or x['titre'], n, b['niveau'])
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Book', 'name': x['titre'], 'description': desc, 'url': page_url(b, lg), 'inLanguage': 'fr',
+         'image': '%s/%s' % (SITE, b['couverture']), 'bookFormat': 'https://schema.org/EBook',
+         'educationalLevel': b['niveau'], 'author': {'@type': 'Person', 'name': 'Olivier Djoukang'},
+         'publisher': {'@type': 'Organization', 'name': 'Pas à Pas FRENCH', 'url': SITE + '/'},
+         'offers': {'@type': 'Offer', 'price': b['usd'], 'priceCurrency': 'USD',
+                    'availability': 'https://schema.org/InStock', 'url': page_url(b, lg)}},
+        fil_ld(lg, x['titre'], page_url(b, lg))]}
+    ech = b['extraits'][lg]
+    autre = '%s%s' % (r, b['pages']['fr' if lg == 'en' else 'en'])
+    checks = [t['checks'][0] % n, t['images'].get(b['images'], t['images'][4])] + t['checks'][2:]
+    hist = ''.join('<li%s><b>%d. %s%s</b><span>%s</span></li>' % (
+        ' class="free"' if h['gratuit'] else '', h['n'], e(h['titre']),
+        ' <span class="tag">%s</span>' % t['offerte'] if h['gratuit'] else '', e(h['resume'])) for h in x['histoires'])
+    autres = [o for o in tous if o['id'] != b['id']]
+    apropos = auteur.get(lg) or {}
+    h = tete(lg, '%s · %s | Pas à Pas FRENCH' % (x['titre'], t['eyebrow'] % b['niveau']), desc, page_url(b, lg),
+             page_url(b, 'en'), page_url(b, 'fr'), ld, v)
+    h += entete(lg, autre)
+    h += '''<main class="exam-lp course-lp book-lp">
+<section class="lp-hero"><div class="container lp-hero-inner">
+<div class="lp-hero-text">
+%(fil)s
+<p class="eyebrow">%(eyebrow)s</p>
+<h1>%(titre)s</h1>
+%(st)s
+<ul class="lp-checks">%(checks)s</ul>
+<div class="hero-buy"><p class="hero-price"><b>%(prix)s</b></p><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
+<div class="lp-cta"><a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a>
+<a class="btn btn-ghost" href="%(r)s%(pdf)s" download>%(extrait_pdf)s</a></div>
+<p class="lp-note">%(note)s</p>
+</div>
+<div class="lp-hero-visual"><img class="book-cover" src="%(r)s%(couv)s" alt="%(titre)s" width="600" height="900"></div>
+</div></section>
+<section class="container book-block book-intro">%(comment)s%(intro)s</section>
+<section class="container book-block"><h2 class="section-title">%(nh)s</h2><ol class="book-stories">%(hist)s</ol></section>
+%(apropos)s
+<section class="course-final"><div class="container"><h2>%(final)s</h2><div class="lp-cta center">
+<a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a>
+<a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a></div>
+<p class="lp-note">%(note)s</p></div></section>
+<section class="container lp-others"><h2>%(autres_t)s</h2><ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul></section>
+</main>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(usd)s</span><a class="btn btn-rouge" href="%(buy)s">%(court)s</a></div></div>
+<script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
+new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
+''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % b['niveau'], titre=e(x['titre']),
+           st='<p class="book-sub">%s</p>' % e(st) if st else '', checks=''.join('<li>%s<span>%s</span></li>' % (CHECK, c) for c in checks),
+           prix=prix(b), buy=acheter(b, lg), acheter=t['acheter'] % ('$%s' % b['usd']), r=r, web=ech['web'], pdf=ech['pdf'],
+           extrait=t['extrait'], extrait_pdf=t['extrait_pdf'], note=t['note'], couv=b['couverture'],
+           comment='' if re.match(r'\s*<h[1-6]', x['intro']) else '<h2 class="section-title">%s</h2>' % t['comment'],
+           intro=x['intro'], nh=t['histoires'] % n, hist=hist,
+           apropos='<section class="container book-block"><div class="book-about"><h2 class="section-title">%s</h2>%s</div></section>'
+           % (e(apropos.get('titre') or t['apropos']), ''.join('<p>%s</p>' % p for p in apropos.get('texte', []))) if apropos else '',
+           final=t['final'] % n, autres_t=t['autres'],
+           autres=''.join('<li><a href="%s.html">%s · %s</a></li>' % (o['id'], o['niveau'], e(o[lg]['titre'])) for o in autres),
+           tous=t['tous'], usd='$%s' % b['usd'], court=t['acheter_court'] % ('$%s' % b['usd']))
+    return h + pied(lg, v)
+
+
+def page_liste(tous, lg, v):
+    t, r = T[lg], T[lg]['racine']
+    canon = '%s/%s/' % (SITE, t['dir'])
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ItemList', 'name': t['liste_h1'], 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'url': page_url(b, lg), 'name': b[lg]['titre']}
+            for i, b in enumerate(tous)]}, fil_ld(lg)]}
+    cartes = ''.join('''<li class="book-card"><a href="%(id)s.html"><img src="%(r)s%(couv)s" alt="" loading="lazy" width="600" height="900"></a>
+<div><span class="lvl">%(niv)s</span><h3><a href="%(id)s.html">%(titre)s</a></h3><p>%(st)s</p><p><b>%(prix)s</b></p>
+<a class="btn btn-rouge mini" href="%(id)s.html">%(voir)s</a></div></li>''' % dict(
+        id=b['id'], r=r, couv=b['couverture'], niv=t['niveau'] % b['niveau'], titre=e(b[lg]['titre']),
+        st=e(sous_titre(b, lg)), prix='$%s' % b['usd'], voir=t['voir']) for b in tous)
+    h = tete(lg, '%s | Pas à Pas FRENCH' % t['liste_titre'], t['liste_lead'], canon,
+             '%s/%s/' % (SITE, T['en']['dir']), '%s/%s/' % (SITE, T['fr']['dir']), ld, v)
+    h += entete(lg, '%s%s/index.html' % (r, T[T[lg]['autre']]['dir']))
+    h += '''<main class="exam-lp book-lp">
+<section class="lp-hero"><div class="container"><div class="lp-hero-text">%s
+<p class="eyebrow">%s</p><h1>%s</h1><p class="lp-lead">%s</p></div></div></section>
+<section class="container"><ul class="book-grid">%s</ul></section>
+</main>
+''' % (fil(lg), t['serie'], t['liste_h1'], t['liste_lead'], cartes)
+    return h + pied(lg, v)
+
+
+def produits(tous):
+    """Une ligne par produit : le serveur lit les prix ligne par ligne (serveur.catalogue)."""
+    out = ['// livres:debut — écrit par tools/importer_livres.py d’après l’export de l’atelier (livres_site.py) ;',
+           '// ne pas modifier à la main. Livres de lecture : book-<livre> (édition anglaise, site anglais) et',
+           '// book-<livre>-fr (édition entièrement française, site fr/), livrés par le serveur depuis stock-prive.',
+           'const BOOKS = [']
+    for b in tous:
+        for lg in ('en', 'fr'):
+            x = b[lg]
+            out.append('  { id: %s, kind: "book", lang: "%s", book: "%s", level: %s, name: %s, contents: %s, usd: %s, '
+                       'xaf: %s, page: "%s", cover: "%s", desc: %s },' % (
+                           json.dumps(pid(b, lg)), lg, b['id'],
+                           json.dumps(('Reader · %s' if lg == 'en' else 'Livre · %s') % b['niveau']),
+                           json.dumps(x['titre'], ensure_ascii=False),
+                           json.dumps(T[lg]['produit_contenu'] % b['histoires'], ensure_ascii=False),
+                           b['usd'], b['xaf'], b['pages'][lg], b['couverture'],
+                           json.dumps(sous_titre(b, lg), ensure_ascii=False)))
+    out += ['];', 'PRODUCTS.push(...BOOKS);', '// livres:fin']
+    return '\n'.join(out)
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    src = sys.argv[1]
+    tmp = None
+    if src.lower().endswith('.zip'):
+        tmp = tempfile.mkdtemp(prefix='livres-')
+        with zipfile.ZipFile(src) as z:
+            z.extractall(tmp)
+        src = tmp
+    try:
+        data = json.load(open(os.path.join(src, 'livres.json'), encoding='utf-8'))
+        tous = data['livres']
+        manque = [b['id'] for b in tous if not b.get('xaf')]
+        if manque:
+            sys.exit('Prix en FCFA absent pour %s : rien n’est importé.' % ', '.join(manque))
+        for sous in ('img/books', 'books/samples'):
+            d = os.path.join(ICI, *sous.split('/'))
+            if os.path.isdir(d):
+                shutil.rmtree(d)
+            shutil.copytree(os.path.join(src, *sous.split('/')), d)
+        v = PE.version()
+        for lg in ('en', 'fr'):
+            d = os.path.join(ICI, *T[lg]['dir'].split('/'))
+            os.makedirs(d, exist_ok=True)
+            for f in glob.glob(os.path.join(d, '*.html')):
+                os.remove(f)
+            for b in tous:
+                open(os.path.join(ICI, *b['pages'][lg].split('/')), 'w', encoding='utf-8').write(
+                    page_livre(b, tous, data.get('auteur', {}), lg, v))
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_liste(tous, lg, v))
+        js = os.path.join(ICI, 'js', 'products.js')
+        s = open(js, encoding='utf-8').read()
+        bloc = produits(tous)
+        if '// livres:debut' in s:
+            s = re.sub(r'// livres:debut.*?// livres:fin', lambda m: bloc, s, count=1, flags=re.S)
+        else:
+            s = s.rstrip('\n') + '\n\n' + bloc + '\n'
+        open(js, 'w', encoding='utf-8').write(s)
+        urls = []
+        for lg in ('en', 'fr'):
+            urls.append('%s/%s/' % (SITE, T[lg]['dir']))
+            urls += [page_url(b, lg) for b in tous]
+        bloc = '<!-- livres:debut -->\n%s\n  <!-- livres:fin -->' % '\n'.join(
+            '  <url><loc>%s</loc></url>' % u for u in urls)
+        sm = os.path.join(ICI, 'sitemap.xml')
+        s = open(sm, encoding='utf-8').read()
+        if '<!-- livres:debut -->' in s:
+            s = re.sub(r'<!-- livres:debut -->.*?<!-- livres:fin -->', lambda m: bloc, s, count=1, flags=re.S)
+        else:
+            s = s.replace('</urlset>', '  ' + bloc + '\n</urlset>', 1)
+        open(sm, 'w', encoding='utf-8').write(s)
+        print('%d livre(s) importé(s) : %d pages, 2 listes, %d produits, couvertures et extraits (cache v=%s).'
+              % (len(tous), 2 * len(tous), 2 * len(tous), v))
+    finally:
+        if tmp:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    main()
