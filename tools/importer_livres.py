@@ -82,7 +82,7 @@ T = {
 }
 
 STYLE = '''<style>
-.book-cover{width:100%;max-width:340px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto;
+.book-cover{width:100%;height:auto;max-width:340px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto;
 box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .book-sub{font-size:1.15rem;margin:0 0 .4em;color:rgba(255,255,255,.88)}
 .book-block{max-width:900px;padding:2.5rem 0 0}
@@ -98,7 +98,7 @@ box-shadow:0 18px 40px rgba(0,0,0,.35)}
 grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .book-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,70,.1);display:flex;
 flex-direction:column}
-.book-card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block}
 .book-card div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
 .book-card .lvl{font-size:.78rem;font-weight:700;color:#d6283b;letter-spacing:.04em;text-transform:uppercase}
 .book-card h3{margin:0;font-size:1.05rem;line-height:1.25}

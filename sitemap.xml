@@ -316,4 +316,18 @@
     <lastmod>2026-12-10</lastmod>
   </url>
   <!-- cours:fin -->
-  </urlset>
+    <!-- livres:debut -->
+  <url><loc>https://pasapasfrench.com/books/</loc></url>
+  <url><loc>https://pasapasfrench.com/books/a0-quotidien.html</loc></url>
+  <url><loc>https://pasapasfrench.com/books/a1-enquetes.html</loc></url>
+  <url><loc>https://pasapasfrench.com/books/a2-suspense.html</loc></url>
+  <url><loc>https://pasapasfrench.com/books/b1-detective.html</loc></url>
+  <url><loc>https://pasapasfrench.com/books/b2-polar.html</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/a0-quotidien.html</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/a1-enquetes.html</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/a2-suspense.html</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/b1-detective.html</loc></url>
+  <url><loc>https://pasapasfrench.com/fr/livres/b2-polar.html</loc></url>
+  <!-- livres:fin -->
+</urlset>
