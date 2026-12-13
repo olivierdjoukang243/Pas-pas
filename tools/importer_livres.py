@@ -39,8 +39,8 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-
 
 T = {
     'en': {'dir': 'books', 'racine': '../', 'home': 'index.html', 'autre': 'fr', 'langue': 'Version française',
-           'locale': 'en_US', 'accueil': 'Home', 'liste': 'French stories', 'retour': 'Back to the shop',
-           'eyebrow': 'French stories · %s', 'serie': 'Pas à Pas FRENCH stories',
+           'locale': 'en_US', 'accueil': 'Home', 'liste': 'French storybooks', 'retour': 'Back to the shop',
+           'eyebrow': 'French storybook · %s', 'serie': 'Pas à Pas FRENCH storybooks',
            'checks': ['<b>%d illustrated stories</b>, each one complete', '%s',
                       'A glossary and comprehension questions after every story, with the answer key',
                       'A PDF to read or print, and a web edition that corrects your answers',
@@ -51,10 +51,10 @@ T = {
            'note': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · files yours to keep, '
                    'sent to you today',
            'comment': 'How to read these stories', 'histoires': 'The %d stories', 'offerte': 'free',
-           'final': 'Read all %d stories', 'autres': 'More French stories', 'tous': 'All the French stories',
-           'liste_titre': 'French stories for kids and beginners: short stories by level',
-           'liste_h1': 'French stories to read with your kids, from absolute beginner to upper intermediate',
-           'liste_lead': 'Twenty illustrated stories in every collection, written for your level, with a glossary and '
+           'final': 'Read all %d stories', 'autres': 'More French storybooks', 'tous': 'All the French storybooks',
+           'liste_titre': 'French storybooks for kids and beginners: short stories by level',
+           'liste_h1': 'French storybooks to read with your kids, from absolute beginner to upper intermediate',
+           'liste_lead': 'Twenty illustrated stories in every storybook, written for your level, with a glossary and '
                          'questions after each one. Story 1 is always free.'
                          ' Read them on your own, with '
                          'your teenagers, or aloud to your children at bedtime.',
@@ -63,8 +63,8 @@ T = {
            'produit_contenu': '%d illustrated stories · PDF and web edition',
            'apropos': 'About the series'},
     'fr': {'dir': 'fr/livres', 'racine': '../../', 'home': 'fr/index.html', 'autre': 'en', 'langue': 'English version',
-           'locale': 'fr_FR', 'accueil': 'Accueil', 'liste': 'Histoires', 'retour': 'Retour à la boutique',
-           'eyebrow': 'Histoires à lire · Niveau %s', 'serie': 'Les histoires Pas à Pas FRENCH',
+           'locale': 'fr_FR', 'accueil': 'Accueil', 'liste': 'Livres d’histoires', 'retour': 'Retour à la boutique',
+           'eyebrow': 'Livre d’histoires · Niveau %s', 'serie': 'Les livres d’histoires Pas à Pas FRENCH',
            'checks': ['<b>%d histoires illustrées</b>, chacune complète', '%s',
                       'Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé',
                       'Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses',
@@ -75,10 +75,10 @@ T = {
            'note': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, '
                    'envoyés aujourd’hui',
            'comment': 'Comment lire ces histoires', 'histoires': 'Les %d histoires', 'offerte': 'offerte',
-           'final': 'Lisez les %d histoires', 'autres': 'D’autres histoires à lire', 'tous': 'Toutes les histoires',
-           'liste_titre': 'Histoires pour enfants et débutants en français facile, par niveau',
-           'liste_h1': 'Des histoires à lire et à faire lire aux enfants, de A0 à B2',
-           'liste_lead': 'Vingt histoires illustrées dans chaque recueil, écrites pour votre niveau, avec un glossaire '
+           'final': 'Lisez les %d histoires', 'autres': 'D’autres livres d’histoires', 'tous': 'Tous les livres d’histoires',
+           'liste_titre': 'Livres d’histoires pour enfants et débutants en français facile, par niveau',
+           'liste_h1': 'Des livres d’histoires à lire et à faire lire aux enfants, de A0 à B2',
+           'liste_lead': 'Vingt histoires illustrées dans chaque livre, écrites pour votre niveau, avec un glossaire '
                          'et des questions après chacune. L’histoire 1 est toujours offerte.'
                          ' Lisez-les seul, '
                          'avec vos ados, ou à voix haute à vos enfants le soir.',
@@ -376,10 +376,10 @@ def page_liste(tous, lg, v):
     return h + pied(lg, v)
 
 
-ACCUEIL = {'en': ('index.html', '<a href="#exams">Exams</a>', '<a href="books/index.html">Stories</a>',
-                   'books/', 'French stories', 'All the French stories'),
-           'fr': (os.path.join('fr', 'index.html'), '<a href="#exams">Examens</a>', '<a href="livres/index.html">Histoires</a>',
-                  'livres/', 'Histoires à lire', 'Toutes les histoires à lire')}
+ACCUEIL = {'en': ('index.html', '<a href="#exams">Exams</a>', '<a href="books/index.html">Storybooks</a>',
+                   'books/', 'French storybooks', 'All the French storybooks'),
+           'fr': (os.path.join('fr', 'index.html'), '<a href="#exams">Examens</a>', '<a href="livres/index.html">Livres d’histoires</a>',
+                  'livres/', 'Livres d’histoires', 'Tous les livres d’histoires')}
 
 
 def accueil(tous, lg):
@@ -418,7 +418,7 @@ def produits(tous):
             out.append('  { id: %s, kind: "book", lang: "%s", book: "%s", level: %s, name: %s, contents: %s, usd: %s, '
                        'xaf: %s, page: "%s", cover: "%s", desc: %s },' % (
                            json.dumps(pid(b, lg)), lg, b['id'],
-                           json.dumps(('Stories · %s' if lg == 'en' else 'Histoires · %s') % niv(b, lg)),
+                           json.dumps(('Storybook · %s' if lg == 'en' else 'Livre d’histoires · %s') % niv(b, lg)),
                            json.dumps(x['titre'], ensure_ascii=False),
                            json.dumps(T[lg]['produit_contenu'] % b['histoires'], ensure_ascii=False),
                            b['usd'], b['xaf'], b['pages'][lg], b['couverture'],
