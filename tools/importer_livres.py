@@ -20,6 +20,7 @@ lots du livre et de son complément en français ; seuls les intitulés de la pa
 
 Un livre absent de l'export disparaît du site à l'import suivant.
 """
+import datetime
 import glob
 import json
 import os
@@ -471,12 +472,17 @@ def main():
         else:
             s = s.rstrip('\n') + '\n\n' + bloc + '\n'
         open(js, 'w', encoding='utf-8').write(s)
-        urls = []
-        for lg in ('en', 'fr'):
-            urls.append('%s/%s/' % (SITE, T[lg]['dir']))
-            urls += [page_url(b, lg) for b in tous]
-        bloc = '<!-- livres:debut -->\n%s\n  <!-- livres:fin -->' % '\n'.join(
-            '  <url><loc>%s</loc></url>' % u for u in urls)
+        # comme les autres pages du plan : la date et les deux langues (hreflang, x-default = anglais)
+        paires = [('%s/%s/' % (SITE, T['en']['dir']), '%s/%s/' % (SITE, T['fr']['dir']))]
+        paires += [(page_url(b, 'en'), page_url(b, 'fr')) for b in tous]
+        jour = datetime.date.today().isoformat()
+        entree = ('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n'
+                  '    <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n'
+                  '    <xhtml:link rel="alternate" hreflang="fr" href="%s"/>\n'
+                  '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n  </url>')
+        urls = [entree % (en_, jour, en_, fr_, en_) for en_, fr_ in paires] + \
+               [entree % (fr_, jour, en_, fr_, en_) for en_, fr_ in paires]
+        bloc = '<!-- livres:debut -->\n%s\n  <!-- livres:fin -->' % '\n'.join(urls)
         sm = os.path.join(ICI, 'sitemap.xml')
         s = open(sm, encoding='utf-8').read()
         if '<!-- livres:debut -->' in s:

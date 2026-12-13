@@ -58,7 +58,8 @@ def bloc(graphe):
 
 def en(c):
     page = SITE + '/'
-    vendus = [p for p in c['P'] if p.get('ready') is not False]
+    # les livres d'histoires ont leur propre fiche (Book) sur leur page : pas annoncés ici comme des cours
+    vendus = [p for p in c['P'] if p.get('ready') is not False and p.get('kind') != 'book']
     examens = [p for p in c['E'] if p.get('ready') is not False]
     return [ORGA, {'@type': 'WebSite', '@id': page + '#site', 'url': page, 'name': 'Pas à Pas FRENCH',
                    'inLanguage': 'en', 'publisher': {'@id': SITE + '/#organisation'}}] + [
@@ -100,10 +101,25 @@ def main():
     s = open(plan, encoding='utf-8').read()
     jour = datetime.date.today().isoformat()
     s = re.sub(r'\s*<lastmod>[^<]*</lastmod>', '', s)
-    s = re.sub(r'(</loc>)', r'\1\n    <lastmod>%s</lastmod>' % jour, s)
+    # chaque page à la date de sa dernière modification (Olivier, 13/12/2026 : Google se fie à une date juste,
+    # pas à une date posée partout) : le dernier commit du fichier, ou aujourd'hui s'il a changé depuis
+    s = re.sub(r'<loc>([^<]*)(</loc>)', lambda m: '<loc>%s%s\n    <lastmod>%s</lastmod>' % (
+        m.group(1), m.group(2), date_page(m.group(1), jour)), s)
     open(plan, 'w', encoding='utf-8').write(s)
-    print('Données structurées : %d éléments (anglais), %d (français) ; sitemap.xml daté du %s.'
-          % (len(en(c)), len(fr(c)), jour))
+    print('Données structurées : %d éléments (anglais), %d (français) ; sitemap.xml : chaque page à la date de sa '
+          'dernière modification.' % (len(en(c)), len(fr(c))))
+
+
+def date_page(url, jour):
+    """La date de la dernière modification de la page d'une adresse du plan (git), sinon aujourd'hui."""
+    rel = url[len(SITE):].lstrip('/')
+    chemin = rel + 'index.html' if (not rel or rel.endswith('/')) else rel
+    if not os.path.isfile(os.path.join(ICI, chemin)):
+        return jour
+    git = lambda *a: subprocess.run(['git', '-C', ICI] + list(a), capture_output=True, text=True).stdout.strip()
+    if git('status', '--porcelain', '--', chemin):
+        return jour                                       # modifiée, pas encore enregistrée : elle sera publiée
+    return git('log', '-1', '--format=%cs', '--', chemin) or jour
 
 
 if __name__ == '__main__':
