@@ -39,47 +39,50 @@ CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-
 
 T = {
     'en': {'dir': 'books', 'racine': '../', 'home': 'index.html', 'autre': 'fr', 'langue': 'Version française',
-           'locale': 'en_US', 'accueil': 'Home', 'liste': 'French readers', 'retour': 'Back to the shop',
-           'eyebrow': 'French reader · %s', 'serie': 'Pas à Pas FRENCH readers',
+           'locale': 'en_US', 'accueil': 'Home', 'liste': 'French stories', 'retour': 'Back to the shop',
+           'eyebrow': 'French stories · %s', 'serie': 'Pas à Pas FRENCH stories',
            'checks': ['<b>%d illustrated stories</b>, each one complete', '%s',
                       'A glossary and comprehension questions after every story, with the answer key',
                       'A PDF to read or print, and a web edition that corrects your answers',
                       'Story 1 is free: read it before you buy'],
            'images': {4: 'Four pictures sum up every story', 1: 'One picture opens every story'},
-           'acheter': 'Get the book · %s', 'acheter_court': 'Get it · %s',
+           'acheter': 'Get all the stories · %s', 'acheter_court': 'Get it · %s',
            'extrait': 'Read story 1 free', 'extrait_pdf': 'Free sample (PDF)',
            'note': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · files yours to keep, '
                    'sent to you today',
-           'comment': 'How to read this book', 'histoires': 'The %d stories', 'offerte': 'free',
-           'final': 'Read all %d stories', 'autres': 'Other books in the collection', 'tous': 'All the books',
-           'liste_titre': 'French readers: short stories by level', 'liste_h1': 'French readers, from absolute beginner to upper intermediate',
-           'liste_lead': 'Twenty illustrated stories in every book, written for your level, with a glossary and '
-                         'questions after each one. Story 1 of every book is free. Read them on your own, with '
+           'comment': 'How to read these stories', 'histoires': 'The %d stories', 'offerte': 'free',
+           'final': 'Read all %d stories', 'autres': 'More French stories', 'tous': 'All the French stories',
+           'liste_titre': 'French stories for kids and beginners: short stories by level',
+           'liste_h1': 'French stories to read with your kids, from absolute beginner to upper intermediate',
+           'liste_lead': 'Twenty illustrated stories in every collection, written for your level, with a glossary and '
+                         'questions after each one. Story 1 is always free.'
+                         ' Read them on your own, with '
                          'your teenagers, or aloud to your children at bedtime.',
-           'voir': 'See the book', 'prix_de': '%s', 'niveau': '%s',
+           'voir': 'See the stories', 'prix_de': '%s', 'niveau': '%s',
            'desc': '%s. %d illustrated stories in French for %s learners, with a glossary and questions. Story 1 free.',
            'produit_contenu': '%d illustrated stories · PDF and web edition',
            'apropos': 'About the series'},
     'fr': {'dir': 'fr/livres', 'racine': '../../', 'home': 'fr/index.html', 'autre': 'en', 'langue': 'English version',
-           'locale': 'fr_FR', 'accueil': 'Accueil', 'liste': 'Livres de lecture', 'retour': 'Retour à la boutique',
-           'eyebrow': 'Livre de lecture · Niveau %s', 'serie': 'Les livres de lecture Pas à Pas FRENCH',
+           'locale': 'fr_FR', 'accueil': 'Accueil', 'liste': 'Histoires', 'retour': 'Retour à la boutique',
+           'eyebrow': 'Histoires à lire · Niveau %s', 'serie': 'Les histoires Pas à Pas FRENCH',
            'checks': ['<b>%d histoires illustrées</b>, chacune complète', '%s',
                       'Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé',
                       'Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses',
                       'L’histoire 1 est offerte : lisez-la avant d’acheter'],
            'images': {4: 'Quatre images résument chaque histoire', 1: 'Une image ouvre chaque histoire'},
-           'acheter': 'Obtenir le livre · %s', 'acheter_court': 'Obtenir · %s',
+           'acheter': 'Obtenir les histoires · %s', 'acheter_court': 'Obtenir · %s',
            'extrait': 'Lire l’histoire 1 gratuitement', 'extrait_pdf': 'Extrait gratuit (PDF)',
            'note': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, '
                    'envoyés aujourd’hui',
-           'comment': 'Comment lire ce livre', 'histoires': 'Les %d histoires', 'offerte': 'offerte',
-           'final': 'Lisez les %d histoires', 'autres': 'Les autres livres de la collection', 'tous': 'Tous les livres',
-           'liste_titre': 'Livres de lecture en français facile, par niveau',
-           'liste_h1': 'Des livres de lecture, de A0 à B2',
-           'liste_lead': 'Vingt histoires illustrées dans chaque livre, écrites pour votre niveau, avec un glossaire '
-                         'et des questions après chacune. L’histoire 1 de chaque livre est offerte. Lisez-les seul, '
+           'comment': 'Comment lire ces histoires', 'histoires': 'Les %d histoires', 'offerte': 'offerte',
+           'final': 'Lisez les %d histoires', 'autres': 'D’autres histoires à lire', 'tous': 'Toutes les histoires',
+           'liste_titre': 'Histoires pour enfants et débutants en français facile, par niveau',
+           'liste_h1': 'Des histoires à lire et à faire lire aux enfants, de A0 à B2',
+           'liste_lead': 'Vingt histoires illustrées dans chaque recueil, écrites pour votre niveau, avec un glossaire '
+                         'et des questions après chacune. L’histoire 1 est toujours offerte.'
+                         ' Lisez-les seul, '
                          'avec vos ados, ou à voix haute à vos enfants le soir.',
-           'voir': 'Voir le livre', 'prix_de': '%s', 'niveau': 'Niveau %s',
+           'voir': 'Voir les histoires', 'prix_de': '%s', 'niveau': 'Niveau %s',
            'desc': '%s. %d histoires illustrées en français, niveau %s, avec glossaire et questions. Histoire 1 offerte.',
            'produit_contenu': '%d histoires illustrées · PDF et édition web',
            'apropos': 'À propos de la collection'},
@@ -107,7 +110,7 @@ FAMILLE = {
                     'tag': 'Family reading', 'titre': 'Story time, in French',
                     'texte': ['Tonight, read one story aloud to your children. Each one is short, complete and told in '
                               'four pictures, so even the youngest follow along before they know every word.',
-                              'Then hand them the book. With the glossary after each story, they read on their own, '
+                              'Then let them take over. With the glossary after each story, they read on their own, '
                               'answer the questions and see their progress. French becomes a moment you share, '
                               'not homework.'],
                     'bouton': 'Read story 1 together, free'},
@@ -123,7 +126,7 @@ FAMILLE = {
                     'tag': 'Lecture en famille', 'titre': 'L’heure de l’histoire, en français',
                     'texte': ['Ce soir, lisez une histoire à voix haute à vos enfants. Chacune est courte, complète et '
                               'racontée en quatre images : même les plus jeunes suivent avant de connaître tous les mots.',
-                              'Puis confiez-leur le livre. Avec le glossaire après chaque histoire, ils lisent seuls, '
+                              'Puis passez-leur la main. Avec le glossaire après chaque histoire, ils lisent seuls, '
                               'répondent aux questions et voient leurs progrès. Le français devient un moment partagé, '
                               'pas un devoir.'],
                     'bouton': 'Lire l’histoire 1 ensemble, offerte'},
@@ -373,10 +376,10 @@ def page_liste(tous, lg, v):
     return h + pied(lg, v)
 
 
-ACCUEIL = {'en': ('index.html', '<a href="#exams">Exams</a>', '<a href="books/index.html">Readers</a>',
-                   'books/', 'French readers', 'All French readers'),
-           'fr': (os.path.join('fr', 'index.html'), '<a href="#exams">Examens</a>', '<a href="livres/index.html">Livres</a>',
-                  'livres/', 'Livres de lecture', 'Tous les livres de lecture')}
+ACCUEIL = {'en': ('index.html', '<a href="#exams">Exams</a>', '<a href="books/index.html">Stories</a>',
+                   'books/', 'French stories', 'All the French stories'),
+           'fr': (os.path.join('fr', 'index.html'), '<a href="#exams">Examens</a>', '<a href="livres/index.html">Histoires</a>',
+                  'livres/', 'Histoires à lire', 'Toutes les histoires à lire')}
 
 
 def accueil(tous, lg):
@@ -384,7 +387,10 @@ def accueil(tous, lg):
     chemin, apres, lien, base, aria, tous_t = ACCUEIL[lg]
     chemin = os.path.join(ICI, chemin)
     h = open(chemin, encoding='utf-8').read()
-    if lien not in h:
+    ancien = re.search(r'<a href="%sindex.html">[^<]*</a>' % re.escape(base), h)
+    if ancien:                                  # le lien déjà posé prend le nom d'aujourd'hui
+        h = h.replace(ancien.group(0), lien, 1)
+    else:
         if apres not in h:
             sys.exit('Menu introuvable dans %s : %s' % (chemin, apres))
         h = h.replace(apres, apres + '\n    ' + lien, 1)
@@ -412,7 +418,7 @@ def produits(tous):
             out.append('  { id: %s, kind: "book", lang: "%s", book: "%s", level: %s, name: %s, contents: %s, usd: %s, '
                        'xaf: %s, page: "%s", cover: "%s", desc: %s },' % (
                            json.dumps(pid(b, lg)), lg, b['id'],
-                           json.dumps(('Reader · %s' if lg == 'en' else 'Livre · %s') % niv(b, lg)),
+                           json.dumps(('Stories · %s' if lg == 'en' else 'Histoires · %s') % niv(b, lg)),
                            json.dumps(x['titre'], ensure_ascii=False),
                            json.dumps(T[lg]['produit_contenu'] % b['histoires'], ensure_ascii=False),
                            b['usd'], b['xaf'], b['pages'][lg], b['couverture'],
