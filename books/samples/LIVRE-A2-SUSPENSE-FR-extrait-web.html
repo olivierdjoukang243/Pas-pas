@@ -12,6 +12,19 @@ color:#fff;background:#12304C center/cover no-repeat;overflow:hidden}
 .couv h1{font-size:clamp(22px,5.2vw,32px);line-height:1.18;margin:0 0 10px;text-wrap:balance}
 .couv .st{margin:0;font:clamp(14px,2.6vw,17px)/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2e9da}
 .apropos a{color:var(--accent,#BE4231)}
+.fin{background:var(--carte);border-radius:16px;padding:22px 20px;margin:22px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);
+font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.fin .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 22px}
+.fin .carte{display:flex;flex-direction:column;gap:4px;color:var(--encre);text-decoration:none;border:1px solid var(--trait);
+border-radius:12px;padding:10px;font-size:15px;line-height:1.35}
+.fin .carte:hover{border-color:var(--rouge)}
+.fin .carte img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.fin .niv{color:var(--rouge);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fin .tit{font-weight:700}.fin .voir{color:var(--rouge);font-weight:700;margin-top:auto}
+.fin .plus-loin{border:2px solid #BE4231;border-radius:16px;padding:18px;background:#fbf4ef;color:#1d2433}
+.fin .plus-loin h3{color:#12304C;margin:0 0 10px}.fin .plus-loin p{margin:0 0 12px}
+.fin .bouton{display:inline-block;background:#BE4231;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+.fin .bouton:hover{background:#a3382a}
 .appel{border:2px solid #BE4231;border-radius:16px;padding:22px 20px;margin:22px 0;text-align:center;background:#fbf4ef;
 font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1d2433}
 .appel p{margin:0 0 14px}.appel .appel-titre{font-size:clamp(20px,3.4vw,24px);font-weight:700;color:#12304C;line-height:1.25}
