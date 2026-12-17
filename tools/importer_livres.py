@@ -50,7 +50,8 @@ T = {
            'acheter': 'Get all the stories · %s', 'acheter_court': 'Get it · %s',
            'extrait': 'Read story 1 free', 'extrait_pdf': 'Free sample (PDF)',
            'note': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · files yours to keep, '
-                   'sent to you today',
+                   'sent to you today', 'note_suite': 'files yours to keep, sent to you today',
+           'offert_bandeau': 'Story 1 free', 'lire': 'Read story 1 free',
            'comment': 'How to read these stories', 'histoires': 'The %d stories', 'offerte': 'free',
            'final': 'Read all %d stories', 'autres': 'More French storybooks', 'tous': 'All the French storybooks',
            'liste_titre': 'French storybooks for kids and beginners: short stories by level',
@@ -74,7 +75,8 @@ T = {
            'acheter': 'Obtenir les histoires · %s', 'acheter_court': 'Obtenir · %s',
            'extrait': 'Lire l’histoire 1 gratuitement', 'extrait_pdf': 'Extrait gratuit (PDF)',
            'note': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, '
-                   'envoyés aujourd’hui',
+                   'envoyés aujourd’hui', 'note_suite': 'fichiers à vous, envoyés aujourd’hui',
+           'offert_bandeau': 'Histoire 1 offerte', 'lire': 'Lire gratuitement',
            'comment': 'Comment lire ces histoires', 'histoires': 'Les %d histoires', 'offerte': 'offerte',
            'final': 'Lisez les %d histoires', 'autres': 'D’autres livres d’histoires', 'tous': 'Tous les livres d’histoires',
            'liste_titre': 'Livres d’histoires pour enfants et débutants en français facile, par niveau',
@@ -93,6 +95,13 @@ T = {
 # du CECR ; le site français garde A0 … B2. Les données structurées gardent le code (educationalLevel).
 NIVEAU_EN = {'A0': 'Absolute beginner', 'A1': 'Beginner', 'A2': 'Elementary', 'B1': 'Intermediate',
              'B2': 'Upper intermediate', 'C1': 'Advanced', 'C2': 'Mastery'}
+
+
+# Les titres des groupes de la liste (intitulés de la page) : un par niveau.
+GROUPE = {'en': dict(NIVEAU_EN),
+          'fr': {'A0': 'Niveau A0 · grand débutant', 'A1': 'Niveau A1 · débutant', 'A2': 'Niveau A2 · élémentaire',
+                 'B1': 'Niveau B1 · intermédiaire', 'B2': 'Niveau B2 · intermédiaire avancé', 'C1': 'Niveau C1 · avancé',
+                 'C2': 'Niveau C2 · maîtrise'}}
 
 
 def niv(b, lg):
@@ -161,16 +170,27 @@ box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .book-family h2{margin-top:0}.book-family p{margin:0 0 .8em;line-height:1.6;font-size:1.05rem}
 .book-card .fam{font-size:.75rem;font-weight:700;background:#fff4e0;color:#8a5a00;border-radius:99px;padding:.15em .7em;align-self:flex-start}
 .book-about p{margin:0 0 .7em}
-.book-grid{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;gap:1.4rem;
-grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.book-liste{padding-bottom:3rem}
+.book-niveau{font-size:1.45rem;margin:2.2rem 0 0;padding-bottom:.4rem;border-bottom:3px solid #d6283b;display:inline-block}
+.book-grid{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:1.4rem;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .book-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,70,.1);display:flex;
 flex-direction:column}
-.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block}
-.book-card div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.book-card .couv{position:relative;display:block}
+.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .25s}
+.book-card:hover img{transform:scale(1.03)}.book-card .couv{overflow:hidden}
+.book-card .ruban{position:absolute;left:.7rem;top:.7rem;background:#d6283b;color:#fff;font-weight:700;font-size:.8rem;
+border-radius:99px;padding:.3em .85em;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.book-card>div{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .book-card .lvl{font-size:.78rem;font-weight:700;color:#d6283b;letter-spacing:.04em;text-transform:uppercase}
-.book-card h3{margin:0;font-size:1.05rem;line-height:1.25}
-.book-card p{margin:0;color:#5a6273;font-size:.92rem}
-.book-card .btn{margin-top:auto;align-self:flex-start}
+.book-card h3{margin:0;font-size:1.18rem;line-height:1.25}.book-card h3 a{text-decoration:none;color:#14204a}
+.book-card h3 a:hover{text-decoration:underline}
+.book-card p{margin:0;color:#3a4252;font-size:.97rem;line-height:1.5}
+.book-card .prix{font-size:1.15rem;color:#14204a}
+.book-card .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+@media (max-width:560px){.book-grid{grid-template-columns:repeat(2,1fr);gap:.9rem}.book-card h3{font-size:1rem}
+.book-card p{font-size:.88rem}.book-card>div{padding:.75rem .75rem .9rem}.book-card .actions .btn{width:100%;text-align:center}
+.book-card .ruban{font-size:.7rem;left:.45rem;top:.45rem}}
 .book-lp .lp-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 @media (max-width:860px){.book-cover{max-width:240px}}
 </style>
@@ -208,8 +228,18 @@ def rogner_couverture(chemin, taille=(600, 900), seuil=6, maxi=.25):
     return True
 
 
-def prix(b):
-    return '$%s · %s FCFA' % (b['usd'], '{:,}'.format(b['xaf']).replace(',', ' ')) if b.get('xaf') else '$%s' % b['usd']
+def prix(b, lg='en', court=False):
+    """Le prix dans la devise du visiteur (js/devise.js) ; écrit en dollars et FCFA pour qui n'a pas JavaScript."""
+    if not b.get('xaf'):
+        return '$%s' % b['usd']
+    usd, xaf = '$%s' % b['usd'], '%s FCFA' % '{:,}'.format(b['xaf']).replace(',', ' ')
+    txt = (xaf if lg == 'fr' else usd) if court else ('%s · %s' % (xaf, usd) if lg == 'fr' else '%s · %s' % (usd, xaf))
+    return '<span data-usd="%s" data-xaf="%s">%s</span>' % (b['usd'], b['xaf'], txt)
+
+
+def note(lg):
+    t = T[lg]
+    return '<p class="lp-note" data-paiement="%s">%s</p>' % (e(t['note_suite']), t['note'])
 
 
 def pid(b, lg):
@@ -252,10 +282,11 @@ def pied(lg, v):
   <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="%s%s">%s</a></p></div>
 </footer>
 <script src="%sjs/i18n.js?v=%s"></script>
+<script src="%sjs/devise.js?v=%s"></script>
 <script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (r, pol, nom, r, v, r, v)
+''' % (r, pol, nom, r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):
@@ -317,7 +348,7 @@ def page_livre(b, tous, auteur, lg, v):
 <div class="hero-buy"><p class="hero-price"><b>%(prix)s</b></p><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
 <div class="lp-cta"><a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a>
 <a class="btn btn-ghost" href="%(r)s%(pdf)s" download>%(extrait_pdf)s</a></div>
-<p class="lp-note">%(note)s</p>
+%(note)s
 </div>
 <div class="lp-hero-visual"><img class="book-cover" src="%(r)s%(couv)s" alt="%(titre)s" width="600" height="900"></div>
 </div></section>
@@ -328,10 +359,10 @@ def page_livre(b, tous, auteur, lg, v):
 <section class="course-final"><div class="container"><h2>%(final)s</h2><div class="lp-cta center">
 <a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a>
 <a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a></div>
-<p class="lp-note">%(note)s</p></div></section>
+%(note)s</div></section>
 <section class="container lp-others"><h2>%(autres_t)s</h2><ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul></section>
 </main>
-<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(usd)s</span><a class="btn btn-rouge" href="%(buy)s">%(court)s</a></div></div>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(prix_court)s</span><a class="btn btn-rouge" href="%(buy)s">%(court)s</a></div></div>
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 ''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % niv(b, lg), titre=e(x['titre']),
@@ -340,15 +371,15 @@ new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})
                         fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte']), r, ech['web'], fam['bouton'])
                     if fam else ''),
            st='<p class="book-sub">%s</p>' % e(st) if st else '', checks=''.join('<li>%s<span>%s</span></li>' % (CHECK, c) for c in checks),
-           prix=prix(b), buy=acheter(b, lg), acheter=t['acheter'] % ('$%s' % b['usd']), r=r, web=ech['web'], pdf=ech['pdf'],
-           extrait=t['extrait'], extrait_pdf=t['extrait_pdf'], note=t['note'], couv=b['couverture'],
+           prix=prix(b, lg), buy=acheter(b, lg), acheter=t['acheter'] % prix(b, lg, True), r=r, web=ech['web'], pdf=ech['pdf'],
+           extrait=t['extrait'], extrait_pdf=t['extrait_pdf'], note=note(lg), prix_court=prix(b, lg, True), couv=b['couverture'],
            comment='' if re.match(r'\s*<h[1-6]', x['intro']) else '<h2 class="section-title">%s</h2>' % t['comment'],
            intro=x['intro'], nh=t['histoires'] % n, hist=hist,
            apropos='<section class="container book-block"><div class="book-about"><h2 class="section-title">%s</h2>%s</div></section>'
            % (e(apropos.get('titre') or t['apropos']), ''.join('<p>%s</p>' % p for p in apropos.get('texte', []))) if apropos else '',
            final=t['final'] % n, autres_t=t['autres'],
            autres=''.join('<li><a href="%s.html">%s · %s</a></li>' % (o['id'], niv(o, lg), e(o[lg]['titre'])) for o in autres),
-           tous=t['tous'], usd='$%s' % b['usd'], court=t['acheter_court'] % ('$%s' % b['usd']))
+           tous=t['tous'], court=t['acheter_court'] % prix(b, lg, True))
     return h + pied(lg, v)
 
 
@@ -359,19 +390,27 @@ def page_liste(tous, lg, v):
         {'@type': 'ItemList', 'name': t['liste_h1'], 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'url': page_url(b, lg), 'name': b[lg]['titre']}
             for i, b in enumerate(tous)]}, fil_ld(lg)]}
-    cartes = ''.join('''<li class="book-card"><a href="%(id)s.html"><img src="%(r)s%(couv)s" alt="" loading="lazy" width="600" height="900"></a>
-<div><span class="lvl">%(niv)s</span>%(fam)s<h3><a href="%(id)s.html">%(titre)s</a></h3><p>%(st)s</p><p><b>%(prix)s</b></p>
-<a class="btn btn-rouge mini" href="%(id)s.html">%(voir)s</a></div></li>''' % dict(
-        id=b['id'], r=r, couv=b['couverture'], niv=t['niveau'] % niv(b, lg), titre=e(b[lg]['titre']),
-        fam='<span class="fam">%s</span>' % famille(b, lg)['tag'] if famille(b, lg) else '',
-        st=e(sous_titre(b, lg)), prix='$%s' % b['usd'], voir=t['voir']) for b in tous)
+    def carte(b):
+        fam = famille(b, lg)
+        return '''<li class="book-card"><a class="couv" href="%(id)s.html"><img src="%(r)s%(couv)s" alt="" loading="lazy" width="600" height="900"><span class="ruban">%(offert)s</span></a>
+<div>%(fam)s<h3><a href="%(id)s.html">%(titre)s</a></h3><p class="st">%(st)s</p><p class="prix"><b>%(prix)s</b></p>
+<div class="actions"><a class="btn btn-rouge mini" href="%(r)s%(web)s" target="_blank" rel="noopener">%(lire)s</a><a class="btn btn-ghost mini" href="%(id)s.html">%(voir)s</a></div></div></li>''' % dict(
+            id=b['id'], r=r, couv=b['couverture'], titre=e(b[lg]['titre']), offert=t['offert_bandeau'],
+            fam='<span class="fam">%s</span>' % fam['tag'] if fam else '', web=b['extraits'][lg]['web'], lire=t['lire'],
+            st=e(sous_titre(b, lg)), prix=prix(b, lg, True), voir=t['voir'])
+    niveaux = []
+    for b in tous:
+        if b['niveau'] not in niveaux:
+            niveaux.append(b['niveau'])
+    cartes = ''.join('<h2 class="book-niveau">%s</h2><ul class="book-grid">%s</ul>\n' % (
+        GROUPE[lg].get(n, n), ''.join(carte(b) for b in tous if b['niveau'] == n)) for n in niveaux)
     h = tete(lg, '%s | Pas à Pas FRENCH' % t['liste_titre'], t['liste_lead'], canon,
              '%s/%s/' % (SITE, T['en']['dir']), '%s/%s/' % (SITE, T['fr']['dir']), ld, v)
     h += entete(lg, '%s%s/index.html' % (r, T[T[lg]['autre']]['dir']))
     h += '''<main class="exam-lp book-lp">
 <section class="lp-hero"><div class="container"><div class="lp-hero-text">%s
 <p class="eyebrow">%s</p><h1>%s</h1><p class="lp-lead">%s</p></div></div></section>
-<section class="container"><ul class="book-grid">%s</ul></section>
+<section class="container book-liste">%s</section>
 </main>
 ''' % (fil(lg), t['serie'], t['liste_h1'], t['liste_lead'], cartes)
     return h + pied(lg, v)
