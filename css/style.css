@@ -1119,7 +1119,7 @@ body { font-size: 17px; }
 .buy-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; background: rgba(255, 255, 255, .97); border-top: 1px solid var(--ligne); box-shadow: 0 -6px 20px rgba(20, 25, 60, .12); backdrop-filter: blur(6px); }
 .buy-bar[hidden] { display: none; }
 .buy-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .6em 16px calc(.6em + env(safe-area-inset-bottom)); }
-.buy-bar-in span { font-size: .92rem; color: var(--bleu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buy-bar-in > span { font-size: .92rem; color: var(--bleu); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(.buy-bar) { padding-bottom: 72px; }
 body:has(.buy-bar:not([hidden])) .chatbot { bottom: 84px; }
 @media (max-width: 700px) { .course-cover { max-width: 230px; } .hero-buy .btn { width: 100%; } .offer-main { transform: none; } }
