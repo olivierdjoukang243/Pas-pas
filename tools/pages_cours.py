@@ -19,6 +19,7 @@ import datetime, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pages_examens import ICI, SITE, e, tete, version  # noqa: E402
+import habillage as HB  # noqa: E402
 
 DEBUT, FIN = '<!-- cours:debut -->', '<!-- cours:fin -->'
 DOSSIER = 'courses'
@@ -51,8 +52,15 @@ def url(nom=''):
     return '%s/%s/%s' % (SITE, DOSSIER, nom)
 
 
+def pz(usd, xaf):
+    """Un montant dans la devise du visiteur (js/devise.js) ; en dollars sans JavaScript."""
+    return '<span data-usd="%s" data-xaf="%d">$%s</span>' % (('%g' % usd) if usd == int(usd) else '%.2f' % usd, round(xaf),
+                                                            ('%g' % usd) if usd == int(usd) else '%.2f' % usd)
+
+
 def prix(p):
-    return '$%s · %s FCFA' % (p['usd'], '{:,}'.format(p['xaf']).replace(',', ' '))
+    return '<span data-usd="%s" data-xaf="%s">$%s · %s FCFA</span>' % (
+        p['usd'], p['xaf'], p['usd'], '{:,}'.format(p['xaf']).replace(',', ' '))
 
 
 def titre_niveau(l):
@@ -73,19 +81,17 @@ def entete():
     </a>
     <a class="btn btn-ghost mini" href="../index.html#levels">Back to the shop</a>
   </div>
-</header>
+''' + HB.menu('en', '../', 'courses') + '''</header>
 '''
 
 
 def pied(v):
-    return '''<footer class="footer">
-  <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="../policies.html">Policies</a></p></div>
-</footer>
-<script src="../js/i18n.js?v=%s"></script>
+    return HB.pied('en', '../') + '''<script src="../js/i18n.js?v=%s"></script>
+<script src="../js/devise.js?v=%s"></script>
 <script src="../js/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (v, v)
+''' % (v, v, v)
 
 
 def fil(nom=None):
@@ -134,9 +140,9 @@ def modules_html(c, p):
 def carte(p, principal=False):
     """Carte d'offre de la liste des cours."""
     return ('<li class="obj-card%s"><h3>%s</h3><p class="eyebrow">%s</p><p>%s</p><p class="price">%s</p>'
-            '<div class="lp-cta"><a class="btn %s mini" href="../index.html?buy=%s#levels">Buy · $%s</a></div></li>') % (
+            '<div class="lp-cta"><a class="btn %s mini" href="../index.html?buy=%s#levels">Buy · %s</a></div></li>') % (
         ' obj-card-main' if principal else '', e(p['name']), e(p['contents']), e(p['desc']), prix(p),
-        'btn-rouge' if principal else 'btn-ghost', p['id'], p['usd'])
+        'btn-rouge' if principal else 'btn-ghost', p['id'], pz(p['usd'], p['xaf']))
 
 
 def nb_modules(p):
@@ -149,7 +155,7 @@ def nb_modules(p):
 
 def par_module(p):
     n = nb_modules(p)
-    return ('$%.2f per module' % (p['usd'] / n)) if n else ''
+    return ('%s per module' % pz(p['usd'] / n, round(p['xaf'] / n / 25) * 25)) if n else ''
 
 
 # Ce que contient chaque module et ce que l'achat donne : les phrases de l'accueil (index.html, « What's inside »
@@ -177,7 +183,7 @@ def coches(items, classe='lp-checks'):
 
 def acheter(p, classe='btn-rouge btn-lg', texte=None):
     return '<a class="btn %s" href="../index.html?buy=%s#levels">%s</a>' % (
-        classe, p['id'], texte or 'Get it now · $%s' % p['usd'])
+        classe, p['id'], texte or 'Get it now · %s' % pz(p['usd'], p['xaf']))
 
 
 def offre(p, parties, principal):
@@ -186,14 +192,14 @@ def offre(p, parties, principal):
     if principal and parties:
         diff = sum(x['usd'] for x in parties) - p['usd']
         if diff > 0:
-            eco = '<span class="offer-flag">Best value · save $%g</span>' % diff
+            eco = '<span class="offer-flag">Best value · save %s</span>' % pz(diff, sum(x['xaf'] for x in parties) - p['xaf'])
     quoi = ('the full level' if p['kind'] == 'level' and parties else
             'Part %s' % p['part'] if p['kind'] == 'part' else 'the course')
-    return ('<li class="offer%s">%s<h3>%s</h3><p class="offer-contents">%s</p><p class="offer-price"><b>$%s</b>'
-            '<span>%s FCFA</span></p><p class="offer-per">%s</p><p class="offer-desc">%s</p>%s</li>') % (
-        ' offer-main' if principal else '', eco, e(p['name']), e(p['contents']), p['usd'],
+    return ('<li class="offer%s">%s<h3>%s</h3><p class="offer-contents">%s</p><p class="offer-price"><b>%s</b>'
+            '<span data-prix-double>%s FCFA</span></p><p class="offer-per">%s</p><p class="offer-desc">%s</p>%s</li>') % (
+        ' offer-main' if principal else '', eco, e(p['name']), e(p['contents']), pz(p['usd'], p['xaf']),
         '{:,}'.format(p['xaf']).replace(',', ' '), par_module(p), e(p['desc']),
-        acheter(p, 'btn-rouge btn-lg' if principal else 'btn-ghost btn-lg', 'Get %s · $%s' % (quoi, p['usd'])))
+        acheter(p, 'btn-rouge btn-lg' if principal else 'btn-ghost btn-lg', 'Get %s · %s' % (quoi, pz(p['usd'], p['xaf']))))
 
 
 # Les chiffres de l'auteur (chiffres.py de l'atelier : en présentiel depuis 2011, 8,000+ leçons en ligne
@@ -214,9 +220,9 @@ GABARIT = '''<main class="exam-lp course-lp">
 <h1>%(titre)s</h1>
 <p class="lp-lead">%(intro)s</p>
 %(points)s
-<div class="hero-buy"><p class="hero-price"><b>$%(prix)s</b><span>%(per)s</span></p>%(acheter)s</div>
+<div class="hero-buy"><p class="hero-price"><b>%(prix)s</b><span>%(per)s</span></p>%(acheter)s</div>
 <div class="lp-cta">%(gratuit)s</div>
-<p class="lp-note">%(paiement)s</p>
+<p class="lp-note" data-paiement="ready to download today">%(paiement)s</p>
 </div>
 <div class="lp-hero-visual">%(apercu)s</div>
 </div></section>
@@ -224,10 +230,10 @@ GABARIT = '''<main class="exam-lp course-lp">
 <section class="container course-block" id="buy"><p class="eyebrow">Choose your course</p><h2 class="section-title">One payment, files yours to keep</h2><ul class="offers">%(offres)s</ul></section>
 <section class="container course-block"><div class="inside-strip"><b>Every module includes</b>%(inclus)s</div></section>
 <section class="container course-block" id="syllabus"><p class="eyebrow">The programme</p><h2 class="section-title">What you will learn</h2>%(syllabus)s%(suite)s</section>
-<section class="course-final"><div class="container"><h2>Start %(titre)s today</h2><div class="lp-cta center">%(acheter)s%(gratuit)s</div><p class="lp-note">%(paiement)s</p></div></section>
+<section class="course-final"><div class="container"><h2>Start %(titre)s today</h2><div class="lp-cta center">%(acheter)s%(gratuit)s</div><p class="lp-note" data-paiement="ready to download today">%(paiement)s</p></div></section>
 <section class="container lp-others"><h2>Other levels</h2><ul class="exam-links-list">%(voisins)s<li><a href="index.html">All French courses</a></li></ul></section>
 </main>
-<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · $%(prix)s</span>%(barre)s</div></div>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(prix)s</span>%(barre)s</div></div>
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 '''
@@ -285,7 +291,7 @@ def page_niveau(l, c, v):
         fil_ld(titre, canon)]}
     corps = GABARIT % dict(
         fil=fil(titre), code=e(l['code']), titre=e(titre), intro=e(c['I'].get(l['code'], '')), points=coches(points),
-        prix=principal['usd'], per=par_module(principal), acheter=acheter(principal), gratuit=gratuit, paiement=PAIEMENT,
+        prix=pz(principal['usd'], principal['xaf']), per=par_module(principal), acheter=acheter(principal), gratuit=gratuit, paiement=PAIEMENT,
         apercu=apercu(l, premier),
         desc=''.join('<p>%s</p>' % e(p['desc']) for p in (parties or [principal])),
         offres=offres, inclus='<ul class="inside-chips">%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in INCLUS),
@@ -294,7 +300,7 @@ def page_niveau(l, c, v):
         risque=''.join('<li>%s<div><b>%s</b><span>%s</span></div></li>' % (COCHE, e(a), e(b)) for a, b in SANS_RISQUE),
         methode=('<section class="container course-block"><p class="eyebrow">Going further?</p><h2 class="section-title">'
                  'Every level, online</h2><ul class="offers">%s</ul></section>' % offre(enligne, [], False)) if enligne else '',
-        voisins=voisins, barre=acheter(principal, 'btn-rouge', 'Get it · $%s' % principal['usd']))
+        voisins=voisins, barre=acheter(principal, 'btn-rouge', 'Get it · %s' % pz(principal['usd'], principal['xaf'])))
     desc = '%s %s, written for English speakers, with audio in every module.' % (c['I'].get(l['code'], ''), principal['contents'])
     return tete_cours('%s · French course for English speakers | Pas à Pas FRENCH' % titre, desc, canon, ld, v) + entete() + corps + pied(v)
 
@@ -307,9 +313,9 @@ def page_liste(c, v):
         if not ps:
             continue
         bas = min(ps, key=lambda p: p['usd'])
-        lis += ('<li><a href="%s"><strong>%s</strong></a><span>%s</span><span class="price">from $%s</span>'
+        lis += ('<li><a href="%s"><strong>%s</strong></a><span>%s</span><span class="price">from %s</span>'
                 '<span class="exam-index-cta"><a class="btn btn-ghost mini" href="%s">See the modules</a></span></li>') % (
-            nom_page(l), e(titre_niveau(l)), e(c['I'].get(l['code'], '')), bas['usd'], nom_page(l))
+            nom_page(l), e(titre_niveau(l)), e(c['I'].get(l['code'], '')), pz(bas['usd'], bas['xaf']), nom_page(l))
     methodes = ''.join(carte(p) for p in c['P'] if p.get('kind') == 'method' and p.get('ready') is not False)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ItemList', 'name': 'French courses for English speakers', 'itemListElement': [

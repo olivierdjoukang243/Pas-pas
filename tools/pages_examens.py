@@ -14,6 +14,8 @@ durées, notation, NCLC et sources viennent de js/exam-formats.js et js/exam-for
 eux-mêmes écrits par l'atelier (delf.py --site). Le script ne pose que l'habillage de la page.
 """
 import datetime, html, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import habillage as HB  # noqa: E402
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://pasapasfrench.com'
@@ -238,23 +240,23 @@ def entete(lg, autre_lien):
     <a class="lang-link" href="%(autre_lien)s" data-lang="%(autre)s" hreflang="%(autre)s" lang="%(autre)s" title="%(langue)s">%(AUTRE)s</a>
     <a class="btn btn-ghost mini" href="%(r)s%(home)s#exams">%(retour)s</a>
   </div>
-</header>
+%(menu)s</header>
 ''' % dict(r=r, home=t['home'], autre_lien=autre_lien, autre=autre, AUTRE=autre.upper(), langue=t['langue'],
-           retour=t['retour'])
+           retour=t['retour'], menu=HB.menu(lg, r, 'exams'))
 
 
 def pied(lg, v):
     t, r = T[lg], T[lg]['racine']
-    return '''<footer class="footer">
-  <div class="container legal-row"><p class="legal legal-text">%s · <a href="%s%s">%s</a></p></div>
-</footer>
-<script src="%sjs/i18n.js?v=%s"></script>
+    # le pied de l'accueil, plus la mention propre aux sujets d'examen
+    pied_ = re.sub(r'(<p class="legal legal-text">).*?(© )', lambda m: m.group(1) + e(t['legal']) + ' ' + m.group(2),
+                   HB.pied(lg, r), count=1, flags=re.S)
+    return pied_ + '''<script src="%sjs/i18n.js?v=%s"></script>
 <script src="%sjs/essai.js?v=%s"></script>
 <script src="%sjs/devise.js?v=%s"></script>
 <script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v, r, v, r, v)
+''' % (r, v, r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):

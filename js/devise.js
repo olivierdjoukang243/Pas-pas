@@ -92,6 +92,7 @@
       const u = +el.dataset.usd, x = +el.dataset.xaf;
       if (u && x) el.textContent = montant(u, x);
     });
+    document.querySelectorAll("[data-prix-double]").forEach((el) => { el.hidden = true; });
     document.querySelectorAll("[data-paiement]").forEach((el) => {
       el.textContent = tr("Secure payment by ", "Paiement sécurisé par ") + moyens()
         + (exact() ? "" : tr(" · prices in " + CURRENCIES[st.currency].label + " are estimates, the exact amount is shown at checkout",
@@ -115,13 +116,13 @@
     Object.entries(CURRENCIES).forEach(([k, c]) => { const o = document.createElement("option"); o.value = k; o.textContent = c.label; s.appendChild(o); });
     s.addEventListener("change", () => { st.currency = s.value; store.set("currencyChoice", s.value); rendre(); });
     l.appendChild(s);
-    const lang = h.querySelector(".lang-link");
-    h.insertBefore(l, lang || null);
+    const apres = h.querySelector(".lang-link") || h.querySelector("a.btn-ghost");   // pages anglaises seules : avant « Back to the shop »
+    h.insertBefore(l, apres || null);
   }
   const css = document.createElement("style");
   css.textContent = ".devise-pick{margin-left:auto;margin-right:.5rem}.devise-pick select{font:inherit;font-size:.85rem;font-weight:600;color:#1d2f6f;"
     + "background:#fff;border:1px solid #c9cfdc;border-radius:99px;padding:.3em .6em;cursor:pointer}"
-    + ".devise-pick+.lang-link{margin-left:0}"
+    + ".devise-pick+.lang-link,.devise-pick+a.btn-ghost{margin-left:0}"
     // petit écran : le logo mène déjà à la boutique, le bouton « Retour » laisse la place au choix de devise
     + "@media (max-width:560px){.header-inner>a.btn-ghost{display:none}.header-inner .logo{white-space:nowrap}"
     + ".devise-pick select{font-size:.8rem;padding:.25em .4em}}";
