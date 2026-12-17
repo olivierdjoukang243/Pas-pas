@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://pasapasfrench.com/fr/livres/a1-amour.html">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com https://get.geojs.io https://open.er-api.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com">
   <meta name="theme-color" content="#1d2f6f">
   <title>Le Petit Bonheur : amours et quiproquos à Lyon · Livre d’histoires · Niveau A1 | Pas à Pas FRENCH</title>
   <meta name="description" content="Vingt petites comédies d&#x27;amour à Lyon, pour lire vos premières histoires en français en souriant.. 20 histoires illustrées en français, niveau A1, avec glossaire et questions. Histoire 1 offerte.">
@@ -46,16 +46,27 @@ box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .book-family h2{margin-top:0}.book-family p{margin:0 0 .8em;line-height:1.6;font-size:1.05rem}
 .book-card .fam{font-size:.75rem;font-weight:700;background:#fff4e0;color:#8a5a00;border-radius:99px;padding:.15em .7em;align-self:flex-start}
 .book-about p{margin:0 0 .7em}
-.book-grid{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;gap:1.4rem;
-grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.book-liste{padding-bottom:3rem}
+.book-niveau{font-size:1.45rem;margin:2.2rem 0 0;padding-bottom:.4rem;border-bottom:3px solid #d6283b;display:inline-block}
+.book-grid{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:1.4rem;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .book-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,70,.1);display:flex;
 flex-direction:column}
-.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block}
-.book-card div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.book-card .couv{position:relative;display:block}
+.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .25s}
+.book-card:hover img{transform:scale(1.03)}.book-card .couv{overflow:hidden}
+.book-card .ruban{position:absolute;left:.7rem;top:.7rem;background:#d6283b;color:#fff;font-weight:700;font-size:.8rem;
+border-radius:99px;padding:.3em .85em;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.book-card>div{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .book-card .lvl{font-size:.78rem;font-weight:700;color:#d6283b;letter-spacing:.04em;text-transform:uppercase}
-.book-card h3{margin:0;font-size:1.05rem;line-height:1.25}
-.book-card p{margin:0;color:#5a6273;font-size:.92rem}
-.book-card .btn{margin-top:auto;align-self:flex-start}
+.book-card h3{margin:0;font-size:1.18rem;line-height:1.25}.book-card h3 a{text-decoration:none;color:#14204a}
+.book-card h3 a:hover{text-decoration:underline}
+.book-card p{margin:0;color:#3a4252;font-size:.97rem;line-height:1.5}
+.book-card .prix{font-size:1.15rem;color:#14204a}
+.book-card .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+@media (max-width:560px){.book-grid{grid-template-columns:repeat(2,1fr);gap:.9rem}.book-card h3{font-size:1rem}
+.book-card p{font-size:.88rem}.book-card>div{padding:.75rem .75rem .9rem}.book-card .actions .btn{width:100%;text-align:center}
+.book-card .ruban{font-size:.7rem;left:.45rem;top:.45rem}}
 .book-lp .lp-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 @media (max-width:860px){.book-cover{max-width:240px}}
 </style>
@@ -79,10 +90,10 @@ flex-direction:column}
 <h1>Le Petit Bonheur : amours et quiproquos à Lyon</h1>
 <p class="book-sub">Vingt petites comédies d&#x27;amour à Lyon, pour lire vos premières histoires en français en souriant.</p>
 <ul class="lp-checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span><b>20 histoires illustrées</b>, chacune complète</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Quatre images résument chaque histoire</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>L’histoire 1 est offerte : lisez-la avant d’acheter</span></li></ul>
-<div class="hero-buy"><p class="hero-price"><b>$9 · 4 900 FCFA</b></p><a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-amour-fr">Obtenir les histoires · $9</a></div>
+<div class="hero-buy"><p class="hero-price"><b><span data-usd="9" data-xaf="4900">4 900 FCFA · $9</span></b></p><a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-amour-fr">Obtenir les histoires · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a></div>
 <div class="lp-cta"><a class="btn btn-clair btn-lg" href="../../books/samples/LIVRE-A1-AMOUR-FR-extrait-web.html" target="_blank" rel="noopener">Lire l’histoire 1 gratuitement</a>
 <a class="btn btn-ghost" href="../../books/samples/LIVRE-A1-AMOUR-FR-extrait.pdf" download>Extrait gratuit (PDF)</a></div>
-<p class="lp-note">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p>
+<p class="lp-note" data-paiement="fichiers à vous, envoyés aujourd’hui">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p>
 </div>
 <div class="lp-hero-visual"><img class="book-cover" src="../../img/books/a1-amour.webp" alt="Le Petit Bonheur : amours et quiproquos à Lyon" width="600" height="900"></div>
 </div></section>
@@ -93,18 +104,19 @@ flex-direction:column}
 <section class="container book-block"><h2 class="section-title">Les 20 histoires</h2><ol class="book-stories"><li class="free"><b>1. Ça s&#x27;écrit comment ? <span class="tag">offerte</span></b><span>Ce soir, au café Le Petit Bonheur, il y a une soirée de rencontres, et Léa, très timide, cherche un homme : Thomas. Problème : tous les hommes ont presque le bon prénom.</span></li><li><b>2. Le numéro de téléphone</b><span>Le matin, Léa trouve le numéro de téléphone de Thomas sur un sac de la boulangerie. Mais il y a de la farine sur un chiffre, et elle ne peut pas le lire.</span></li><li><b>3. Le plombier</b><span>Gaston est amoureux d&#x27;Odette, sa voisine, mais il est beaucoup trop timide pour lui parler. Léa et Amina ont une idée : Odette a un problème dans sa cuisine, et Gaston a une grande boîte à outils.</span></li><li><b>4. Le jour et la nuit</b><span>Léa et Thomas veulent se revoir, mais ils ne vivent pas aux mêmes heures. Quand Thomas commence sa journée, Léa dort, et quand Léa commence sa journée, Thomas dort.</span></li><li><b>5. L&#x27;appartement</b><span>Samedi, Thomas vient dîner chez Léa, et son appartement est en désordre. Elle a trois heures pour tout ranger, et elle a aussi un secret à cacher.</span></li><li><b>6. Je n&#x27;aime pas les chats</b><span>Le dîner commence bien, mais Thomas éternue beaucoup, et Léa répète : « Je n&#x27;ai pas de chat ! » Dans l&#x27;armoire, Pistache n&#x27;aime pas les secrets.</span></li><li><b>7. Au restaurant</b><span>Léa et Thomas ont leur premier vrai rendez-vous dans un restaurant traditionnel de Lyon. Le menu est plein de plats bizarres, et Léa connaît déjà le serveur.</span></li><li><b>8. La maman de Thomas</b><span>La maman de Thomas arrive de Bretagne pour rencontrer la nouvelle copine de son fils. Elle a seulement une photo un peu floue, et elle est sûre : la copine, c&#x27;est Amina !</span></li><li><b>9. Hier soir</b><span>Hier soir, près de la gare, Léa a vu Thomas avec une belle femme blonde, un manteau rouge et une valise. Thomas dit qu&#x27;il est resté chez lui, et Léa ne sait plus quoi penser.</span></li><li><b>10. Camille est arrivée</b><span>La femme blonde au manteau rouge a un nom, et elle est très importante pour Thomas. Mais son arrivée à Lyon va changer plus d&#x27;un cœur.</span></li><li><b>11. Quand Gaston avait vingt ans</b><span>Dans son grenier, Gaston a trouvé une vieille photo de 1968 : il avait vingt ans et il habitait à Marseille. Il raconte à Léa et Amina l&#x27;histoire d&#x27;une jeune fille en robe, une jeune fille sans nom.</span></li><li><b>12. La robe rouge</b><span>Odette reconnaît la vieille photo du bal de Marseille. Maintenant, c&#x27;est elle qui raconte, et Gaston va entendre une chose très importante pour lui.</span></li><li><b>13. Un grand homme</b><span>Amina écrit un profil sur une application de rencontres, et un pompier, Malo, lui écrit : il est « un grand homme ». Au rendez-vous, elle découvre une chose : en français, la place d&#x27;un adjectif peut tout changer.</span></li><li><b>14. Le matin, le soir</b><span>Léa et Pistache s&#x27;installent chez Thomas. La vie à deux, c&#x27;est merveilleux, mais un boulanger qui se lève à deux heures et demie et une illustratrice qui se couche à deux heures, dans la même salle de bains, ce n&#x27;est pas facile !</span></li><li><b>15. Trois semaines pour un mariage</b><span>Gaston et Odette veulent se marier au Petit Bonheur, dans trois semaines seulement. Tout le monde aide, mais rien n&#x27;est simple : la robe, le gâteau, la musique, et un marié qui ne sait pas danser.</span></li><li><b>16. Le billet pour Montréal</b><span>Thomas, Amina et Camille préparent en secret une belle demande en mariage. Mais Léa trouve un billet d&#x27;avion pour Montréal dans la veste de Thomas, et elle imagine le pire.</span></li><li><b>17. Où est la brioche ?</b><span>La brioche avec la bague dedans est vendue, et le mariage est après-demain ! Thomas doit la retrouver, mais la brioche passe très vite de main en main.</span></li><li><b>18. La course dans Lyon</b><span>Thomas, Amina et Gaston traversent Lyon en courant pour trouver Camille et Tomás avant la fin de la brioche. La bague voyage plus loin que prévu.</span></li><li><b>19. Dis-le-moi !</b><span>C&#x27;est le jour du mariage de Gaston et Odette, et Léa a une surprise pour la mariée. Mais Léa pense toujours que Thomas part à Montréal, et elle ne peut plus attendre la vérité.</span></li><li><b>20. Je voudrais…</b><span>Au café, tout le monde attend la réponse de Léa. Mais avant, Léa veut dire quelque chose, très poliment.</span></li></ol></section>
 <section class="container book-block"><div class="book-about"><h2 class="section-title">À propos de la collection</h2><p><b>Pas à Pas FRENCH</b> est une collection conçue et dirigée par <b>Olivier Djoukang</b>, professeur de français. Il enseigne le français en présentiel depuis 2011, et en ligne depuis 2023 : <b>plus de 8 000 leçons</b>, à plus de 300 élèves, adultes et enfants.</p><p>Chaque histoire de ce livre suit l’ordre de la méthode Pas à Pas : lisez-la seule, ou avec le cours.</p></div></section>
 <section class="course-final"><div class="container"><h2>Lisez les 20 histoires</h2><div class="lp-cta center">
-<a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-amour-fr">Obtenir les histoires · $9</a>
+<a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-amour-fr">Obtenir les histoires · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a>
 <a class="btn btn-clair btn-lg" href="../../books/samples/LIVRE-A1-AMOUR-FR-extrait-web.html" target="_blank" rel="noopener">Lire l’histoire 1 gratuitement</a></div>
-<p class="lp-note">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p></div></section>
+<p class="lp-note" data-paiement="fichiers à vous, envoyés aujourd’hui">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p></div></section>
 <section class="container lp-others"><h2>D’autres livres d’histoires</h2><ul class="exam-links-list"><li><a href="a0-quotidien.html">A0 · Petits désastres et belles surprises : 20 histoires très faciles pour commencer le français</a></li><li><a href="a1-enquetes.html">A1 · Les Enquêtes de Rose : 20 petits mystères à Montmartre</a></li><li><a href="a1-voyage.html">A1 · Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne</a></li><li><a href="a2-suspense.html">A2 · Ça dérape ! Vingt histoires à suspense en français facile</a></li><li><a href="a2-gourmand.html">A2 · Chez Rosa : vingt histoires gourmandes au cœur du Vieux-Nice</a></li><li><a href="a2-legendes.html">A2 · La Dame à la cape verte : vingt légendes et mystères du monde francophone</a></li><li><a href="b1-detective.html">B1 · Les Enquêtes de Clémence Roux : vingt mystères en français facile, niveau B1</a></li><li><a href="b1-temps.html">B1 · Les Cartes du temps : vingt voyages dans l&#x27;histoire de France</a></li><li><a href="b1-montreal.html">B1 · Bienvenue à Montréal : une année de neige, de rencontres et de surprises au Québec</a></li><li><a href="b2-polar.html">B2 · Nuits noires : vingt polars courts en français</a></li><li><a href="b2-anticipation.html">B2 · Demain commence ce soir : vingt histoires de la France qui vient</a></li><li><a href="index.html">Tous les livres d’histoires</a></li></ul></section>
 </main>
-<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>Le Petit Bonheur : amours et quiproquos à Lyon</b> · $9</span><a class="btn btn-rouge" href="../index.html?buy=book-a1-amour-fr">Obtenir · $9</a></div></div>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>Le Petit Bonheur : amours et quiproquos à Lyon</b> · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></span><a class="btn btn-rouge" href="../index.html?buy=book-a1-amour-fr">Obtenir · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a></div></div>
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 <footer class="footer">
   <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="../../fr/conditions.html">Conditions</a></p></div>
 </footer>
 <script src="../../js/i18n.js?v=20261210a"></script>
+<script src="../../js/devise.js?v=20261210a"></script>
 <script src="../../js/pwa.js?v=20261210a"></script>
 </body>
 </html>

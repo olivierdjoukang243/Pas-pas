@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://pasapasfrench.com/fr/livres/a1-voyage.html">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com https://get.geojs.io https://open.er-api.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com">
   <meta name="theme-color" content="#1d2f6f">
   <title>Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne · Livre d’histoires · Niveau A1 | Pas à Pas FRENCH</title>
   <meta name="description" content="Suivez Maya dans vingt lieux de France, et lisez vos premières histoires en français, page après page.. 20 histoires illustrées en français, niveau A1, avec glossaire et questions. Histoire 1 offerte.">
@@ -46,16 +46,27 @@ box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .book-family h2{margin-top:0}.book-family p{margin:0 0 .8em;line-height:1.6;font-size:1.05rem}
 .book-card .fam{font-size:.75rem;font-weight:700;background:#fff4e0;color:#8a5a00;border-radius:99px;padding:.15em .7em;align-self:flex-start}
 .book-about p{margin:0 0 .7em}
-.book-grid{list-style:none;padding:0;margin:1.5rem 0 3rem;display:grid;gap:1.4rem;
-grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.book-liste{padding-bottom:3rem}
+.book-niveau{font-size:1.45rem;margin:2.2rem 0 0;padding-bottom:.4rem;border-bottom:3px solid #d6283b;display:inline-block}
+.book-grid{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:1.4rem;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .book-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(20,30,70,.1);display:flex;
 flex-direction:column}
-.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block}
-.book-card div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.book-card .couv{position:relative;display:block}
+.book-card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .25s}
+.book-card:hover img{transform:scale(1.03)}.book-card .couv{overflow:hidden}
+.book-card .ruban{position:absolute;left:.7rem;top:.7rem;background:#d6283b;color:#fff;font-weight:700;font-size:.8rem;
+border-radius:99px;padding:.3em .85em;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.book-card>div{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .book-card .lvl{font-size:.78rem;font-weight:700;color:#d6283b;letter-spacing:.04em;text-transform:uppercase}
-.book-card h3{margin:0;font-size:1.05rem;line-height:1.25}
-.book-card p{margin:0;color:#5a6273;font-size:.92rem}
-.book-card .btn{margin-top:auto;align-self:flex-start}
+.book-card h3{margin:0;font-size:1.18rem;line-height:1.25}.book-card h3 a{text-decoration:none;color:#14204a}
+.book-card h3 a:hover{text-decoration:underline}
+.book-card p{margin:0;color:#3a4252;font-size:.97rem;line-height:1.5}
+.book-card .prix{font-size:1.15rem;color:#14204a}
+.book-card .actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+@media (max-width:560px){.book-grid{grid-template-columns:repeat(2,1fr);gap:.9rem}.book-card h3{font-size:1rem}
+.book-card p{font-size:.88rem}.book-card>div{padding:.75rem .75rem .9rem}.book-card .actions .btn{width:100%;text-align:center}
+.book-card .ruban{font-size:.7rem;left:.45rem;top:.45rem}}
 .book-lp .lp-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 @media (max-width:860px){.book-cover{max-width:240px}}
 </style>
@@ -79,10 +90,10 @@ flex-direction:column}
 <h1>Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne</h1>
 <p class="book-sub">Suivez Maya dans vingt lieux de France, et lisez vos premières histoires en français, page après page.</p>
 <ul class="lp-checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span><b>20 histoires illustrées</b>, chacune complète</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Quatre images résument chaque histoire</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>L’histoire 1 est offerte : lisez-la avant d’acheter</span></li></ul>
-<div class="hero-buy"><p class="hero-price"><b>$9 · 4 900 FCFA</b></p><a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-voyage-fr">Obtenir les histoires · $9</a></div>
+<div class="hero-buy"><p class="hero-price"><b><span data-usd="9" data-xaf="4900">4 900 FCFA · $9</span></b></p><a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-voyage-fr">Obtenir les histoires · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a></div>
 <div class="lp-cta"><a class="btn btn-clair btn-lg" href="../../books/samples/LIVRE-A1-VOYAGE-FR-extrait-web.html" target="_blank" rel="noopener">Lire l’histoire 1 gratuitement</a>
 <a class="btn btn-ghost" href="../../books/samples/LIVRE-A1-VOYAGE-FR-extrait.pdf" download>Extrait gratuit (PDF)</a></div>
-<p class="lp-note">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p>
+<p class="lp-note" data-paiement="fichiers à vous, envoyés aujourd’hui">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p>
 </div>
 <div class="lp-hero-visual"><img class="book-cover" src="../../img/books/a1-voyage.webp" alt="Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne" width="600" height="900"></div>
 </div></section>
@@ -93,18 +104,19 @@ flex-direction:column}
 <section class="container book-block"><h2 class="section-title">Les 20 histoires</h2><ol class="book-stories"><li class="free"><b>1. Bonjour, Paris ! <span class="tag">offerte</span></b><span>Maya arrive à Paris avec le carnet bleu de sa grand-mère. La première page l&#x27;emmène dans un petit café de Montmartre, et le vieux serveur s&#x27;intéresse beaucoup au nom sur le carnet.</span></li><li><b>2. La marée</b><span>Au Mont-Saint-Michel, Maya fait une randonnée en groupe dans la baie, à marée basse. Elle prend trop de photos, et la mer revient plus vite qu&#x27;un cheval au galop.</span></li><li><b>3. Les meilleures crêpes du monde</b><span>À Saint-Malo, Maya cherche la crêperie de Madame Le Bihan, la crêperie du carnet. La crêperie est toujours là, mais pas Madame Le Bihan, et sur le menu, il y a une crêpe très surprenante.</span></li><li><b>4. La Loire à vélo</b><span>Maya loue un vélo pour aller de château en château, le long de la Loire. Il fait beau… mais la pluie arrive, et le vélo décide de s&#x27;arrêter.</span></li><li><b>5. La maison bleue</b><span>À Bordeaux, Maya trouve la maison bleue : autrefois, sa grand-mère gardait les enfants dans cette maison. Aujourd&#x27;hui, une famille habite là, et dans la maison, un secret attend depuis soixante ans.</span></li><li><b>6. Je n&#x27;aime pas le piment</b><span>Au Pays basque, Maya dort à la ferme de Maïté, une vieille amie de sa grand-mère. Maïté veut tout savoir sur les goûts de Maya, et Maya n&#x27;est pas très honnête avec le piment.</span></li><li><b>7. Le refuge</b><span>Dans les Pyrénées, Maya monte dans un refuge pour dormir au-dessus des nuages. Mais sur le chemin, le brouillard arrive, et le soir, elle a très faim et beaucoup de questions.</span></li><li><b>8. Mon sac, ton sac</b><span>Le 14 juillet, jour de la fête nationale, Maya arrive à Carcassonne. Il y a beaucoup de monde dans la cité, et dans la foule, son sac à dos rouge disparaît, avec le carnet bleu dedans.</span></li><li><b>9. Une lettre de Camargue</b><span>En Camargue, Maya écrit une longue lettre à sa mère, à Toronto. Elle raconte sa journée d&#x27;hier : les chevaux blancs, les taureaux noirs, les flamants roses, son chapeau perdu et une nuit très spéciale dans une écurie.</span></li><li><b>10. Le dernier bus</b><span>Dans le Luberon, en Provence, Maya visite un village perché et un champ de lavande. Elle reste trop longtemps, le dernier bus part sans elle, et la nuit apporte des surprises.</span></li><li><b>11. Les photos de Monsieur Santini</b><span>À Marseille, Maya cherche Monsieur Santini, un photographe du carnet. Dans sa vieille boutique, au milieu de milliers de photos, elle découvre un secret sur sa grand-mère.</span></li><li><b>12. Ce que maman savait</b><span>Au téléphone, la mère de Maya raconte ce qu&#x27;elle sait sur la petite sœur de Jeanne. À Nice, sur la Promenade des Anglais, Maya perd quelque chose d&#x27;important, et elle trouve quelque chose de nouveau.</span></li><li><b>13. La neige éternelle</b><span>À Chamonix, Maya prend le téléphérique vers la neige du mont Blanc, le rêve de Marthe. Au milieu de la montagne, le téléphérique s&#x27;arrête, et Maya reste bloquée en l&#x27;air avec un vieux monsieur de mauvaise humeur.</span></li><li><b>14. Les vendanges</b><span>En Bourgogne, Maya travaille une semaine aux vendanges. Tous les matins, elle se lève très tôt, et tous les soirs, elle essaie d&#x27;écrire une lettre à Marthe, mais elle ne trouve pas les bons mots.</span></li><li><b>15. Le pont de l&#x27;amitié</b><span>À Strasbourg, Maya attend une réponse de Marthe, mais la réponse n&#x27;arrive pas. Sur un pont au-dessus du Rhin, un vieux couple lui raconte l&#x27;histoire de deux pays ennemis devenus amis.</span></li><li><b>16. Ce que je ferai</b><span>À Reims, en Champagne, Maya attend la lettre de Marthe : Paul l&#x27;envoie de Paris. Elle n&#x27;ose pas imaginer la réponse, alors elle imagine son avenir.</span></li><li><b>17. La lettre</b><span>À Lyon, dans un petit café de la Croix-Rousse, Maya ouvre enfin la lettre d&#x27;Auvergne. Ce n&#x27;est pas exactement la lettre qu&#x27;elle espère.</span></li><li><b>18. Le pays des volcans</b><span>Maya arrive en Auvergne, le pays des volcans verts et des lacs. Avant d&#x27;aller chez Marthe, elle veut voir « leur lac », et quelqu&#x27;un est déjà là.</span></li><li><b>19. Au bord du lac</b><span>Au bord du lac rond, Maya est enfin devant Marthe. La vieille dame n&#x27;est pas contente de la voir, et Maya a une seule chance : lui montrer la dernière page du carnet bleu.</span></li><li><b>20. Les lettres de Besse</b><span>Dans la vieille maison de famille, à Besse, Marthe ouvre une boîte en bois, fermée depuis soixante ans. La dernière histoire du carnet est aussi la première page d&#x27;une nouvelle histoire.</span></li></ol></section>
 <section class="container book-block"><div class="book-about"><h2 class="section-title">À propos de la collection</h2><p><b>Pas à Pas FRENCH</b> est une collection conçue et dirigée par <b>Olivier Djoukang</b>, professeur de français. Il enseigne le français en présentiel depuis 2011, et en ligne depuis 2023 : <b>plus de 8 000 leçons</b>, à plus de 300 élèves, adultes et enfants.</p><p>Chaque histoire de ce livre suit l’ordre de la méthode Pas à Pas : lisez-la seule, ou avec le cours.</p></div></section>
 <section class="course-final"><div class="container"><h2>Lisez les 20 histoires</h2><div class="lp-cta center">
-<a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-voyage-fr">Obtenir les histoires · $9</a>
+<a class="btn btn-rouge btn-lg" href="../index.html?buy=book-a1-voyage-fr">Obtenir les histoires · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a>
 <a class="btn btn-clair btn-lg" href="../../books/samples/LIVRE-A1-VOYAGE-FR-extrait-web.html" target="_blank" rel="noopener">Lire l’histoire 1 gratuitement</a></div>
-<p class="lp-note">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p></div></section>
+<p class="lp-note" data-paiement="fichiers à vous, envoyés aujourd’hui">Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, envoyés aujourd’hui</p></div></section>
 <section class="container lp-others"><h2>D’autres livres d’histoires</h2><ul class="exam-links-list"><li><a href="a0-quotidien.html">A0 · Petits désastres et belles surprises : 20 histoires très faciles pour commencer le français</a></li><li><a href="a1-enquetes.html">A1 · Les Enquêtes de Rose : 20 petits mystères à Montmartre</a></li><li><a href="a1-amour.html">A1 · Le Petit Bonheur : amours et quiproquos à Lyon</a></li><li><a href="a2-suspense.html">A2 · Ça dérape ! Vingt histoires à suspense en français facile</a></li><li><a href="a2-gourmand.html">A2 · Chez Rosa : vingt histoires gourmandes au cœur du Vieux-Nice</a></li><li><a href="a2-legendes.html">A2 · La Dame à la cape verte : vingt légendes et mystères du monde francophone</a></li><li><a href="b1-detective.html">B1 · Les Enquêtes de Clémence Roux : vingt mystères en français facile, niveau B1</a></li><li><a href="b1-temps.html">B1 · Les Cartes du temps : vingt voyages dans l&#x27;histoire de France</a></li><li><a href="b1-montreal.html">B1 · Bienvenue à Montréal : une année de neige, de rencontres et de surprises au Québec</a></li><li><a href="b2-polar.html">B2 · Nuits noires : vingt polars courts en français</a></li><li><a href="b2-anticipation.html">B2 · Demain commence ce soir : vingt histoires de la France qui vient</a></li><li><a href="index.html">Tous les livres d’histoires</a></li></ul></section>
 </main>
-<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne</b> · $9</span><a class="btn btn-rouge" href="../index.html?buy=book-a1-voyage-fr">Obtenir · $9</a></div></div>
+<div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>Le carnet bleu : un voyage en France sur les pas de Mamie Jeanne</b> · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></span><a class="btn btn-rouge" href="../index.html?buy=book-a1-voyage-fr">Obtenir · <span data-usd="9" data-xaf="4900">4 900 FCFA</span></a></div></div>
 <script>(function(){var b=document.getElementById("buyBar"),h=document.querySelector(".lp-hero");if(!b||!h||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 <footer class="footer">
   <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="../../fr/conditions.html">Conditions</a></p></div>
 </footer>
 <script src="../../js/i18n.js?v=20261210a"></script>
+<script src="../../js/devise.js?v=20261210a"></script>
 <script src="../../js/pwa.js?v=20261210a"></script>
 </body>
 </html>

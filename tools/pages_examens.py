@@ -30,7 +30,7 @@ process.stdout.write(JSON.stringify(X));
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' "
        "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; "
-       "media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; "
+       "media-src 'self' data: blob:; connect-src 'self' https://api.pasapasfrench.com https://get.geojs.io https://open.er-api.com http://127.0.0.1:8767 http://localhost:8767; frame-src 'none'; "
        "object-src 'none'; base-uri 'self'; form-action 'self' https://api.pasapasfrench.com")
 
 # L'habillage, dans les deux langues (aucun contenu d'examen ici).
@@ -123,9 +123,18 @@ def groupe(p):
     return 'tcf' if p['level'] == 'TCF' else 'tef' if p['level'] == 'TEF' else 'delf'
 
 
-def prix(p, lg):
+PAIEMENT = {'en': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money',
+            'fr': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money'}
+
+
+def prix_texte(p, lg):
     xaf = '{:,}'.format(p['xaf']).replace(',', ' ')
-    return '$%s · %s FCFA' % (p['usd'], xaf)
+    return '%s FCFA · $%s' % (xaf, p['usd']) if lg == 'fr' else '$%s · %s FCFA' % (p['usd'], xaf)
+
+
+def prix(p, lg):
+    """Le prix dans la devise du visiteur (js/devise.js) ; en dollars et FCFA pour qui n'a pas JavaScript."""
+    return '<span data-usd="%s" data-xaf="%s">%s</span>' % (p['usd'], p['xaf'], prix_texte(p, lg))
 
 
 def url(lg, nom):
@@ -241,10 +250,11 @@ def pied(lg, v):
 </footer>
 <script src="%sjs/i18n.js?v=%s"></script>
 <script src="%sjs/essai.js?v=%s"></script>
+<script src="%sjs/devise.js?v=%s"></script>
 <script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v, r, v)
+''' % (e(t['legal']), r, t['politique'], t['politique_nom'], r, v, r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):
@@ -316,7 +326,8 @@ def boutons(p, lg, clair=False):
     return ('<div class="lp-cta"><button type="button" class="btn btn-rouge btn-lg" data-essai="%s" data-essai-nom="%s">%s</button>'
             '<a class="btn %s btn-lg" href="%s%s?buy=%s#exams">%s · %s</a></div>') % (
         p['id'], e(p['exam']), t['essai'], 'btn-clair' if clair else 'btn-ghost', r, t['home'], p['id'], t['obtenir'],
-        '$%s' % p['usd'])
+        '<span data-usd="%s" data-xaf="%s">%s</span>' % (
+            p['usd'], p['xaf'], ('%s FCFA' % '{:,}'.format(p['xaf']).replace(',', '\u202f')) if lg == 'fr' else '$%s' % p['usd']))
 
 
 def etapes(lg):
@@ -349,7 +360,7 @@ def page_examen(p, c, lg, v):
     canon = url(lg, p['id'] + '.html')
     autre_lien = ('%sfr/examens/%s.html' % (r, p['id'])) if lg == 'en' else ('%sexams/%s.html' % (r, p['id']))
     premiere = re.split(r'(?<=\.)\s', desc, maxsplit=1)[0]
-    meta = '%s %s.' % (premiere, prix(p, lg))
+    meta = '%s %s.' % (premiere, prix_texte(p, lg))
     offres = [{'@type': 'Offer', 'price': str(p['usd']), 'priceCurrency': 'USD', 'url': canon,
                'availability': 'https://schema.org/InStock', 'category': 'Paid'},
               {'@type': 'Offer', 'price': str(p['xaf']), 'priceCurrency': 'XAF', 'url': canon,
@@ -380,6 +391,7 @@ def page_examen(p, c, lg, v):
 <p class="exam-levels">%(cont)s</p>
 <p class="clamp4">%(desc)s</p>
 <div class="exam-page-buy"><span class="price">%(prix)s</span><a class="btn btn-primary" href="%(r)s%(home)s?buy=%(id)s#exams">%(acheter)s</a></div>
+<p class="lp-note" data-paiement="">%(paiement)s</p>
 <p class="exam-packs">%(packs)s</p>
 %(format)s
 </section>
@@ -396,7 +408,7 @@ def page_examen(p, c, lg, v):
            off=('<p class="exam-official" lang="fr">%s</p>\n' % e(off)) if off else '', cont=e(cont), desc=e(desc),
            avantages=avantages(p, c, lg, court=True), boutons=boutons(p, lg, clair=True), note=t['essai_note'],
            maquette=maquette(p, c, lg), pack_t=t['pack_t'],
-           prix=prix(p, lg), r=r, home=t['home'], id=p['id'], acheter=t['acheter'],
+           prix=prix(p, lg), paiement=PAIEMENT[lg], r=r, home=t['home'], id=p['id'], acheter=t['acheter'],
            packs=t['packs'] % p['packs'] if p.get('packs') else '', format=format_replie(x, src, lg),
            final_t=t['final_t'], final_p=t['final_p'], boutons_clairs=boutons(p, lg, clair=True),
            autres_t=t['autres'], autres=autres, tous=t['tous'])
@@ -441,7 +453,9 @@ OBJ_T = {'en': {'eyebrow': 'Your goal', 'examens': 'The exams for this goal', 'c
 
 
 def par_sujet(p):
-    return '$%.2f · %s FCFA' % (p['usd'] / 6, '{:,}'.format(int(round(p['xaf'] / 6 / 25) * 25)).replace(',', ' '))
+    xaf = int(round(p['xaf'] / 6 / 25) * 25)
+    return '<span data-usd="%.2f" data-xaf="%d">$%.2f · %s FCFA</span>' % (
+        p['usd'] / 6, xaf, p['usd'] / 6, '{:,}'.format(xaf).replace(',', ' '))
 
 
 def page_objectif(o, c, lg, v):
