@@ -32,7 +32,8 @@ import zipfile
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ICI, 'tools'))
-import pages_examens as PE  # noqa: E402  (en-tête, CSP, pied : les mêmes que les pages d'examen)
+import pages_examens as PE  # noqa: E402
+import habillage as HB  # noqa: E402  (en-tête, CSP, pied : les mêmes que les pages d'examen)
 
 e = PE.e
 SITE = PE.SITE
@@ -254,7 +255,7 @@ def page_url(b, lg):
     return '%s/%s' % (SITE, b['pages'][lg])
 
 
-def entete(lg, autre_lien):
+def entete(lg, autre_lien, actif='books'):
     t, r = T[lg], T[lg]['racine']
     return '''<header class="header">
   <div class="container header-inner">
@@ -265,9 +266,9 @@ def entete(lg, autre_lien):
     <a class="lang-link" href="%(autre_lien)s" data-lang="%(a)s" hreflang="%(a)s" lang="%(a)s" title="%(langue)s">%(A)s</a>
     <a class="btn btn-ghost mini" href="%(r)s%(home)s">%(retour)s</a>
   </div>
-</header>
+%(menu)s</header>
 ''' % dict(r=r, home=t['home'], autre_lien=autre_lien, a=t['autre'], A=t['autre'].upper(), langue=t['langue'],
-           retour=t['retour'])
+           retour=t['retour'], menu=HB.menu(lg, r, actif))
 
 
 def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
@@ -277,16 +278,12 @@ def tete(lg, titre, desc, canon, alt_en, alt_fr, ld, v):
 
 def pied(lg, v):
     r = T[lg]['racine']
-    pol, nom = ('fr/conditions.html', 'Conditions') if lg == 'fr' else ('policies.html', 'Policies')
-    return '''<footer class="footer">
-  <div class="container legal-row"><p class="legal legal-text">Pas à Pas FRENCH · <a href="%s%s">%s</a></p></div>
-</footer>
-<script src="%sjs/i18n.js?v=%s"></script>
+    return HB.pied(lg, r) + '''<script src="%sjs/i18n.js?v=%s"></script>
 <script src="%sjs/devise.js?v=%s"></script>
 <script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (r, pol, nom, r, v, r, v, r, v)
+''' % (r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):
@@ -495,14 +492,13 @@ def main():
         for lg in ('en', 'fr'):
             d = os.path.join(ICI, *T[lg]['dir'].split('/'))
             os.makedirs(d, exist_ok=True)
+            accueil(tous, lg)                   # d'abord : le pied de page des livres en reprend la liste
             for f in glob.glob(os.path.join(d, '*.html')):
                 os.remove(f)
             for b in tous:
                 open(os.path.join(ICI, *b['pages'][lg].split('/')), 'w', encoding='utf-8').write(
                     page_livre(b, tous, data.get('auteur', {}), lg, v))
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page_liste(tous, lg, v))
-        for lg in ('en', 'fr'):
-            accueil(tous, lg)
         js = os.path.join(ICI, 'js', 'products.js')
         s = open(js, encoding='utf-8').read()
         bloc = produits(tous)
