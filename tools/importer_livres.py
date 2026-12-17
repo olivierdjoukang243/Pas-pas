@@ -114,7 +114,9 @@ def niv(b, lg):
 # mésaventures drôles) et A1 (enquêtes douces à Montmartre, un chien, un chat) ; ados (12 ans et plus) : A2
 # (suspense) et B1 (enquêtes) ; le B2 (romans noirs : meurtres, chantage) reste pour adultes, sans invitation.
 # Un livre absent de la table n'en reçoit aucune.
-PUBLIC = {'a0-quotidien': 'enfants', 'a1-enquetes': 'enfants', 'a2-suspense': 'ados', 'b1-detective': 'ados'}
+PUBLIC = {'a0-quotidien': 'enfants', 'a1-enquetes': 'enfants', 'a2-suspense': 'ados', 'b1-detective': 'ados',
+          # Olivier, 17/12/2026
+          'a1-voyage': 'enfants', 'a2-gourmand': 'enfants', 'a2-legendes': 'ados', 'b1-temps': 'ados'}
 FAMILLE = {
     'en': {
         'enfants': {'check': 'Perfect for story time: read it to your children, or let them read it on their own',
