@@ -397,10 +397,6 @@ def page_examen(p, c, lg, v):
 <p class="exam-packs">%(packs)s</p>
 %(format)s
 </section>
-<section class="lp-final"><div class="container">
-<h2>%(final_t)s</h2><p>%(final_p)s</p>
-%(boutons_clairs)s
-</div></section>
 <section class="container lp-others">
 <h2>%(autres_t)s</h2>
 <ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul>
@@ -519,10 +515,10 @@ def page_liste(c, lg, v):
         if not ps:
             continue
         blocs += '<h2>%s</h2>\n<ul class="exam-index">%s</ul>\n' % (t['groupes'][g], ''.join(
-            '<li><a href="%s.html"><strong>%s</strong></a><span>%s</span><span class="price">%s</span>'
+            '<li><a href="%s.html"><strong>%s</strong></a><span class="price">%s</span>'
             '<span class="exam-index-cta"><button type="button" class="btn btn-rouge mini" data-essai="%s" data-essai-nom="%s">%s</button>'
             '<a class="btn btn-ghost mini" href="%s.html">%s</a></span></li>'
-            % (p['id'], e(texte(p, c, lg, 'name')), e(texte(p, c, lg, 'contents')), prix(p, lg), p['id'], e(p['exam']),
+            % (p['id'], e(texte(p, c, lg, 'name')), prix(p, lg), p['id'], e(p['exam']),
                t['essai_court'], p['id'], t['voir']) for p in ps))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ItemList', 'name': t['liste_titre'], 'itemListElement': [

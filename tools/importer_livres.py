@@ -47,8 +47,7 @@ T = {
            'eyebrow': 'French storybook · %s', 'serie': 'Pas à Pas FRENCH storybooks',
            'checks': ['<b>%d illustrated stories</b>, each one complete', '%s',
                       'A glossary and comprehension questions after every story, with the answer key',
-                      'A PDF to read or print, and a web edition that corrects your answers',
-                      'Story 1 is free: read it before you buy'],
+                      'A PDF to read or print, and a web edition that corrects your answers'],
            'images': {4: 'Four pictures sum up every story', 1: 'One picture opens every story'},
            'acheter': 'Get all the stories · %s', 'acheter_court': 'Get it · %s',
            'extrait': 'Read story 1 free',
@@ -72,8 +71,7 @@ T = {
            'eyebrow': 'Livre d’histoires · Niveau %s', 'serie': 'Les livres d’histoires Pas à Pas FRENCH',
            'checks': ['<b>%d histoires illustrées</b>, chacune complète', '%s',
                       'Un glossaire et des questions de compréhension après chaque histoire, avec le corrigé',
-                      'Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses',
-                      'L’histoire 1 est offerte : lisez-la avant d’acheter'],
+                      'Un PDF à lire ou à imprimer, et une édition web qui corrige vos réponses'],
            'images': {4: 'Quatre images résument chaque histoire', 1: 'Une image ouvre chaque histoire'},
            'acheter': 'Obtenir les histoires · %s', 'acheter_court': 'Obtenir · %s',
            'extrait': 'Lire l’histoire 1 gratuitement',
@@ -347,7 +345,7 @@ def page_livre(b, tous, auteur, lg, v):
 <h1>%(titre)s</h1>
 %(st)s
 <ul class="lp-checks">%(checks)s</ul>
-<div class="hero-buy"><p class="hero-price"><b>%(prix)s</b></p><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
+<div class="hero-buy"><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
 <div class="lp-cta"><button type="button" class="btn btn-clair btn-lg" %(offre)s>%(extrait)s</button></div>
 %(note)s
 </div>
@@ -357,10 +355,6 @@ def page_livre(b, tous, auteur, lg, v):
 %(famille)s
 <section class="container book-block"><h2 class="section-title">%(nh)s</h2><ol class="book-stories">%(hist)s</ol></section>
 %(apropos)s
-<section class="course-final"><div class="container"><h2>%(final)s</h2><div class="lp-cta center">
-<a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a>
-<button type="button" class="btn btn-clair btn-lg" %(offre)s>%(extrait)s</button></div>
-%(note)s</div></section>
 <section class="container lp-others"><h2>%(autres_t)s</h2><ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul></section>
 </main>
 <div class="buy-bar" id="buyBar" hidden><div class="container buy-bar-in"><span><b>%(titre)s</b> · %(prix_court)s</span><a class="btn btn-rouge" href="%(buy)s">%(court)s</a></div></div>
@@ -368,9 +362,8 @@ def page_livre(b, tous, auteur, lg, v):
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 ''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % niv(b, lg), titre=e(x['titre']),
            famille=('<section class="container book-block"><div class="book-family"><h2 class="section-title">%s</h2>%s'
-                    '<button type="button" class="btn btn-rouge" %s>%s</button></div></section>' % (
-                        fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte']), offre, fam['bouton'])
-                    if fam else ''),
+                    '</div></section>' % (fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte'])))
+                    if fam else '',
            st='<p class="book-sub">%s</p>' % e(st) if st else '', checks=''.join('<li>%s<span>%s</span></li>' % (CHECK, c) for c in checks),
            prix=prix(b, lg), buy=acheter(b, lg), acheter=t['acheter'] % prix(b, lg, True), r=r, offre=offre,
            extrait=t['extrait'], note=note(lg), prix_court=prix(b, lg, True), couv=b['couverture'],
