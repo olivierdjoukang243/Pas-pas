@@ -220,7 +220,7 @@ GABARIT = '''<main class="exam-lp course-lp">
 <h1>%(titre)s</h1>
 <p class="lp-lead">%(intro)s</p>
 %(points)s
-<div class="hero-buy"><p class="hero-price"><b>%(prix)s</b><span>%(per)s</span></p>%(acheter)s</div>
+<div class="hero-buy">%(acheter)s<p class="hero-price"><span>%(per)s</span></p></div>
 <div class="lp-cta">%(gratuit)s</div>
 <p class="lp-note" data-paiement="ready to download today">%(paiement)s</p>
 </div>

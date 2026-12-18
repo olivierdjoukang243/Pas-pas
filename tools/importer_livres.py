@@ -347,7 +347,7 @@ def page_livre(b, tous, auteur, lg, v):
 <h1>%(titre)s</h1>
 %(st)s
 <ul class="lp-checks">%(checks)s</ul>
-<div class="hero-buy"><p class="hero-price"><b>%(prix)s</b></p><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
+<div class="hero-buy"><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
 <div class="lp-cta"><button type="button" class="btn btn-clair btn-lg" %(offre)s>%(extrait)s</button></div>
 %(note)s
 </div>
