@@ -1296,3 +1296,27 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .cover-prod span { font-size: .56rem; letter-spacing: .03em; }
   .cover-prod span::before { display: none; }
 }
+
+/* Barre fixe plus fine à l'ordinateur (Olivier, 18/12/2026 : « barre fixe très large dans le pc ») :
+   une seule ligne sur grand écran (logo, menu, outils), deux lignes resserrées en dessous. */
+@media (min-width: 641px) {
+  .header-inner { padding: .5em 0; }
+  .nav { padding-bottom: .4em; }
+  .nav button, .nav a { padding: .35em .85em; }
+}
+@media (min-width: 1320px) {
+  .header { display: flex; align-items: center; gap: .5em; padding: .45em max(16px, calc((100% - 1440px) / 2)); }
+  .header > .container { width: auto; margin: 0; }
+  .header-inner { display: contents; }
+  .header .logo { order: 0; margin-right: .8em; }
+  .header .nav { order: 1; flex: 1 1 auto; min-width: 0; padding: 0; gap: .15em; }
+  .header .nav button, .header .nav a { padding: .4em .75em; font-size: .95rem; }
+  .header-inner > :not(.logo) { order: 2; flex: none; }
+  .header .logo { flex: none; white-space: nowrap; }
+  .header-tools .picker-btn { min-width: 0; }
+}
+@media (min-width: 1320px) and (max-width: 1499px) {
+  .header .logo { margin-right: .3em; }
+  .header .nav button, .header .nav a { padding: .4em .5em; font-size: .88rem; }
+  .header .header-cta, .header .account-link { padding-inline: .8em; }
+}
