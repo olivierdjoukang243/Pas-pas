@@ -9,7 +9,9 @@ lots du livre et de son complément en français ; seuls les intitulés de la pa
 
   books/<livre>.html, books/index.html               les pages anglaises (adresses fixées par l'atelier :
   fr/livres/<livre>.html, fr/livres/index.html       PAGE_LIVRE de livres_rendre.py, liens des extraits)
-  img/books/<livre>.webp, books/samples/…            couvertures et extraits gratuits (tatoués « Free sample »)
+  img/books/<livre>.webp                             couvertures (l'histoire 1 offerte n'est plus publiée : elle se
+                                                     demande avec un e-mail, js/histoire.js, et se lit dans « Mes cours »,
+                                                     tatouée au nom du lecteur, Olivier, 18/12/2026)
   js/products.js, entre // livres:debut et // livres:fin
                                                      un produit par livre et par site : book-<livre> (édition
                                                      anglaise) et book-<livre>-fr (édition entièrement française),
@@ -49,7 +51,7 @@ T = {
                       'Story 1 is free: read it before you buy'],
            'images': {4: 'Four pictures sum up every story', 1: 'One picture opens every story'},
            'acheter': 'Get all the stories · %s', 'acheter_court': 'Get it · %s',
-           'extrait': 'Read story 1 free', 'extrait_pdf': 'Free sample (PDF)',
+           'extrait': 'Read story 1 free',
            'note': 'Secure payment by card, Apple Pay, Google Pay, MTN MoMo or Orange Money · files yours to keep, '
                    'sent to you today', 'note_suite': 'files yours to keep, sent to you today',
            'offert_bandeau': 'Story 1 free', 'lire': 'Read story 1 free',
@@ -74,7 +76,7 @@ T = {
                       'L’histoire 1 est offerte : lisez-la avant d’acheter'],
            'images': {4: 'Quatre images résument chaque histoire', 1: 'Une image ouvre chaque histoire'},
            'acheter': 'Obtenir les histoires · %s', 'acheter_court': 'Obtenir · %s',
-           'extrait': 'Lire l’histoire 1 gratuitement', 'extrait_pdf': 'Extrait gratuit (PDF)',
+           'extrait': 'Lire l’histoire 1 gratuitement',
            'note': 'Paiement sécurisé par carte, Apple Pay, Google Pay, MTN MoMo ou Orange Money · fichiers à vous, '
                    'envoyés aujourd’hui', 'note_suite': 'fichiers à vous, envoyés aujourd’hui',
            'offert_bandeau': 'Histoire 1 offerte', 'lire': 'Lire gratuitement',
@@ -282,10 +284,11 @@ def pied(lg, v):
     r = T[lg]['racine']
     return HB.pied(lg, r) + '''<script src="%sjs/i18n.js?v=%s"></script>
 <script src="%sjs/devise.js?v=%s"></script>
+<script src="%sjs/histoire.js?v=%s"></script>
 <script src="%sjs/pwa.js?v=%s"></script>
 </body>
 </html>
-''' % (r, v, r, v, r, v)
+''' % (r, v, r, v, r, v, r, v)
 
 
 def fil(lg, nom=None):
@@ -322,7 +325,7 @@ def page_livre(b, tous, auteur, lg, v):
          'offers': {'@type': 'Offer', 'price': b['usd'], 'priceCurrency': 'USD',
                     'availability': 'https://schema.org/InStock', 'url': page_url(b, lg)}},
         fil_ld(lg, x['titre'], page_url(b, lg))]}
-    ech = b['extraits'][lg]
+    offre = 'data-histoire="%s" data-histoire-nom="%s"' % (pid(b, lg), e(x['titre']))   # l'histoire 1 dans « Mes cours »
     autre = '%s%s' % (r, b['pages']['fr' if lg == 'en' else 'en'])
     checks = [t['checks'][0] % n, t['images'].get(b['images'], t['images'][4])] + t['checks'][2:]
     fam = famille(b, lg)
@@ -345,8 +348,7 @@ def page_livre(b, tous, auteur, lg, v):
 %(st)s
 <ul class="lp-checks">%(checks)s</ul>
 <div class="hero-buy"><p class="hero-price"><b>%(prix)s</b></p><a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a></div>
-<div class="lp-cta"><a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a>
-<a class="btn btn-ghost" href="%(r)s%(pdf)s" download>%(extrait_pdf)s</a></div>
+<div class="lp-cta"><button type="button" class="btn btn-clair btn-lg" %(offre)s>%(extrait)s</button></div>
 %(note)s
 </div>
 <div class="lp-hero-visual"><img class="book-cover" src="%(r)s%(couv)s" alt="%(titre)s" width="600" height="900"></div>
@@ -357,7 +359,7 @@ def page_livre(b, tous, auteur, lg, v):
 %(apropos)s
 <section class="course-final"><div class="container"><h2>%(final)s</h2><div class="lp-cta center">
 <a class="btn btn-rouge btn-lg" href="%(buy)s">%(acheter)s</a>
-<a class="btn btn-clair btn-lg" href="%(r)s%(web)s" target="_blank" rel="noopener">%(extrait)s</a></div>
+<button type="button" class="btn btn-clair btn-lg" %(offre)s>%(extrait)s</button></div>
 %(note)s</div></section>
 <section class="container lp-others"><h2>%(autres_t)s</h2><ul class="exam-links-list">%(autres)s<li><a href="index.html">%(tous)s</a></li></ul></section>
 </main>
@@ -366,12 +368,12 @@ def page_livre(b, tous, auteur, lg, v):
 new IntersectionObserver(function(x){b.hidden=x[0].isIntersecting}).observe(h)})();</script>
 ''' % dict(fil=fil(lg, x['titre']), eyebrow=t['eyebrow'] % niv(b, lg), titre=e(x['titre']),
            famille=('<section class="container book-block"><div class="book-family"><h2 class="section-title">%s</h2>%s'
-                    '<a class="btn btn-rouge" href="%s%s" target="_blank" rel="noopener">%s</a></div></section>' % (
-                        fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte']), r, ech['web'], fam['bouton'])
+                    '<button type="button" class="btn btn-rouge" %s>%s</button></div></section>' % (
+                        fam['titre'], ''.join('<p>%s</p>' % p for p in fam['texte']), offre, fam['bouton'])
                     if fam else ''),
            st='<p class="book-sub">%s</p>' % e(st) if st else '', checks=''.join('<li>%s<span>%s</span></li>' % (CHECK, c) for c in checks),
-           prix=prix(b, lg), buy=acheter(b, lg), acheter=t['acheter'] % prix(b, lg, True), r=r, web=ech['web'], pdf=ech['pdf'],
-           extrait=t['extrait'], extrait_pdf=t['extrait_pdf'], note=note(lg), prix_court=prix(b, lg, True), couv=b['couverture'],
+           prix=prix(b, lg), buy=acheter(b, lg), acheter=t['acheter'] % prix(b, lg, True), r=r, offre=offre,
+           extrait=t['extrait'], note=note(lg), prix_court=prix(b, lg, True), couv=b['couverture'],
            comment='' if re.match(r'\s*<h[1-6]', x['intro']) else '<h2 class="section-title">%s</h2>' % t['comment'],
            intro=x['intro'], nh=t['histoires'] % n, hist=hist,
            apropos='<section class="container book-block"><div class="book-about"><h2 class="section-title">%s</h2>%s</div></section>'
@@ -393,9 +395,9 @@ def page_liste(tous, lg, v):
         fam = famille(b, lg)
         return '''<li class="book-card"><a class="couv" href="%(id)s.html"><img src="%(r)s%(couv)s" alt="" loading="lazy" width="600" height="900"><span class="ruban">%(offert)s</span></a>
 <div>%(fam)s<h3><a href="%(id)s.html">%(titre)s</a></h3><p class="st">%(st)s</p><p class="prix"><b>%(prix)s</b></p>
-<div class="actions"><a class="btn btn-rouge mini" href="%(r)s%(web)s" target="_blank" rel="noopener">%(lire)s</a><a class="btn btn-ghost mini" href="%(id)s.html">%(voir)s</a></div></div></li>''' % dict(
+<div class="actions"><button type="button" class="btn btn-rouge mini" data-histoire="%(pid)s" data-histoire-nom="%(titre)s">%(lire)s</button><a class="btn btn-ghost mini" href="%(id)s.html">%(voir)s</a></div></div></li>''' % dict(
             id=b['id'], r=r, couv=b['couverture'], titre=e(b[lg]['titre']), offert=t['offert_bandeau'],
-            fam='<span class="fam">%s</span>' % fam['tag'] if fam else '', web=b['extraits'][lg]['web'], lire=t['lire'],
+            fam='<span class="fam">%s</span>' % fam['tag'] if fam else '', pid=pid(b, lg), lire=t['lire'],
             st=e(sous_titre(b, lg)), prix=prix(b, lg, True), voir=t['voir'])
     niveaux = []
     for b in tous:
@@ -482,11 +484,14 @@ def main():
         manque = [b['id'] for b in tous if not b.get('xaf')]
         if manque:
             sys.exit('Prix en FCFA absent pour %s : rien n’est importé.' % ', '.join(manque))
-        for sous in ('img/books', 'books/samples'):
+        for sous in ('img/books',):
             d = os.path.join(ICI, *sous.split('/'))
             if os.path.isdir(d):
                 shutil.rmtree(d)
             shutil.copytree(os.path.join(src, *sous.split('/')), d)
+        ech = os.path.join(ICI, 'books', 'samples')     # les extraits publics d'avant (Olivier, 18/12/2026) : retirés
+        if os.path.isdir(ech):
+            shutil.rmtree(ech)
         for f in sorted(glob.glob(os.path.join(ICI, 'img', 'books', '*.webp'))):
             if rogner_couverture(f):
                 print('couverture recadrée (cadre uni enlevé) : %s' % os.path.basename(f))
@@ -527,7 +532,7 @@ def main():
         else:
             s = s.replace('</urlset>', '  ' + bloc + '\n</urlset>', 1)
         open(sm, 'w', encoding='utf-8').write(s)
-        print('%d livre(s) importé(s) : %d pages, 2 listes, %d produits, couvertures et extraits (cache v=%s).'
+        print('%d livre(s) importé(s) : %d pages, 2 listes, %d produits, couvertures (cache v=%s).'
               % (len(tous), 2 * len(tous), 2 * len(tous), v))
     finally:
         if tmp:
