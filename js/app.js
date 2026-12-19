@@ -704,6 +704,7 @@ function openBuy(id, draft = null) {
     <div id="payDetails"></div>
     ${p.plan ? `<div id="renewBox"></div>` : ""}
     <div class="totals" id="coTotals"></div>
+    ${p.owners ? `<p class="note">${t(`Already have the course? You pay half (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours ? Vous payez moitié prix (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
     <label class="check"><input type="checkbox" name="terms" id="coTerms"> ${FR ? (p.kind === "live"
       ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mes cours ».`
         : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a> (report gratuit jusqu'à 24 heures avant le cours).`)

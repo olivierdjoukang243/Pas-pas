@@ -192,6 +192,16 @@ const LIVE_FR = {
 LIVE.forEach((p) => { p.fr = LIVE_FR[p.id]; });
 PRODUCTS.push(...LIVE);
 
+// Livres d'apprentissage (manuels de FLE, un par volume) : vendus à part, jamais dans les cours (Olivier,
+// 19/12/2026). owners : qui a déjà reçu l'un de ces cours paie moitié prix (calcul du serveur à la commande).
+// ready: false tant qu'Olivier ne les a pas relus. Une fiche par ligne : le serveur lit le catalogue ligne à ligne.
+const MANUALS = [
+  { id: "manual-a0", kind: "manual", ready: false, level: "Learning book · A0", vol: "A0", owners: ["a0-complete", "complete-method", "complete-online"], name: "Pas à Pas French A0 — The Complete Book", contents: "8 units + review · explained answer key, documents, audio tracks · PDF + MP3", usd: 24, xaf: 13200, desc: "The whole A0 course as one self-study book, laid out like a French textbook: discover, vocabulary, grammar, pronunciation, practice, documents with exam-style questions, and an answer key that explains every answer. Half price if you already have the A0 course." },
+  { id: "manual-a1-p1", kind: "manual", ready: false, level: "Learning book · A1", vol: "A1-P1", owners: ["a1-part1", "a1-complete", "complete-method", "complete-online"], name: "Pas à Pas French A1 — Book 1", contents: "8 units + review · explained answer key, documents, audio tracks · PDF + MP3", usd: 24, xaf: 13200, desc: "The first half of A1 as one self-study book, laid out like a French textbook, with model answers, common mistakes, documents with DELF-style questions and an answer key that explains every answer. Half price if you already have A1 Part 1." },
+  { id: "manual-a1-p2", kind: "manual", ready: false, level: "Learning book · A1", vol: "A1-P2", owners: ["a1-part2", "a1-complete", "complete-method", "complete-online"], name: "Pas à Pas French A1 — Book 2", contents: "8 units + review · explained answer key, documents, audio tracks · PDF + MP3", usd: 24, xaf: 13200, desc: "The second half of A1 as one self-study book, laid out like a French textbook, with model answers, common mistakes, documents with DELF-style questions and an answer key that explains every answer. Half price if you already have A1 Part 2." },
+];
+PRODUCTS.push(...MANUALS);
+
 // livres:debut — écrit par tools/importer_livres.py d’après l’export de l’atelier (livres_site.py) ;
 // ne pas modifier à la main. Livres de lecture : book-<livre> (édition anglaise, site anglais) et
 // book-<livre>-fr (édition entièrement française, site fr/), livrés par le serveur depuis stock-prive.
