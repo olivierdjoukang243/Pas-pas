@@ -9,7 +9,7 @@ const store = {
 
 // ====== Views: the home page stays short; each menu entry opens its own part of the page ======
 // Every section stays in the page (search engines and no-JS visitors see it all); the script only
-// shows one view at a time: home, levels, inside, exams, live, author, faq (data-view in index.html).
+// shows one view at a time: home, levels, textbooks, inside, exams, live, author, faq (data-view in index.html).
 function viewOf(el) {
   const s = el && el.closest && el.closest("main > section[data-view]");
   return s ? s.dataset.view : null;
@@ -25,7 +25,7 @@ function showView(v) {
     if (on && !s.hidden) first = false;
   });
   document.body.dataset.view = v;
-  if (v === "levels" || v === "inside") typeof loadModules === "function" && setTimeout(loadModules, 0);
+  if (v === "levels" || v === "inside" || v === "textbooks") typeof loadModules === "function" && setTimeout(loadModules, 0);
   document.querySelectorAll("nav.nav a[href^='#']").forEach((a) => {
     const t = document.getElementById(a.getAttribute("href").slice(1));
     a.classList.toggle("on", v !== "home" && viewOf(t) === v);
@@ -452,10 +452,14 @@ function methodSaving() {
 // the graphic cover in its level colours, so a missing image never leaves a hole.
 const COVERS = new Set([]);
 const COVER_HUE = { DELF: 168, DALF: 286, TCF: 227, TEF: 7, Live: 38 };
-// A learning book (kind manual) wears the cover of its course (owners[0]: a0-complete, a1-part1…),
-// as the book itself does; its level is the first part of its volume (A1-P2 -> A1).
+// A self-study textbook (kind manual) shows page 1 of the book itself (p.cover, atelier:
+// manuels_boutique.py --couvertures); without it, the cover of its course (owners[0]).
+// Its level is the first part of its volume (A1-P2 -> A1).
 const manualLevel = (p) => p.vol.split("-")[0];
+// the level tab that holds a product (a textbook's level field is "Textbook · A1")
+const tabLevel = (p) => p.kind === "manual" ? manualLevel(p) : p.level;
 function coverHTML(p, cls = "") {
+  if (p.kind === "manual" && p.cover) return `<div class="cover cover-book${cls ? " " + cls : ""}" aria-hidden="true"><img src="${FR ? "../" : ""}${p.cover}" alt="" loading="lazy" width="600" height="849"></div>`;
   const id = p.kind === "live" ? "live" : p.kind === "manual" ? p.owners[0] : p.id, img = COVERS.has(id);
   const l = levelOf(p.kind === "manual" ? manualLevel(p) : p.level);
   const hue = l ? l.hue : COVER_HUE[p.level] ?? 227;
@@ -463,7 +467,7 @@ function coverHTML(p, cls = "") {
   const small = p.kind === "exam" ? rest.join(" ") : p.kind === "part" ? t(`Part ${p.part}`, `Partie ${p.part}`)
     : p.kind === "level" ? t("Full level", "Niveau entier") : p.kind === "method" ? t("Complete method", "Méthode complète")
     : p.kind === "live" ? t("With Olivier", "Avec Olivier")
-    : p.kind === "manual" ? t("Learning book", "Livre d’apprentissage") + (p.vol.includes("-P") ? " " + p.vol.slice(-1) : "") : "";
+    : p.kind === "manual" ? t("Textbook", "Manuel") + (p.vol.includes("-P") ? " " + p.vol.slice(-1) : "") : "";
   return `<div class="cover${img ? " has-img" : ""}${cls ? " " + cls : ""}" style="--h:${hue}" aria-hidden="true">${img ? `<img src="${FR ? "../" : ""}img/covers/${id}.webp" alt="" loading="lazy" width="1200" height="800">` : ""}<b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
 }
 
@@ -478,7 +482,7 @@ function renderLevelTabs() {
 function modulesOf(p) {
   if (typeof MODULES === "undefined") return null;
   if (MODULES[p.id]) return [{ offset: p.part === 2 ? 8 : 0, data: MODULES[p.id] }];
-  // a learning book holds the modules of its course, numbered 1 to 8 as the book prints them
+  // a textbook holds the modules of its course, numbered 1 to 8 as the book prints them
   if (p.kind === "manual" && MODULES[p.owners[0]]) return [{ offset: 0, data: MODULES[p.owners[0]] }];
   if (p.kind === "level") {
     const base = p.id.replace("-complete", "");
@@ -519,7 +523,7 @@ function productRow(p) {
 function renderLevelPanel() {
   if (!$("#levelPanel")) return;
   const l = levelOf(state.level);
-  // the learning books of the level come last, after the parts and the full level
+  // the textbooks of the level come last, after the parts and the full level
   const products = PRODUCTS.filter((p) => p.level === l.code || (p.kind === "manual" && manualLevel(p) === l.code))
     .sort((a, b) => (a.kind === "manual") - (b.kind === "manual") || (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0) || (a.vol || "").localeCompare(b.vol || ""));
   const head = `<div class="lp-head" style="--h:${l.hue}">
@@ -532,6 +536,43 @@ function renderLevelPanel() {
     $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>`;
   }
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === l.code));
+}
+
+// ====== Textbooks (Olivier, 19/12/2026: « presque invisible » at the bottom of a level tab) ======
+// Their own menu entry and view, with the real covers; a strip on the home page and above the
+// level tabs leads there. Everything comes from MANUALS in js/products.js.
+function halfPriceNote(p) {
+  return `Already have the course? Half price (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): order with the email address of your course order.`;
+}
+function renderTextbooks() {
+  const books = PRODUCTS.filter((p) => p.kind === "manual");
+  const box = $("#textbooksList");
+  if (box) box.innerHTML = books.map((p) => {
+    const l = levelOf(manualLevel(p));
+    const vol = p.vol.includes("-P") ? `Book ${p.vol.slice(-1)} of 2` : "Complete level";
+    return `<article class="tb-card" style="--h:${l ? l.hue : 227}">
+      ${coverHTML(p, "cover-tb")}
+      <div class="tb-body">
+        <p class="tb-level"><b>${manualLevel(p)}</b> ${l ? l.name : ""} · ${vol}</p>
+        <h3>${p.name.replace("Pas à Pas French ", "")}</h3>
+        <small>${p.contents}</small>
+        <p>${p.desc.replace(/ Half price if you already have [^.]*\.$/, "")}</p>
+        ${modulesHTML(p).replace(/See all (\d+) modules/, "See the $1 units")}
+        <div class="tb-buy">
+          <span class="price">${price(p)}</span>
+          ${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">Buy the textbook</button>` : `<span class="tag soon">${waitTag(p)}</span>`}
+        </div>
+        ${p.owners ? `<p class="tb-half">${halfPriceNote(p)}</p>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll(".tb-strip").forEach((el) => {
+    el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
+      <span class="tb-strip-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Self-study textbooks</b> A0 and A1: the whole course as one printable book, with audio and an explained answer key. From ${price(books[0])}.</span>
+      <span class="tb-strip-go">See the textbooks &rarr;</span>
+    </a>`;
+  });
 }
 
 function renderMethod() {
@@ -663,7 +704,7 @@ function renderSavings() {
     if (s) el.textContent = amount(s.usd, s.xaf);
   });
 }
-function renderPrices() { renderLevelPanel(); renderMethod(); renderCompare(); renderExams(); renderLive(); renderSavings(); renderPayCurrency(); }
+function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderLive(); renderSavings(); renderPayCurrency(); }
 
 // ====== Dialogs ======
 const modal = $("#modal");
@@ -927,8 +968,8 @@ function loadScript(name) {
   }));
 }
 function loadModules() {
-  if (typeof MODULES !== "undefined" || !document.getElementById("levelPanel")) return;
-  loadScript("modules.js").then(() => { renderLevelPanel(); }).catch(() => {});
+  if (typeof MODULES !== "undefined" || !(document.getElementById("levelPanel") || document.getElementById("textbooksList"))) return;
+  loadScript("modules.js").then(() => { renderLevelPanel(); renderTextbooks(); }).catch(() => {});
 }
 
 function openTest() {
@@ -1104,7 +1145,7 @@ function testResult(finishedAll) {
   const nextCode = (LEVELS[LEVELS.findIndex((l) => l.code === topLevel) + 1] || {}).code;
   const next = finishedAll ? PRODUCTS.find((x) => x.level === nextCode && x.part === 1 && buyable(x)) : null;
   const p = finishedAll ? next : byId(last.step.product);
-  if (p) { state.level = p.level; store.set("level", p.level); renderLevelTabs(); renderLevelPanel(); }
+  if (p) { state.level = tabLevel(p); store.set("level", state.level); renderLevelTabs(); renderLevelPanel(); }
   const live = byId("live-60");
   openModal(`<div class="quiz quiz-result">
     <p class="eyebrow">Your result</p>
@@ -1329,7 +1370,8 @@ function openNext(id) {
     return bringIntoView($("#exams"));
   }
   if (p.kind === "method") return bringIntoView($("#method") || $("#levels"));
-  state.level = p.level; store.set("level", p.level); renderLevelTabs(); renderLevelPanel();
+  if (p.kind === "manual" && $("#textbooks")) return bringIntoView($(`#textbooks [data-buy="${p.id}"]`)?.closest("article") || $("#textbooks"));
+  state.level = tabLevel(p); store.set("level", state.level); renderLevelTabs(); renderLevelPanel();
   const row = document.querySelector(`#levelPanel [data-buy="${p.id}"]`);
   bringIntoView(row ? row.closest("li") || row : $("#levels"));
 }
@@ -1343,7 +1385,7 @@ refreshRates().then(renderPrices);
 // The shop server says which ready courses aren't in stock yet: those show "Coming soon".
 if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   (d.soon || []).forEach((id) => SOON.add(id));
-  if (SOON.size) { renderLevelPanel(); renderMethod(); renderCompare(); }
+  if (SOON.size) { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); }
   if (d.card !== undefined && d.card !== CARD) { CARD = d.card; renderPayCurrency(); if ($("#checkoutForm")) renderPayDetails(); }
 }).catch(() => { /* the server refuses unstocked courses anyway */ });
 { const n = new URLSearchParams(location.search).get("next"); if (n) setTimeout(() => openNext(n), 300); }
@@ -1358,7 +1400,7 @@ if (new URLSearchParams(location.search).has("free")) setTimeout(openFree, 300);
 if ("requestIdleCallback" in window) requestIdleCallback(loadModules, { timeout: 4000 }); else setTimeout(loadModules, 2500);
 
 // ====== Long texts: first lines shown, "Read more" unfolds the rest (nothing is removed) ======
-const CLAMPED = ".prod-body > p, .exam-card > p:not(.exam-levels):not(.exam-official):not(.pre-note):not(.exam-packs), .motive > p:not(.motive-tag):not(.motive-path), .clamp-me";
+const CLAMPED = ".prod-body > p, .tb-body > p, .exam-card > p:not(.exam-levels):not(.exam-official):not(.pre-note):not(.exam-packs), .motive > p:not(.motive-tag):not(.motive-path), .clamp-me";
 function clampAll() {
   document.querySelectorAll(CLAMPED).forEach((el) => {
     if (el.dataset.clamped || !el.offsetParent) return;
