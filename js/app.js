@@ -452,13 +452,18 @@ function methodSaving() {
 // the graphic cover in its level colours, so a missing image never leaves a hole.
 const COVERS = new Set([]);
 const COVER_HUE = { DELF: 168, DALF: 286, TCF: 227, TEF: 7, Live: 38 };
+// A learning book (kind manual) wears the cover of its course (owners[0]: a0-complete, a1-part1…),
+// as the book itself does; its level is the first part of its volume (A1-P2 -> A1).
+const manualLevel = (p) => p.vol.split("-")[0];
 function coverHTML(p, cls = "") {
-  const id = p.kind === "live" ? "live" : p.id, img = COVERS.has(id), l = levelOf(p.level);
+  const id = p.kind === "live" ? "live" : p.kind === "manual" ? p.owners[0] : p.id, img = COVERS.has(id);
+  const l = levelOf(p.kind === "manual" ? manualLevel(p) : p.level);
   const hue = l ? l.hue : COVER_HUE[p.level] ?? 227;
-  const [big, ...rest] = p.kind === "exam" ? p.exam.split(" ") : [p.kind === "live" ? t("Live", "Direct") : p.level];
+  const [big, ...rest] = p.kind === "exam" ? p.exam.split(" ") : [p.kind === "live" ? t("Live", "Direct") : p.kind === "manual" ? manualLevel(p) : p.level];
   const small = p.kind === "exam" ? rest.join(" ") : p.kind === "part" ? t(`Part ${p.part}`, `Partie ${p.part}`)
     : p.kind === "level" ? t("Full level", "Niveau entier") : p.kind === "method" ? t("Complete method", "Méthode complète")
-    : p.kind === "live" ? t("With Olivier", "Avec Olivier") : "";
+    : p.kind === "live" ? t("With Olivier", "Avec Olivier")
+    : p.kind === "manual" ? t("Learning book", "Livre d’apprentissage") + (p.vol.includes("-P") ? " " + p.vol.slice(-1) : "") : "";
   return `<div class="cover${img ? " has-img" : ""}${cls ? " " + cls : ""}" style="--h:${hue}" aria-hidden="true">${img ? `<img src="${FR ? "../" : ""}img/covers/${id}.webp" alt="" loading="lazy" width="1200" height="800">` : ""}<b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
 }
 
@@ -473,6 +478,8 @@ function renderLevelTabs() {
 function modulesOf(p) {
   if (typeof MODULES === "undefined") return null;
   if (MODULES[p.id]) return [{ offset: p.part === 2 ? 8 : 0, data: MODULES[p.id] }];
+  // a learning book holds the modules of its course, numbered 1 to 8 as the book prints them
+  if (p.kind === "manual" && MODULES[p.owners[0]]) return [{ offset: 0, data: MODULES[p.owners[0]] }];
   if (p.kind === "level") {
     const base = p.id.replace("-complete", "");
     const parts = [1, 2].map((n) => MODULES[`${base}-part${n}`]);
@@ -512,7 +519,9 @@ function productRow(p) {
 function renderLevelPanel() {
   if (!$("#levelPanel")) return;
   const l = levelOf(state.level);
-  const products = PRODUCTS.filter((p) => p.level === l.code).sort((a, b) => (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0));
+  // the learning books of the level come last, after the parts and the full level
+  const products = PRODUCTS.filter((p) => p.level === l.code || (p.kind === "manual" && manualLevel(p) === l.code))
+    .sort((a, b) => (a.kind === "manual") - (b.kind === "manual") || (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0) || (a.vol || "").localeCompare(b.vol || ""));
   const head = `<div class="lp-head" style="--h:${l.hue}">
       <div class="lp-title"><span class="lp-code">${l.code}</span><div><h3>${l.name}</h3><p>${l.status === "prep" ? l.note : LEVEL_INTRO[l.code]}</p></div></div>
     </div>`;
