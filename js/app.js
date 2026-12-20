@@ -523,9 +523,16 @@ function productRow(p) {
 function renderLevelPanel() {
   if (!$("#levelPanel")) return;
   const l = levelOf(state.level);
-  // the textbooks of the level come last, after the parts and the full level
-  const products = PRODUCTS.filter((p) => p.level === l.code || (p.kind === "manual" && manualLevel(p) === l.code))
-    .sort((a, b) => (a.kind === "manual") - (b.kind === "manual") || (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0) || (a.vol || "").localeCompare(b.vol || ""));
+  // only the courses (Olivier, 20/12/2026: a textbook listed like a course could be bought by
+  // someone who wanted the course); the level's textbooks get a note that leads to their menu
+  const products = PRODUCTS.filter((p) => p.level === l.code && p.kind !== "manual")
+    .sort((a, b) => (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0));
+  const books = PRODUCTS.filter((p) => p.kind === "manual" && manualLevel(p) === l.code);
+  const bookNote = books.length ? `<a href="#textbooks" class="lp-book">
+      <span class="lp-book-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
+      <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " self-study textbooks" : "a self-study textbook"}: a separate product, one printable book (PDF + MP3) to work through alone, without the online lessons. From ${price(books[0])}, half price if you already have the course.</span>
+      <span class="lp-book-go">See the ${l.code} textbook${books.length > 1 ? "s" : ""} &rarr;</span>
+    </a>` : "";
   const head = `<div class="lp-head" style="--h:${l.hue}">
       <div class="lp-title"><span class="lp-code">${l.code}</span><div><h3>${l.name}</h3><p>${l.status === "prep" ? l.note : LEVEL_INTRO[l.code]}</p></div></div>
     </div>`;
@@ -533,7 +540,7 @@ function renderLevelPanel() {
     $("#levelPanel").innerHTML = head + `<div class="lp-empty"><p>${l.code} isn't on sale yet. Levels from Introduction to Advanced 2 are available now.</p>
       <button class="btn btn-ghost mini" data-level="C2">See C2</button></div>`;
   } else {
-    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>`;
+    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + bookNote;
   }
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === l.code));
 }
@@ -569,7 +576,7 @@ function renderTextbooks() {
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
       <span class="tb-strip-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Self-study textbooks</b> A0 and A1: the whole course as one printable book, with audio and an explained answer key. From ${price(books[0])}.</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Self-study textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books[0])}.</span>
       <span class="tb-strip-go">See the textbooks &rarr;</span>
     </a>`;
   });
