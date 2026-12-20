@@ -622,7 +622,7 @@ details.mods { margin: .5em 0 0; padding: 0; background: none; box-shadow: none;
 
 /* Live lesson plans */
 .live-plans { margin-top: 1.6rem; }
-.plans-head h3 { margin: .1em 0 .3em; color: var(--bleu); font-size: 1.25rem; }
+.plans-head h3, .plans-head .plans-title { margin: .1em 0 .3em; color: var(--bleu); font-size: 1.25rem; }
 .plans-head p { margin: 0 0 1em; color: var(--gris); max-width: 46em; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; align-items: stretch; }
 .plan-card { display: flex; flex-direction: column; gap: .45em; position: relative; min-width: 0; }

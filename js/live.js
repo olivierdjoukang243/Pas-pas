@@ -107,7 +107,7 @@ function openBooking(product, credit = null, start = null) {
 // In two steps: 1. the time (and the length of the lesson), 2. the formula and the payment.
 // The price comes once the learner has a time of their own (or the demo pack credit).
 function renderBooking() {
-  if ($("#bkName")) { booking.name = $("#bkName").value; booking.email = $("#bkEmail").value; }
+  if ($("#bkFirst")) { booking.first = $("#bkFirst").value; booking.last = $("#bkLast").value; booking.email = $("#bkEmail").value; }
   const minutes = LIVE_MINUTES[booking.product], p = byId(booking.product);
   const all = freeSlots || [];
   const days = [...new Set(all.map(localDay))];
@@ -118,8 +118,9 @@ function renderBooking() {
   const shown = days.slice(booking.week * 7, booking.week * 7 + 7);
   if (booking.slot && !all.includes(booking.slot)) { booking.slot = null; booking.stage = "time"; }
   const details = `<div class="form-grid" id="bkDetails">
-      <label for="bkName">${t("Your name", "Votre nom")}<input id="bkName" name="name" required autocomplete="name" value="${esc(booking.name || "")}"></label>
-      <label for="bkEmail">${t("Email", "E-mail")}<input id="bkEmail" name="email" type="email" required autocomplete="email" value="${esc(booking.email || "")}"></label>
+      <label for="bkFirst">${t("First name", "Prénom")}<input id="bkFirst" name="first_name" required maxlength="40" autocomplete="given-name" value="${esc(booking.first || "")}"></label>
+      <label for="bkLast">${t("Last name", "Nom")}<input id="bkLast" name="last_name" required maxlength="40" autocomplete="family-name" value="${esc(booking.last || "")}"></label>
+      <label for="bkEmail" class="full">${t("Email", "E-mail")}<input id="bkEmail" name="email" type="email" required autocomplete="email" value="${esc(booking.email || "")}"></label>
     </div>`;
   const when = booking.slot ? `<strong>${localDay(booking.slot)}, ${localTime(booking.slot)}–${localTime(booking.slot + minutes * MIN)}</strong> ${t("your time", "à votre heure")}` : "";
 
@@ -177,14 +178,17 @@ function renderBooking() {
 
 function submitBooking(form) {
   const d = new FormData(form);
-  booking.name = String(d.get("name") || "").trim();
+  // first name apart: it is the name shown in the live lesson video (Olivier, 20/12/2026)
+  booking.first = String(d.get("first_name") || "").trim();
+  booking.last = String(d.get("last_name") || "").trim();
+  booking.name = `${booking.first} ${booking.last}`.trim();
   booking.email = String(d.get("email") || "").trim();
   const err = $("#bkError");
   if (!booking.slot) { err.textContent = t("Please choose a time.", "Choisissez une heure."); err.hidden = false; return; }
   if (!booking.credit && booking.stage !== "pay") { booking.stage = "pay"; renderBooking(); return bringIntoView($("#bookForm")); }
-  if (!booking.name || !form.bkEmail.checkValidity() || !booking.email) { err.textContent = t("Please enter your name and a valid email address.", "Entrez votre nom et une adresse e-mail valide."); err.hidden = false; return; }
+  if (!booking.first || !booking.last || !form.bkEmail.checkValidity() || !booking.email) { err.textContent = t("Please enter your first name, last name and a valid email address.", "Entrez votre prénom, votre nom et une adresse e-mail valide."); err.hidden = false; return; }
   const draft = { product: booking.product, need: booking.need, level: booking.level, start: booking.slot,
-    minutes: LIVE_MINUTES[booking.product], name: booking.name, email: booking.email, zone: visitorZone(), instant: true };
+    minutes: LIVE_MINUTES[booking.product], name: booking.name, first_name: booking.first, email: booking.email, zone: visitorZone(), instant: true };
   if (booking.credit) return useCredit(booking.credit.id, draft);
   openBuy(booking.product, draft);                    // payment; the server holds the time while it is paid
 }
@@ -380,7 +384,7 @@ document.addEventListener("click", (e) => {
   else if (d.pick) {
     booking.slot = Number(d.pick); renderBooking();
     const next = $("#bkDetails") || $("#bookForm button.btn-primary");
-    bringIntoView(next, $("#bkDetails") ? [$("#bkName"), $("#bkEmail")].find((x) => !x.value) || null : null);
+    bringIntoView(next, $("#bkDetails") ? [$("#bkFirst"), $("#bkLast"), $("#bkEmail")].find((x) => !x.value) || null : null);
   }
   else if ("backTime" in d) { booking.stage = "time"; renderBooking(); }
   else if (d.join) openRoom(d.join);
@@ -423,9 +427,11 @@ renderMySessions();
 setInterval(tick, 1000);
 checkReturn();
 // From "My courses" on the server: ?book=live-60&start=<ms> opens the booking with that time.
+// From the live lessons page (live-lessons/, fr/cours-en-direct/): ?book=<lesson>, or ?book alone to choose.
 {
   const q = new URLSearchParams(location.search), id = q.get("book");
-  if (id && byId(id) && byId(id).kind === "live") {
+  if (q.has("book") && !id) { history.replaceState(null, "", location.pathname + location.hash); openBooking(null); }
+  else if (id && byId(id) && byId(id).kind === "live") {
     history.replaceState(null, "", location.pathname + location.hash);
     openBooking(id, null, Number(q.get("start")) || null);
   }
