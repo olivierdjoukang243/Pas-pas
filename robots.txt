@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /emails/
 
 Sitemap: https://pasapasfrench.com/sitemap.xml
