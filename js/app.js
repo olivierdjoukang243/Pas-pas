@@ -551,6 +551,7 @@ function renderLevelPanel() {
 function halfPriceNote(p) {
   return `Already have the course? Half price (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): order with the email address of your course order.`;
 }
+const TB_STRIP_END = "2027-02-01T00:00:00";   // last day shown: 31 January 2027 (visitor's time)
 function renderTextbooks() {
   const books = PRODUCTS.filter((p) => p.kind === "manual");
   const box = $("#textbooksList");
@@ -573,6 +574,9 @@ function renderTextbooks() {
       </div>
     </article>`;
   }).join("");
+  // the launch strip on the home page ends by itself (Olivier, 20/12/2026: « faire les meilleurs
+  // choix »); the Textbooks menu and the note in the A0 and A1 tabs stay
+  if (Date.now() >= Date.parse(TB_STRIP_END)) { document.querySelectorAll(".tb-strip").forEach((el) => { el.innerHTML = ""; }); return; }
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
       <span class="tb-strip-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
