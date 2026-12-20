@@ -1320,3 +1320,56 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .header .nav button, .header .nav a { padding: .4em .5em; font-size: .88rem; }
   .header .header-cta, .header .account-link { padding-inline: .8em; }
 }
+
+/* Manuels (Olivier, 19/12/2026 : « presque invisible ») : la vraie couverture du livre (page 1,
+   atelier : manuels_boutique.py --couvertures), une vue « Textbooks » et un bandeau qui y mène. */
+.cover.cover-book { aspect-ratio: 600 / 849; padding: 0; border-radius: 3px 8px 8px 3px; background: #14284a; box-shadow: 0 8px 22px rgba(16,30,60,.28), 0 1px 3px rgba(16,30,60,.2); }
+.cover.cover-book::after { display: none; }
+.cover.cover-book::before { opacity: 1; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.14) 2.5%, transparent 6%); }
+.prod .cover-book.cover-prod { width: 112px; padding: 0; justify-self: center; }
+.tb-strip-wrap { padding-top: 1.6rem; }
+.tb-strip:empty { display: none; }
+.tb-strip-in { display: grid; grid-template-columns: auto 1fr auto; gap: 1.2em; align-items: center; padding: .9em 1.4em; border-radius: 18px; text-decoration: none; color: var(--encre);
+  background: linear-gradient(100deg, #fff6e5, #fdebd0); border: 1px solid #f1d29b; box-shadow: var(--shadow); }
+.tb-strip-in:hover { border-color: #e0a94a; }
+.tb-strip-covers { display: flex; }
+.tb-strip-covers .cover-mini { width: 54px; margin-left: -14px; transform: rotate(-4deg); }
+.tb-strip-covers .cover-mini:first-child { margin-left: 0; }
+.tb-strip-covers .cover-mini:nth-child(2) { transform: rotate(0); z-index: 1; }
+.tb-strip-covers .cover-mini:nth-child(3) { transform: rotate(4deg); z-index: 2; }
+.tb-strip-text { font-size: .98rem; line-height: 1.4; }
+.tb-strip-text b { color: var(--bleu); }
+.tb-new { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--rouge); padding: .15em .55em; border-radius: 999px; margin-right: .3em; vertical-align: .1em; }
+.tb-strip-go { font-weight: 700; color: var(--rouge); white-space: nowrap; }
+.tb-strip-levels { margin: 0 0 1rem; }
+.tb-points { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.tb-points li { background: #fff; border-radius: 14px; padding: 1em 1.1em; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .3em; }
+.tb-points b { color: var(--bleu); }
+.tb-points span { font-size: .9rem; color: #3b3f4a; }
+.tb-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: start; }
+.tb-card { --h: 227; background: #fff; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.tb-card .cover-tb { width: 50%; margin: 1.4em auto 1.1em; }
+.tb-card::before { content: ""; display: block; height: 6px; background: hsl(var(--h) 55% 40%); }
+.tb-body { padding: 0 1.4em 1.4em; display: flex; flex-direction: column; gap: .35em; flex: 1; }
+.tb-level { margin: 0; font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: var(--gris); text-transform: uppercase; }
+.tb-level b { color: #fff; background: hsl(var(--h) 55% 32%); padding: .1em .45em; border-radius: 6px; margin-right: .3em; }
+.tb-card h3 { margin: .1em 0 0; font-family: var(--serif); font-size: 1.3rem; color: var(--bleu); line-height: 1.2; }
+.tb-body small { color: var(--gris); }
+.tb-body > p { margin: .3em 0 0; font-size: .92rem; color: #3b3f4a; }
+.tb-buy { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: auto; padding-top: .8em; border-top: 1px solid var(--ligne); }
+.tb-buy .price { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+.tb-half { margin: .2em 0 0; font-size: .82rem; color: var(--vert); }
+@media (max-width: 960px) {
+  .tb-points { grid-template-columns: repeat(2, 1fr); }
+  .tb-list { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .tb-card .cover-tb { width: 46%; }
+}
+@media (max-width: 640px) {
+  .prod .cover-book.cover-prod { width: 76px; }
+  .tb-strip-in { grid-template-columns: auto 1fr; padding: .8em 1em; gap: .8em; }
+  .tb-strip-go { grid-column: 1 / -1; }
+  .tb-strip-covers .cover-mini { width: 40px; margin-left: -12px; }
+  .tb-strip-text { font-size: .88rem; }
+  .tb-points { grid-template-columns: 1fr; }
+  .tb-card .cover-tb { width: 40%; }
+}
