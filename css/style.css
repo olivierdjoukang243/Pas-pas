@@ -1342,6 +1342,16 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
 .tb-new { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--rouge); padding: .15em .55em; border-radius: 999px; margin-right: .3em; vertical-align: .1em; }
 .tb-strip-go { font-weight: 700; color: var(--rouge); white-space: nowrap; }
 .tb-strip-levels { margin: 0 0 1rem; }
+.lp-book { display: grid; grid-template-columns: auto 1fr auto; gap: 1em; align-items: center; margin: 0 1.6em 1.4em; padding: .8em 1.1em; border-radius: 14px;
+  border: 1px dashed #e0b766; background: #fffaf0; color: #3b3f4a; text-decoration: none; font-size: .92rem; line-height: 1.4; }
+.lp-book:hover { border-style: solid; }
+.lp-book b { color: var(--bleu); }
+.lp-book-covers { display: flex; }
+.lp-book-covers .cover-mini { width: 38px; margin-left: -10px; }
+.lp-book-covers .cover-mini:first-child { margin-left: 0; }
+.lp-book-go { font-weight: 700; color: var(--rouge); white-space: nowrap; }
+.tb-vs { margin: 0 0 1.4rem; padding: .9em 1.2em; border-left: 4px solid var(--bleu); background: #fff; border-radius: 0 12px 12px 0; box-shadow: var(--shadow); font-size: .95rem; color: #3b3f4a; }
+.tb-vs b { color: var(--bleu); }
 .tb-points { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
 .tb-points li { background: #fff; border-radius: 14px; padding: 1em 1.1em; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .3em; }
 .tb-points b { color: var(--bleu); }
@@ -1368,6 +1378,8 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .prod .cover-book.cover-prod { width: 76px; }
   .tb-strip-in { grid-template-columns: auto 1fr; padding: .8em 1em; gap: .8em; }
   .tb-strip-go { grid-column: 1 / -1; }
+  .lp-book { grid-template-columns: auto 1fr; margin: 0 1em 1.2em; }
+  .lp-book-go { grid-column: 1 / -1; }
   .tb-strip-covers .cover-mini { width: 40px; margin-left: -12px; }
   .tb-strip-text { font-size: .88rem; }
   .tb-points { grid-template-columns: 1fr; }
