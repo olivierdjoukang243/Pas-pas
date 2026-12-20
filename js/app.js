@@ -98,7 +98,7 @@ const COUNTRIES = [...Object.values(COUNTRY_NAMES).sort((a, b) => a.localeCompar
 const PAY_METHODS = {
   momo: { label: "MTN MoMo", phone: true, countries: ["Cameroon"] },
   om: { label: "Orange Money", phone: true, countries: ["Cameroon"] },
-  card: { label: t("Bank card (Visa, Mastercard)", "Carte bancaire (Visa, Mastercard)") },
+  card: { label: t("Bank card, Google Pay or Apple Pay", "Carte bancaire, Google Pay ou Apple Pay") },
 };
 const CM_MOBILE = /^(?:\+?237)?6\d{8}$/;
 
