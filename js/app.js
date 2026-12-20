@@ -803,7 +803,7 @@ function renderPayDetails() {
   const charged = usd ? fmtUSD(p.usd) : fmtXAF(p.xaf);
   const shown = usd ? amount(p.usd, p.xaf) : price(p);
   const preByCard = usd && isPre(p);
-  $("#coTotals").innerHTML = `<div class="grand"><span>Total</span><span>${charged}</span></div>
+  $("#coTotals").innerHTML = `<div class="grand"><span>${t("Total (taxes included)", "Total (taxes comprises)")}</span><span>${charged}</span></div>
     ${shown !== charged && !(usd && state.currency === "USD") ? `<div class="note"><span>${t("About", "Environ")} ${CURRENCIES[state.currency].label}</span><span>${shown.replace(/^≈ /, "≈ ")}</span></div>` : ""}
     ${m.phone ? "" : usd ? `<div class="note"><span>${t("Sold by Nuvalex LLC (Pas à Pas FRENCH) · payment processed by Whop, in US dollars.", "Vendu par Nuvalex LLC (Pas à Pas FRENCH) · paiement traité par Whop, en dollars US.")}</span><span></span></div>`
       : `<div class="note"><span>${t("Your bank converts FCFA into your currency.", "Votre banque convertit les FCFA dans votre devise.")}</span><span></span></div>`}
