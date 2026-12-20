@@ -47,13 +47,14 @@ def _rebaser(h, lg, racine):
 
 
 def menu(lg, racine, actif=None):
-    """actif : 'courses', 'exams' ou 'books' (la rubrique de la page)."""
+    """actif : 'courses', 'exams', 'books' ou 'textbooks' (la rubrique de la page)."""
     m = re.search(r'<nav class="container nav"[^>]*>.*?</nav>', _accueil(lg), re.S)
     if not m:
         return ''
     h = _rebaser(m.group(0), lg, racine)
     cibles = {'courses': ('#levels', 'courses/'), 'exams': ('#exams', 'examens/', 'exams/'),
-              'books': ('livres/index.html', 'books/index.html')}.get(actif, ())
+              'books': ('livres/index.html', 'books/index.html'),
+              'textbooks': ('#textbooks', 'textbooks/')}.get(actif, ())
     if cibles:
         h = re.sub(r'<a href="([^"]*)"', lambda x: '<a class="on" aria-current="page" href="%s"' % x.group(1)
                    if any(x.group(1).endswith(c) for c in cibles) else x.group(0), h)
