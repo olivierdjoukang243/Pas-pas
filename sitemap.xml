@@ -500,4 +500,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b2-anticipation.html"/>
   </url>
   <!-- livres:fin -->
-</urlset>
+<!-- manuels:debut -->
+  <url>
+    <loc>https://pasapasfrench.com/textbooks/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/textbooks/french-a0-textbook.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/textbooks/french-a1-textbook-1.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/textbooks/french-a1-textbook-2.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <!-- manuels:fin -->
+  </urlset>
