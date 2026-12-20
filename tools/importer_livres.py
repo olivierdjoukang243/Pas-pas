@@ -109,6 +109,14 @@ def niv(b, lg):
     return NIVEAU_EN.get(b['niveau'], b['niveau']) if lg == 'en' else b['niveau']
 
 
+def court(titre):
+    """Le titre sans son sous-titre, pour les liens du pied de page (Olivier, 20/12/2026 : « Pied de
+    page très large ») : « Chez Rosa : vingt histoires… » → « Chez Rosa », « Ça dérape ! Vingt… » →
+    « Ça dérape ! ». Le titre complet reste dans l'infobulle et sur la page du livre."""
+    m = re.match(r'(.+?)\s?:\s', titre) or re.match(r'(.+?!)\s', titre)
+    return m.group(1).strip() if m else titre
+
+
 # Lire en famille (Olivier, 13/12/2026 : « inviter à lire les histoires aux enfants ou à les faire lire par les
 # enfants ») : à qui chaque livre convient, choix de l'atelier d'après ses histoires. Enfants : A0 (petites
 # mésaventures drôles) et A1 (enquêtes douces à Montmartre, un chien, un chat) ; ados (12 ans et plus) : A2
@@ -430,7 +438,8 @@ def accueil(tous, lg):
         h = h.replace(apres, apres + '\n    ' + lien, 1)
     bloc = ('<!-- livres:debut -->\n  <nav class="container exam-links" aria-label="%s"><h4><a href="%sindex.html">%s</a></h4>'
             '<ul>%s</ul></nav>\n  <!-- livres:fin -->' % (aria, base, tous_t, ''.join(
-                '<li><a href="%s%s.html">%s · %s</a></li>' % (base, b['id'], niv(b, lg), e(b[lg]['titre'])) for b in tous)))
+                '<li><a href="%s%s.html" title="%s">%s · %s</a></li>' % (base, b['id'], e(b[lg]['titre']), b['niveau'],
+                                                                     e(court(b[lg]['titre']))) for b in tous)))
     if '<!-- livres:debut -->' in h:
         h = re.sub(r'<!-- livres:debut -->.*?<!-- livres:fin -->', lambda m: bloc, h, count=1, flags=re.S)
     elif '<!-- examens:fin -->' in h:
