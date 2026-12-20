@@ -423,9 +423,11 @@ renderMySessions();
 setInterval(tick, 1000);
 checkReturn();
 // From "My courses" on the server: ?book=live-60&start=<ms> opens the booking with that time.
+// From the live lessons page (live-lessons/, fr/cours-en-direct/): ?book=<lesson>, or ?book alone to choose.
 {
   const q = new URLSearchParams(location.search), id = q.get("book");
-  if (id && byId(id) && byId(id).kind === "live") {
+  if (q.has("book") && !id) { history.replaceState(null, "", location.pathname + location.hash); openBooking(null); }
+  else if (id && byId(id) && byId(id).kind === "live") {
     history.replaceState(null, "", location.pathname + location.hash);
     openBooking(id, null, Number(q.get("start")) || null);
   }
