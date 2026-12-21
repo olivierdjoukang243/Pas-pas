@@ -198,7 +198,7 @@ const MODULES = {
    {
     "n": 5,
     "titre": "The Word Everyone Avoids",
-    "resume": "Module 5 of 8 — level A2, first part. Où is easy and covers both place and time. Dont is the word learners dodge for years — wrongly, because a single test triggers it.",
+    "resume": "Module 5 of 8 — level A2, first part. Où is easy and covers both place and time. Dont is the word students dodge for years — wrongly, because a single test triggers it.",
     "exercices": 10
    },
    {

@@ -4,7 +4,7 @@
 // exactly like a 5-star one. Suppressing reviews because they are negative is forbidden
 // (US FTC rule on consumer reviews, 2024; EU Omnibus directive) and breaks Google's rules.
 //
-// The same file runs in the browser (to tell the learner what to fix before sending)
+// The same file runs in the browser (to tell the student what to fix before sending)
 // and on the server (the decision that counts): reviewProblems(review) -> [] when publishable.
 
 const REVIEW_RULES = {

@@ -1,9 +1,9 @@
 // ====== Live lessons: choose a time, pay, booked; then "My courses" ======
-// The learner picks one of Olivier's free times, read live by the payment server from his Google
+// The student picks one of Olivier's free times, read live by the payment server from his Google
 // Calendar (GET /slots: any hour without an event, 06:00–22:00 Douala time, from 3 h to 2 weeks
 // ahead), then pays: the server holds the time during the payment and writes the lesson in a
 // separate "Pas à Pas" calendar. A pack or a plan: its first lesson is chosen here, the others
-// are booked by the learner in "My courses" on the server, where the video room also opens.
+// are booked by the student in "My courses" on the server, where the video room also opens.
 // Olivier's calendar is the only source of his free times: no times are suggested to him.
 //
 // Without a server (PAY_API empty) nothing is booked. Add ?demo to the address to try the
@@ -105,7 +105,7 @@ function openBooking(product, credit = null, start = null) {
 }
 
 // In two steps: 1. the time (and the length of the lesson), 2. the formula and the payment.
-// The price comes once the learner has a time of their own (or the demo pack credit).
+// The price comes once the student has a time of their own (or the demo pack credit).
 function renderBooking() {
   if ($("#bkFirst")) { booking.first = $("#bkFirst").value; booking.last = $("#bkLast").value; booking.email = $("#bkEmail").value; }
   const minutes = LIVE_MINUTES[booking.product], p = byId(booking.product);
@@ -215,7 +215,7 @@ function useCredit(packId, draft) {
   renderMySessions();
 }
 
-// Right after a single lesson: the moment to offer the plans (the learner has just committed).
+// Right after a single lesson: the moment to offer the plans (the student has just committed).
 function planOffer(b) {
   if (b.fromPack || PACK_SIZE[b.product]) return "";
   const one = byId("live-60"), plan = LIVE.find((x) => x.best) || LIVE.find((x) => x.plan);
