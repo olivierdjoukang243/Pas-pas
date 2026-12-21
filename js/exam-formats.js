@@ -459,7 +459,7 @@ const EXAM_FORMATS = {
    "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
    "pass": "No pass mark: each paper is scored from 0 to 699 and gives a CEFR level (A1 to C2) and, for TEF Canada, an NCLC level (1 to 12). TEF Québec has the same format, and each of its papers can be taken on its own",
    "nclc": {
-    "source": "Le français des affaires, correspondance score TEF – niveau NCLC (TEF Canada)",
+    "source": "Le français des affaires, table matching TEF scores to NCLC levels (TEF Canada)",
     "levels": [
      "4",
      "5",

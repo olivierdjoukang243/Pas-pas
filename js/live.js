@@ -155,7 +155,7 @@ function renderBooking() {
     <p>${t(`Here are Olivier's open times, updated live and shown in <strong>your local time (${zoneLabel()})</strong>. Pick one${booking.credit ? " and confirm it" : " and pay on the next step"}. Your lesson is booked instantly, so there's no waiting for a reply.`,
       `Voici les heures libres d'Olivier, à jour en direct et affichées <strong>à votre heure locale (${zoneLabel()})</strong>. Choisissez-en une${booking.credit ? " et confirmez" : ", puis payez à l'étape suivante"}. Le cours est réservé aussitôt : pas besoin d'attendre une réponse.`)}</p>
     ${booking.credit ? `<p class="note">${t(`Lesson ${booking.credit.used + 1} of ${booking.credit.total} in your pack. No payment needed.`, `Cours ${booking.credit.used + 1} sur ${booking.credit.total} de votre forfait. Rien à payer.`)}</p>` : fixed ? `<p class="note">${L(p, "name")} : ${t(`${minutes}-minute lessons`, `cours de ${minutes} minutes`)} · <b>${price(p)}</b> ${t("every 2 months", "tous les 2 mois")}.</p>` : `
-    <div class="pay-methods book-len" role="radiogroup" aria-label="${t("Lesson", "Formule")}">
+    <div class="pay-methods book-len" role="radiogroup" aria-label="${t("Lesson option", "Formule")}">
       ${offers.map((x) => `<label class="pm"><input type="radio" name="product" value="${x.id}" ${x.id === booking.product ? "checked" : ""}> <span class="pm-t">${L(x, "name")}<b>${price(x)}</b>${PACK_SIZE[x.id] ? `<small>${t(`book the other ${PACK_SIZE[x.id] - 1} yourself within 2 months`, `les ${PACK_SIZE[x.id] - 1} autres à réserver vous-même sous 2 mois`)}</small>` : ""}</span></label>`).join("")}
     </div>`}
     <div class="form-grid">
@@ -353,7 +353,7 @@ function roomTick(now) {
   const { b } = room, end = b.start + b.minutes * MIN;
   const tm = $("#roomTimer"), bar = $("#roomBar");
   if (now < b.start) { tm.textContent = t(`Starts in ${duration(b.start - now)}`, `Commence dans ${duration(b.start - now)}`); bar.style.width = "0%"; tm.className = "room-timer"; return; }
-  if (now >= end) { tm.textContent = t("Time's up", "C'est l'heure"); bar.style.width = "100%"; tm.className = "room-timer over"; return; }
+  if (now >= end) { tm.textContent = t("Time's up", "Temps écoulé"); bar.style.width = "100%"; tm.className = "room-timer over"; return; }
   tm.textContent = t(`${duration(end - now)} left`, `encore ${duration(end - now)}`);
   bar.style.width = `${((now - b.start) / (b.minutes * MIN)) * 100}%`;
   tm.className = end - now <= 5 * MIN ? "room-timer warn" : "room-timer";

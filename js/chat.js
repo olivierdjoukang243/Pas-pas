@@ -137,7 +137,7 @@
     const top = Math.max(...scored.map(([n]) => n));
     const found = scored.filter(([n]) => n === top).slice(0, 5).map(([, p]) => p);
     const where = { exam: "exams", live: "live" }[found[0].kind] || "levels";
-    return `${t("From our catalogue", "Dans notre catalogue")} :<br>` + found.map((p) => `• <b>${L(p, "name")}</b> : $${p.usd} · ${xaf(p.xaf)}`
+    return `${t("From our catalog:", "Dans notre catalogue :")}<br>` + found.map((p) => `• <b>${L(p, "name")}</b>${t(":", " :")} $${p.usd} · ${xaf(p.xaf)}`
       + (p.ready === false ? (p.preorder ? t(" (pre-order)", " (précommande)") : t(" (in preparation)", " (en préparation)")) : "")).join("<br>")
       + `<br>${linkify(t("See the offers: ", "Voir les offres : ") + url(HOME, FR && where === "levels" ? "" : where))}`;
   }
