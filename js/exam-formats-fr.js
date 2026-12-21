@@ -221,7 +221,7 @@ const EXAM_FORMATS_FR = {
    "pass": "Pas de note de réussite : chaque épreuve donne un niveau du Cadre européen (A1 à C2), converti en niveau NCLC",
    "source": "France Éducation international, format relevé le 26/09/2026",
    "nclc": {
-    "source": "France Éducation international, correspondence between TCF results and NCLC levels",
+    "source": "France Éducation international, correspondance entre les résultats du TCF et les niveaux NCLC",
     "levels": [
      "4",
      "5",
@@ -423,7 +423,7 @@ const EXAM_FORMATS_FR = {
     }
    ],
    "pass": "Intégration, résidence et nationalité. Chaque épreuve donne un niveau du Cadre européen, jusqu’au B2",
-   "source": "France Éducation international, page officielle du TCF IRN (relevée le 16/10/2026 : 25 + 25 questions, 20 et 35 min, EE 3 exercices 30 min, EO 3 exercices 10 min, 1 h 35) et épreuves d’exemple officielles (2022, 2023). Questions de A1 à B2 : choix de l’atelier"
+   "source": "France Éducation international, page officielle du TCF IRN (relevée le 16/10/2026 : 25 + 25 questions, 20 et 35 min, EE 3 exercices 30 min, EO 3 exercices 10 min, 1 h 35) et épreuves d’exemple officielles (2022, 2023)"
   }
  },
  "tef": {
