@@ -1,6 +1,6 @@
 // Écrit par delf.py --site depuis NORMES (atelier). Ne pas modifier à la main.
 const EXAM_FORMATS = {
- "source": "France Éducation international, « Évolution des épreuves du DELF et du DALF », version actualisée du 24/06/2024 ; productions et durées : sujets d’exemple tout public",
+ "source": "France Éducation international, “Évolution des épreuves du DELF et du DALF”, updated June 24, 2024; writing and speaking tasks and timings: official sample papers",
  "checked": "2026-10-15",
  "delf": {
   "A1": {
@@ -55,7 +55,7 @@ const EXAM_FORMATS = {
      "name": "Writing",
      "time": "45 min",
      "marks": 25,
-     "detail": "describe an event or a personal experience, at least 60 words; invite, thank, apologise, ask, inform or congratulate, at least 60 words"
+     "detail": "describe an event or a personal experience, at least 60 words; invite, thank, apologize, ask, inform or congratulate, at least 60 words"
     },
     {
      "name": "Speaking",
@@ -160,11 +160,11 @@ const EXAM_FORMATS = {
      "time": "30 min",
      "marks": 25,
      "prep": "1 h",
-     "detail": "a presentation defending a point of view from a short trigger document (two topics drawn, one chosen), then a debate with the jury"
+     "detail": "a presentation defending a point of view from a short trigger document (two topics drawn, one chosen), then a debate with the examiners"
     }
    ],
    "pass": "Pass mark 50/100, with at least 5/25 in each paper",
-   "source": "France Éducation international, Manuel du candidat DALF C1, juillet 2022"
+   "source": "France Éducation international, DALF C1 candidate handbook (“Manuel du candidat”), July 2022"
   },
   "C2": {
    "name": "DALF C2",
@@ -181,11 +181,11 @@ const EXAM_FORMATS = {
      "time": "30 min",
      "marks": 50,
      "prep": "1 h",
-     "detail": "reporting on recorded documents (heard twice), then an argued presentation and a debate with the jury"
+     "detail": "reporting on recorded documents (heard twice), then an argued presentation and a debate with the examiners"
     }
    ],
    "pass": "Pass mark 50/100, with at least 10/50 in each paper",
-   "source": "France Éducation international, format relevé le 27/09/2026"
+   "source": "France Éducation international, format checked on September 27, 2026"
   }
  },
  "tcf": {
@@ -219,7 +219,7 @@ const EXAM_FORMATS = {
     }
    ],
    "pass": "No pass mark: Listening and Reading are scored from 100 to 699, Writing and Speaking out of 20, and each score is converted into a CEFR level and an NCLC level",
-   "source": "France Éducation international, format relevé le 26/09/2026",
+   "source": "France Éducation international, format checked on September 26, 2026",
    "nclc": {
     "source": "France Éducation international, correspondence between TCF results and NCLC levels",
     "levels": [
@@ -315,7 +315,7 @@ const EXAM_FORMATS = {
     }
    ],
    "pass": "No pass mark: each paper gives a CEFR level (A1 to C2) and a level of the Quebec scale; candidates choose which papers they take",
-   "source": "France Éducation international et MIFI (novembre 2024) ; épreuves d’exemple officielles d’expression écrite (2022) et orale de France Éducation international"
+   "source": "France Éducation international and the Québec immigration ministry, MIFI (November 2024); official writing (2022) and speaking sample papers from France Éducation international"
   },
   "tcf-tp": {
    "name": "TCF tout public",
@@ -353,7 +353,7 @@ const EXAM_FORMATS = {
     }
    ],
    "pass": "No pass mark: each paper gives a CEFR level (A1 to C2); Writing and Speaking are optional",
-   "source": "France Éducation international et centres agréés ; épreuves d’exemple officielles d’expression écrite (2022) et orale de France Éducation international"
+   "source": "France Éducation international and approved test centers; official writing (2022) and speaking sample papers from France Éducation international"
   },
   "tcf-dap": {
    "name": "TCF DAP",
@@ -391,7 +391,7 @@ const EXAM_FORMATS = {
     }
    ],
    "pass": "The TCF tout public with Writing compulsory, for a prior admission request to a university; each paper gives a CEFR level (A1 to C2)",
-   "source": "France Éducation international et centres agréés ; épreuves d’exemple officielles d’expression écrite (2022) et orale de France Éducation international"
+   "source": "France Éducation international and approved test centers; official writing (2022) and speaking sample papers from France Éducation international"
   },
   "tcf-irn": {
    "name": "TCF IRN",
@@ -423,7 +423,7 @@ const EXAM_FORMATS = {
     }
    ],
    "pass": "No pass mark: each paper gives a CEFR level; 1 h 35 in all",
-   "source": "France Éducation international, page officielle du TCF IRN (relevée le 16/10/2026 : 25 + 25 questions, 20 et 35 min, EE 3 exercices 30 min, EO 3 exercices 10 min, 1 h 35) et épreuves d’exemple officielles (2022, 2023). Questions de A1 à B2 : choix de l’atelier"
+   "source": "France Éducation international, official TCF IRN page (checked on October 16, 2026: 25 + 25 questions, 20 and 35 min, writing 3 tasks in 30 min, speaking 3 tasks in 10 min, 1 h 35 in all) and official sample papers (2022, 2023). Questions from A1 to B2 in our tests"
   }
  },
  "tef": {
@@ -456,7 +456,7 @@ const EXAM_FORMATS = {
      "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner"
     }
    ],
-   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
    "pass": "No pass mark: each paper is scored from 0 to 699 and gives a CEFR level (A1 to C2) and, for TEF Canada, an NCLC level (1 to 12). TEF Québec has the same format, and each of its papers can be taken on its own",
    "nclc": {
     "source": "Le français des affaires, correspondance score TEF – niveau NCLC (TEF Canada)",
@@ -558,7 +558,7 @@ const EXAM_FORMATS = {
      "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner (optional)"
     }
    ],
-   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
    "pass": "Each paper is scored from 0 to 699 and gives a CEFR level. For the first year of a bachelor’s degree in France (DAP), you need at least 400/699 in the four written papers; Speaking is optional there"
   },
   "tef-irn": {
@@ -590,7 +590,7 @@ const EXAM_FORMATS = {
      "detail": "2 sections: a phone call to get information (5 min); helping a friend make a decision (5 min), face to face with an examiner"
     }
    ],
-   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr : pages « Présentation » et « Passer le test » du TEF Canada, du TEF Québec, du TEF Études et du TEF IRN, « Le TEF IRN évolue au 1er avril 2025 », exemples d’épreuves officiels (2024, 2025), correspondances TEF–CECR et TEF–NCLC ; relevé le 03/12/2026",
+   "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
    "pass": "Integration, residence and citizenship. Each paper is scored from 0 to 699; A1: 100 or more in each paper; A2: 200 or more in three papers and 167 or more in the fourth; B1: 300 and 267; B2: 400 and 367"
   }
  }

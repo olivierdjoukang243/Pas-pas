@@ -48,13 +48,13 @@ const MODULES = {
    {
     "n": 8,
     "titre": "Going, Coming and What Is Yours",
-    "resume": "Module 8 of 8 — the last one. Grammar, listening, vocabulary, conversation, dictation, a graded assessment, and a full revision of the level.",
+    "resume": "Module 8 of 8 — the last one. Grammar, listening, vocabulary, conversation, dictation, a graded assessment, and a full review of the level.",
     "exercices": 10
    }
   ],
   "bilan": {
    "titre": "Level Check: Where You Actually Stand",
-   "resume": "The end of level A0. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a revision plan naming the exact section to reopen."
+   "resume": "The end of level A0. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan naming the exact section to reopen."
   }
  },
  "a1-part1": {
@@ -109,8 +109,8 @@ const MODULES = {
    }
   ],
   "bilan": {
-   "titre": "Bilan du niveau A1 première partie",
-   "resume": "Une évaluation qui ne donne pas seulement une note. Vingt-quatre compétences testées séparément, un profil qui montre où vous hésitez encore, et un plan de révision nommé module par module."
+   "titre": "Level Check: Halfway Through A1",
+   "resume": "A test that gives you more than a grade: twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the module to go back to."
   }
  },
  "a1-part2": {
@@ -118,25 +118,25 @@ const MODULES = {
    {
     "n": 1,
     "titre": "The Tense You Build From the Infinitive",
-    "resume": "Module 1 of 8 — level A1, second part. Le futur simple : the whole infinitive, one set of endings you already know, and the [ʁ] that tells a listener you are talking about tomorrow.",
+    "resume": "Module 1 of 8 — level A1, second part. Le futur simple: the whole infinitive, one set of endings you already know, and the [ʁ] that tells a listener you are talking about tomorrow.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "The Little Word English Never Says",
-    "resume": "Module 2 of 8 — level A1, second part. Du pain, de la viande, des légumes : three words you cannot leave out in French, and the quantities that make them disappear again.",
+    "resume": "Module 2 of 8 — level A1, second part. Du pain, de la viande, des légumes: three words you cannot leave out in French, and the quantities that make them disappear again.",
     "exercices": 10
    },
    {
     "n": 3,
     "titre": "Three Words You Already Know, Somewhere Else",
-    "resume": "Module 3 of 8 — level A1, second part. Le, la, les as object pronouns : the same three words as the articles, in the one place English never puts them.",
+    "resume": "Module 3 of 8 — level A1, second part. Le, la, les as object pronouns: the same three words as the articles, in the one place English never puts them.",
     "exercices": 10
    },
    {
     "n": 4,
     "titre": "Two Words for Everybody",
-    "resume": "Module 4 of 8 — level A1, second part. Lui and leur : masculine, feminine, it makes no difference. One question decides which set of pronouns you need.",
+    "resume": "Module 4 of 8 — level A1, second part. Lui and leur: masculine, feminine, it makes no difference. One question decides which set of pronouns you need.",
     "exercices": 10
    },
    {
@@ -148,7 +148,7 @@ const MODULES = {
    {
     "n": 6,
     "titre": "The Word With Three Pronunciations",
-    "resume": "Module 6 of 8 — level A1, second part. Comparing things : plus, moins, aussi — and the one word whose final s decides whether you want more or none at all.",
+    "resume": "Module 6 of 8 — level A1, second part. Comparing things: plus, moins, aussi — and the one word whose final s decides whether you want more or none at all.",
     "exercices": 10
    },
    {
@@ -160,39 +160,39 @@ const MODULES = {
    {
     "n": 8,
     "titre": "The Letter That Makes You Polite",
-    "resume": "Module 8 of 8 — level A1, second part. Je voudrais, at last explained : one s away from the future tense, and the difference between an order and a request.",
+    "resume": "Module 8 of 8 — level A1, second part. Je voudrais, finally explained: one s away from the future tense, and the difference between an order and a request.",
     "exercices": 10
    }
   ],
   "bilan": {
-   "titre": "Bilan du niveau A1 seconde partie",
-   "resume": "La fin du A1. Vingt-quatre compétences testées séparément, un profil qui montre où vous hésitez encore, et un plan de révision nommé module par module."
+   "titre": "Level Check: The End of A1",
+   "resume": "The end of A1. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the module to go back to."
   }
  },
  "a2-part1": {
   "modules": [
    {
     "n": 1,
-    "titre": "The Rule You Were Told to Recognise",
+    "titre": "The Rule You Were Told to Recognize",
     "resume": "Module 1 of 8 — level A2, first part. Three times at A1 you were asked to notice an agreement without producing it. Here is the whole rule, and the six participles where it can actually be heard.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "Two Pronouns, One Fixed Order",
-    "resume": "Module 2 of 8 — level A2, first part. Je le lui donne : the last floor of the building started at A1, and an order that cannot be guessed.",
+    "resume": "Module 2 of 8 — level A2, first part. Je le lui donne: the last piece of the pronoun system you started building at A1, and a word order you cannot guess.",
     "exercices": 10
    },
    {
     "n": 3,
     "titre": "A Past Behind the Past",
-    "resume": "Module 3 of 8 — level A2, first part. Le plus-que-parfait : what had already happened before the story you are telling. One new formation, and you already know both of its halves.",
+    "resume": "Module 3 of 8 — level A2, first part. Le plus-que-parfait: what had already happened before the story you are telling. One new formation, and you already know both of its halves.",
     "exercices": 10
    },
    {
     "n": 4,
     "titre": "Two Words That Join Sentences",
-    "resume": "Module 4 of 8 — level A2, first part. Qui and que : one test decides between them, and it takes two seconds. You have already used one of them twice without knowing what it was doing.",
+    "resume": "Module 4 of 8 — level A2, first part. Qui and que: one test decides between them, and it takes two seconds. You have already used one of them twice without knowing what it was doing.",
     "exercices": 10
    },
    {
@@ -221,8 +221,8 @@ const MODULES = {
    }
   ],
   "bilan": {
-   "titre": "Bilan du niveau A2 première partie",
-   "resume": "Vingt-quatre compétences testées séparément, un profil qui montre où vous hésitez encore, et un plan de révision nommé module par module."
+   "titre": "Level Check: Halfway Through A2",
+   "resume": "Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the module to go back to."
   }
  },
  "a2-part2": {
@@ -230,13 +230,13 @@ const MODULES = {
    {
     "n": 1,
     "titre": "Two Things at the Same Time",
-    "resume": "Module 1 of 8 — level A2, second part. Le gérondif : one form, three uses, and one rule about the subject that decides whether your sentence says what you meant.",
+    "resume": "Module 1 of 8 — level A2, second part. Le gérondif: one form, three uses, and one rule about the subject that decides whether your sentence says what you meant.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "The One Over There",
-    "resume": "Module 2 of 8 — level A2, second part. Celui, celle, le mien : words you have heard since A0 without ever being able to produce them. They stop you repeating a noun everyone has understood.",
+    "resume": "Module 2 of 8 — level A2, second part. Celui, celle, le mien: words you have heard since A0 without ever being able to produce them. They stop you repeating a noun everyone has understood.",
     "exercices": 10
    },
    {
@@ -265,20 +265,20 @@ const MODULES = {
    },
    {
     "n": 7,
-    "titre": "Turning the Sentence Round",
-    "resume": "Module 7 of 8 — level A2, second part. La voix passive : a formation you already have, an agreement you have made since the first module of part one, and one thing French simply refuses to do.",
+    "titre": "Turning the Sentence Around",
+    "resume": "Module 7 of 8 — level A2, second part. La voix passive (the passive voice): a formation you already have, an agreement you have made since the first module of part one, and one thing French simply refuses to do.",
     "exercices": 10
    },
    {
     "n": 8,
     "titre": "Once It Will Be Done",
-    "resume": "Module 8 of 8 — level A2, second part. Le futur antérieur : what will already be finished before something else happens. The mirror of the plus-que-parfait, and the last module of the level.",
+    "resume": "Module 8 of 8 — level A2, second part. Le futur antérieur: what will already be finished before something else happens. The mirror of the plus-que-parfait, and the last module of the level.",
     "exercices": 10
    }
   ],
   "bilan": {
    "titre": "What You Actually Know",
-   "resume": "Bilan de la seconde partie du A2. Twenty-four competences tested separately, four items each. Not a mark out of twenty — a map of what to revise and, more usefully, what to leave alone."
+   "resume": "The end of A2. Twenty-four skills tested one by one, four questions each. Not just a grade out of twenty: a map of what to review and, even more useful, what you can leave alone."
   }
  },
  "b1-part1": {
@@ -286,55 +286,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "The Word After the Preposition",
-    "resume": "Module 1 of 8 — level B1, first part. Lequel, laquelle, auquel, duquel: the relative the A2 kept putting off. Twelve forms that look forbidding and reduce, in use, to one question.",
+    "resume": "Module 1 of 8 — level B1, first part. Lequel, laquelle, auquel, duquel: the relative pronouns that A2 kept putting off. Twelve forms that look forbidding and reduce, in use, to one question.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "What You Should Have Done",
-    "resume": "Module 2 of 8 — level B1, first part. Le conditionnel passé : regret, reproach, and the road not taken. The third si system, which the A2 announced and withheld — and whose formation asks nothing new of you.",
+    "resume": "Module 2 of 8 — level B1, first part. Le conditionnel passé: regret, reproach, and the road not taken. The third si pattern, which A2 announced but held back, and whose formation asks nothing new of you.",
     "exercices": 10
    },
    {
     "n": 3,
     "titre": "Glad It Already Happened",
-    "resume": "Module 3 of 8 — level B1, first part. Le subjonctif passé : the same mood, the same triggers, for a fact already done. A module with no pronunciation problem at all — and a dictation problem that is entirely its own.",
+    "resume": "Module 3 of 8 — level B1, first part. Le subjonctif passé: the same mood, the same triggers, for a fact already done. A module with no pronunciation problem at all — and a dictation problem that is entirely its own.",
     "exercices": 10
    },
    {
     "n": 4,
     "titre": "One Sound, Three Jobs",
-    "resume": "Module 4 of 8 — level B1, first part. Le participe présent et l’adjectif verbal. Trois formes en -ant, une seule prononciation, et une seule question pour les séparer : ce mot s’accorde-t-il ?",
+    "resume": "Module 4 of 8 — level B1, first part. The present participle and the verbal adjective. Three forms ending in -ant, one pronunciation, and a single question to tell them apart: does this word agree?",
     "exercices": 10
    },
    {
     "n": 5,
     "titre": "Had It Done to You",
-    "resume": "Module 5 of 8 — level B1, first part. Se faire plus infinitif : la construction qui traduit he got his bike stolen et I had my hair cut avec les mêmes trois mots. Le A2 l’avait écartée ; vous avez maintenant tout ce qui lui manquait.",
+    "resume": "Module 5 of 8 — level B1, first part. Se faire + infinitive: the construction that says both “he got his bike stolen” and “I had my hair cut” with the same three words. A2 left it aside; now you have everything it needs.",
     "exercices": 10
    },
    {
     "n": 6,
     "titre": "You Cannot Shout the Word",
-    "resume": "Module 6 of 8 — level B1, first part. La mise en relief. Là où l’anglais force la voix sur un mot, le français ne le peut pas — alors il déplace le mot. C’est la différence la plus utile de tout le niveau.",
+    "resume": "Module 6 of 8 — level B1, first part. Emphasis. Where English stresses a word with the voice, French cannot, so it moves the word instead. It is the most useful difference of the whole level.",
     "exercices": 10
    },
    {
     "n": 7,
     "titre": "The S You Do Pronounce",
-    "resume": "Module 7 of 8 — level B1, first part. Les indéfinis. Un mot, tout, qui occupe trois fonctions, change de forme dans deux cas sur trois, et dont le pluriel se prononce de deux façons selon ce qu’il fait.",
+    "resume": "Module 7 of 8 — level B1, first part. Indefinites. One word, tout, with three jobs, a form that changes two times out of three, and a plural pronounced two ways depending on what it does.",
     "exercices": 10
    },
    {
     "n": 8,
     "titre": "The Tense You Will Never Write",
-    "resume": "Module 8 of 8 — level B1, first part. Le passé simple, en reconnaissance. Vous ne l’emploierez jamais et vous ne lirez pas trois pages de français sans le rencontrer. Deux personnes suffisent à le maîtriser.",
+    "resume": "Module 8 of 8 — level B1, first part. The passé simple, for reading. You will never use it, and you cannot read three pages of French without meeting it. Two persons are all you need to master it.",
     "exercices": 10
    }
   ],
   "bilan": {
    "titre": "What You Actually Know",
-   "resume": "Bilan de la première partie du B1. Vingt-quatre compétences testées séparément, quatre items chacune. Pas une note sur vingt — une carte de ce qu’il faut réviser et, plus utile encore, de ce qu’il faut laisser tranquille."
+   "resume": "Halfway through B1. Twenty-four skills tested one by one, four questions each. Not just a grade out of twenty: a map of what to review and, even more useful, what you can leave alone."
   }
  },
  "b1-part2": {
@@ -342,55 +342,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "The Same Verb, Four Jobs",
-    "resume": "Module 1 of 8 — level B1, second part. Les verbes pronominaux. Un se qui fait quatre choses différentes, et un accord qui dépend entièrement de laquelle.",
+    "resume": "Module 1 of 8 — level B1, second part. Pronominal verbs. One little se that does four different things, and an agreement that depends entirely on which one.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "After Having Done It",
-    "resume": "Module 2 of 8 — level B1, second part. L’antériorité. Dire qu’un fait précède l’autre sans conjuguer deux fois — et là où l’anglais met un -ing, le français met un infinitif.",
+    "resume": "Module 2 of 8 — level B1, second part. Saying what came first. How to show that one action happened before another without conjugating twice, and why French uses an infinitive where English uses -ing.",
     "exercices": 10
    },
    {
     "n": 3,
     "titre": "Only If, Unless, Just in Case",
-    "resume": "Module 3 of 8 — level B1, second part. L’hypothèse au-delà de si. Cinq conjonctions qui prennent le subjonctif, une seule qui prend le conditionnel, et un ne qui ne nie rien.",
+    "resume": "Module 3 of 8 — level B1, second part. Hypotheses beyond si. Five conjunctions that take the subjunctive, one that takes the conditional, and a ne that negates nothing.",
     "exercices": 10
    },
    {
     "n": 4,
     "titre": "Turn the Verb into a Noun",
-    "resume": "Module 4 of 8 — level B1, second part. La nominalisation. Sept suffixes qui donnent à la fois le mot et son genre, et la mécanique des titres de presse, des comptes rendus et des courriels professionnels.",
+    "resume": "Module 4 of 8 — level B1, second part. Turning verbs into nouns. Seven suffixes that give you both the word and its gender, and how headlines, reports and work emails are built.",
     "exercices": 10
    },
    {
     "n": 5,
     "titre": "Words That Carry an Argument",
-    "resume": "Module 5 of 8 — level B1, second part. Les connecteurs de l’argumentation. Ils ne changent aucune grammaire. Ils changent ce que vous pouvez faire avec.",
+    "resume": "Module 5 of 8 — level B1, second part. Linking words for an argument. They change no grammar at all. They change what you can do with it.",
     "exercices": 11
    },
    {
     "n": 6,
     "titre": "One Word, Three Pronunciations",
-    "resume": "Module 6 of 8 — level B1, second part. La comparaison avancée. Plus se dit de trois façons selon ce qu’il fait, et deux constructions mesurent sans employer le moindre verbe.",
+    "resume": "Module 6 of 8 — level B1, second part. Advanced comparison. Plus is pronounced three ways depending on what it does, and two constructions compare without using a single verb.",
     "exercices": 10
    },
    {
     "n": 7,
-    "titre": "How Sure Are You, Exactly ?",
-    "resume": "Module 7 of 8 — level B1, second part. La probabilité et la certitude. Deux verbes appris au A1 y prennent un sens que personne ne vous avait signalé, et sans doute ne veut pas dire ce que vous croyez.",
+    "titre": "How Sure Are You, Exactly?",
+    "resume": "Module 7 of 8 — level B1, second part. Probability and certainty. Two verbs from A1 take on a meaning nobody told you about, and sans doute does not mean what you think.",
     "exercices": 10
    },
    {
     "n": 8,
     "titre": "The French Nobody Wrote Down",
-    "resume": "Module 8 of 8 — level B1, second part. Les trois registres. Le dernier module du niveau, et celui qui rend tous les autres audibles : ce que les Français disent vraiment, et pourquoi vous ne le reconnaissez pas.",
+    "resume": "Module 8 of 8 — level B1, second part. The three registers. The last module of the level, and the one that makes all the others audible: what French people really say, and why you don’t recognize it.",
     "exercices": 10
    }
   ],
   "bilan": {
    "titre": "Level Check: The End of B1",
-   "resume": "Bilan de la seconde partie du B1. Vingt-quatre compétences testées une par une, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "The end of B1. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "b2-part1": {
@@ -398,55 +398,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "A Space That Changes Everything",
-    "resume": "Module 1 of 8 — level B2, first part. La concession. Deux expressions qui se prononcent exactement pareil et ne veulent pas dire la même chose, puis toutes les façons d’admettre un fait sans céder d’un pouce.",
+    "resume": "Module 1 of 8 — level B2, first part. Concession. Two expressions that sound exactly the same and mean different things, then every way to admit a fact without giving an inch.",
     "exercices": 10
    },
    {
     "n": 2,
     "titre": "The Mood Is the Whole Difference",
-    "resume": "Module 2 of 8 — level B2, first part. Conséquence et but. Une même conjonction pour constater un résultat ou pour le viser, et le mode du verbe pour seule différence.",
+    "resume": "Module 2 of 8 — level B2, first part. Consequence and purpose. The same conjunction to state a result or to aim for one, with the mood of the verb as the only difference.",
     "exercices": 10
    },
    {
     "n": 3,
     "titre": "Who Is Doing the Doing?",
-    "resume": "Module 3 of 8 — level B2, first part. Les accords qui restent. Un participe suivi d’un infinitif, un en, un verbe de mesure : une seule question les tranche presque tous.",
+    "resume": "Module 3 of 8 — level B2, first part. The agreements that are left. A participle followed by an infinitive, an en, a verb of measurement: a single question settles almost all of them.",
     "exercices": 10
    },
    {
     "n": 4,
     "titre": "The Word That Turns the Sentence",
-    "resume": "Module 4 of 8 — level B2, first part. L’inversion stylistique. Le sujet passe après le verbe sans que la phrase devienne une question, et un petit mot placé en tête suffit à le provoquer.",
+    "resume": "Module 4 of 8 — level B2, first part. Stylistic inversion. The subject moves after the verb without the sentence becoming a question, and one small word at the start is enough to trigger it.",
     "exercices": 11
    },
    {
     "n": 5,
     "titre": "The Tense You Will Only Read",
-    "resume": "Module 5 of 8 — level B2, first part. Le subjonctif imparfait et plus-que-parfait, en lecture. Un temps que personne ne parle plus, que tous les romans emploient encore, et un accent circonflexe qui suffit presque toujours à le reconnaître.",
+    "resume": "Module 5 of 8 — level B2, first part. The imperfect and pluperfect subjunctive, for reading. A tense nobody speaks anymore, that every novel still uses, and a circumflex accent that almost always gives it away.",
     "exercices": 10
    },
    {
     "n": 6,
     "titre": "Saying It Again Without Repeating It",
-    "resume": "Module 6 of 8 — level B2, first part. Les pronoms neutres et la reprise. Un petit mot qui remplace une phrase entière, puis l’art de rappeler ce qu’on a dit sans jamais le redire.",
+    "resume": "Module 6 of 8 — level B2, first part. Neutral pronouns and referring back. A small word that replaces a whole sentence, then the art of recalling what was said without ever saying it again.",
     "exercices": 10
    },
    {
     "n": 7,
     "titre": "Holding a Long Sentence Together",
-    "resume": "Module 7 of 8 — level B2, first part. La phrase complexe. Un que qui évite de répéter une conjonction, une proposition qui tient en deux mots, et des virgules qui changent le sens.",
+    "resume": "Module 7 of 8 — level B2, first part. Complex sentences. A que that saves you from repeating a conjunction, a clause that fits in two words, and commas that change the meaning.",
     "exercices": 10
    },
    {
     "n": 8,
     "titre": "What the Verb Demands",
-    "resume": "Module 8 of 8 — level B2, first part. Le régime des verbes. Une préposition qui change le sens du verbe, un à ce que qui ne se met pas partout, et un verbe qui se dit à l’envers.",
+    "resume": "Module 8 of 8 — level B2, first part. Verbs and their prepositions. A preposition that changes a verb’s meaning, an à ce que that doesn’t go everywhere, and a verb that works backward compared with English.",
     "exercices": 10
    }
   ],
   "bilan": {
    "titre": "Level Check: Halfway Through B2",
-   "resume": "Bilan de la première partie du B2. Vingt-quatre compétences testées une par une, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "Halfway through B2. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "b2-part2": {
@@ -454,55 +454,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "What She Said She Would Do",
-    "resume": "Module 1 of 8 — level B2, second part. Le discours rapporté au passé. Chaque temps recule d’un cran, chaque repère change de nom, et une question perd sa forme de question.",
+    "resume": "Module 1 of 8 — level B2, second part. Reported speech in the past. Every tense steps back one notch, every time word changes, and a question loses its question form.",
     "exercices": 11
    },
    {
     "n": 2,
     "titre": "Because Is Not Enough",
-    "resume": "Module 2 of 8 — level B2, second part. La cause. Parce que répond, puisque rappelle, comme pose le décor ; et le mot choisi dit ce que vous pensez de la raison donnée.",
+    "resume": "Module 2 of 8 — level B2, second part. Cause. Parce que answers, puisque reminds, comme sets the scene, and the word you choose shows what you think of the reason given.",
     "exercices": 11
    },
    {
     "n": 3,
     "titre": "While Others Wait",
-    "resume": "Module 3 of 8 — level B2, second part. L’opposition. Mettre deux faits face à face sans que l’un empêche l’autre : alors que, tandis que, en revanche, au contraire, et la frontière exacte avec la concession.",
+    "resume": "Module 3 of 8 — level B2, second part. Opposition. Setting two facts side by side without one canceling the other: alors que, tandis que, en revanche, au contraire, and the exact line between opposition and concession.",
     "exercices": 11
    },
    {
     "n": 4,
     "titre": "Suppose It Rained",
-    "resume": "Module 4 of 8 — level B2, second part. L’hypothèse nuancée. Les phrases en si où le passé et le présent se croisent, puis tout ce qui suppose sans dire si : au cas où, quand bien même, à condition que, pour peu que, sans, avec.",
+    "resume": "Module 4 of 8 — level B2, second part. Nuanced hypotheses. Si sentences where past and present cross, then every way to suppose without saying si: au cas où, quand bien même, à condition que, pour peu que, sans, avec.",
     "exercices": 11
    },
    {
     "n": 5,
     "titre": "Never, Nothing, Nobody",
-    "resume": "Module 5 of 8 — level B2, second part. La négation complexe. Plusieurs négations dans la même phrase, une négation qui devient sujet, une autre qui ne nie rien, et la place exacte de chacune.",
+    "resume": "Module 5 of 8 — level B2, second part. Complex negation. Several negatives in one sentence, a negative that becomes the subject, another that negates nothing, and the exact place of each.",
     "exercices": 11
    },
    {
     "n": 6,
     "titre": "The Smallest Words",
-    "resume": "Module 6 of 8 — level B2, second part. Les articles et les déterminants. Quand l’article disparaît, quand des devient de, et ce que disent chaque, tout, quelques ; puis les pays, les fêtes et le corps.",
+    "resume": "Module 6 of 8 — level B2, second part. Articles and determiners. When the article disappears, when des becomes de, and what chaque, tout and quelques say, then countries, holidays and the body.",
     "exercices": 11
    },
    {
     "n": 7,
     "titre": "Building Words From Words",
-    "resume": "Module 7 of 8 — level B2, second part. La formation des mots. Un préfixe retourne le sens, un suffixe change la nature du mot et annonce son genre : à partir d’un seul mot, toute une famille.",
+    "resume": "Module 7 of 8 — level B2, second part. Word formation. A prefix reverses the meaning, a suffix changes the type of word and tells you its gender: from a single word, a whole family.",
     "exercices": 11
    },
    {
     "n": 8,
     "titre": "Building an Argument",
-    "resume": "Module 8 of 8 — level B2, second part. L’argumentation. Annoncer un plan, enchaîner les arguments, concéder pour mieux réfuter, conclure ; et choisir le mode juste quand on donne son avis.",
+    "resume": "Module 8 of 8 — level B2, second part. Building an argument. Announcing a plan, linking your points, conceding in order to refute, concluding, and choosing the right mood when you give your opinion.",
     "exercices": 11
    }
   ],
   "bilan": {
    "titre": "Level Check: The End of B2",
-   "resume": "Bilan de la seconde partie du B2. Vingt-quatre compétences testées une par une, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "The end of B2. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "c1-part1": {
@@ -510,55 +510,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "The Mood That Chooses",
-    "resume": "Module 1 of 8 — level C1, first part. Le subjonctif dans la relative. Le même antécédent, deux modes : l’un affirme que la chose existe, l’autre la cherche, la souhaite ou la juge. Puis le subjonctif passé, qui situe l’action avant.",
+    "resume": "Module 1 of 8 — level C1, first part. The subjunctive in relative clauses. The same antecedent, two moods: one states that the thing exists, the other looks for it, wishes for it or judges it. Then the past subjunctive, which places the action earlier.",
     "exercices": 11
    },
    {
     "n": 2,
     "titre": "Telling It Like a Novel",
-    "resume": "Module 2 of 8 — level C1, first part. Le récit littéraire. Le passé simple passe de la lecture à l’écriture, le passé antérieur entre en scène, et chaque temps trouve sa place : l’événement au premier plan, le décor derrière.",
+    "resume": "Module 2 of 8 — level C1, first part. Literary storytelling. The passé simple moves from reading to writing, the passé antérieur enters the scene, and every tense finds its place: the event in front, the setting behind.",
     "exercices": 12
    },
    {
     "n": 3,
     "titre": "Saying It Without Claiming It",
-    "resume": "Module 3 of 8 — level C1, first part. La modalisation. Le conditionnel qui rapporte sans garantir, les tournures et les mots qui dosent la certitude, et le discours indirect libre, où la voix d’un personnage se glisse dans le récit.",
+    "resume": "Module 3 of 8 — level C1, first part. Hedging. The conditional that reports without vouching for the facts, the words and phrases that measure certainty, and free indirect speech, where a character’s voice slips into the narration.",
     "exercices": 12
    },
    {
     "n": 4,
     "titre": "Putting the Spotlight On",
-    "resume": "Module 4 of 8 — level C1, first part. La mise en relief. C’est… qui et c’est… que pour désigner, ce qui… c’est pour faire attendre, et la dislocation, qui détache un mot pour mieux le reprendre.",
+    "resume": "Module 4 of 8 — level C1, first part. Emphasis. C’est… qui and c’est… que to point something out, ce qui… c’est to build suspense, and dislocation, which pulls a word out of the sentence and picks it up again.",
     "exercices": 12
    },
    {
     "n": 5,
     "titre": "The Relative That Carries a Preposition",
-    "resume": "Module 5 of 8 — level C1, first part. Les relatifs composés. Lequel et ses formes après une préposition, auquel et duquel qui se contractent, dont ou duquel, préposition + quoi, et où, qui sait aussi dire le temps.",
+    "resume": "Module 5 of 8 — level C1, first part. Compound relative pronouns. Lequel and its forms after a preposition, the contracted auquel and duquel, dont or duquel, preposition + quoi, and où, which can also express time.",
     "exercices": 12
    },
    {
     "n": 6,
     "titre": "Convincing or Convinced",
-    "resume": "Module 6 of 8 — level C1, first part. Les formes en -ant et l’accord des pronominaux. Participe présent, adjectif verbal et gérondif, qui se ressemblent sans s’écrire toujours pareil ; puis l’accord du participe passé des verbes pronominaux, dans ses cas les plus délicats.",
+    "resume": "Module 6 of 8 — level C1, first part. Forms ending in -ant, and agreement with pronominal verbs. The present participle, the verbal adjective and the gérondif, which look alike but are not always spelled the same, then past participle agreement with pronominal verbs, in its trickiest cases.",
     "exercices": 12
    },
    {
     "n": 7,
     "titre": "The Impersonal Voice",
-    "resume": "Module 7 of 8 — level C1, first part. Effacer l’agent. Le passif et ses concurrents, on, se faire, se voir et le pronominal de sens passif ; les tournures impersonnelles ; et la nominalisation, qui fait d’une phrase un groupe nominal.",
+    "resume": "Module 7 of 8 — level C1, first part. Leaving out who did it. The passive and its alternatives (on, se faire, se voir and passive pronominal verbs), impersonal constructions, and nominalization, which turns a sentence into a noun phrase.",
     "exercices": 12
    },
    {
     "n": 8,
     "titre": "Many Sources, One Text",
-    "resume": "Module 8 of 8 — level C1, first part. La synthèse de documents. Repérer les idées de plusieurs textes, les confronter, les reformuler dans un texte neuf et neutre, comme au DALF C1 ; puis les présenter à l’oral, devant un jury.",
+    "resume": "Module 8 of 8 — level C1, first part. Summarizing several documents. Finding the ideas in several texts, comparing them and rewording them in a new, neutral text, as in the DALF C1, then presenting them out loud to the examiners.",
     "exercices": 12
    }
   ],
   "bilan": {
    "titre": "Level Check: Halfway Through C1",
-   "resume": "Bilan de la première partie du C1. Vingt-quatre compétences testées une par une, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "Halfway through C1. Twenty-four skills tested one by one, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "c1-part2": {
@@ -566,55 +566,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "Before, After, As Long As",
-    "resume": "Module 1 of 8 — level C1, second part. L’expression du temps. Les conjonctions et leur mode, le ne explétif, les nuances de tant que, à mesure que et depuis que, puis tout ce qui dit le temps sans conjonction.",
+    "resume": "Module 1 of 8 — level C1, second part. Expressing time. Conjunctions and the mood they take, the expletive ne, the nuances of tant que, à mesure que and depuis que, then every way to express time without a conjunction.",
     "exercices": 12
    },
    {
     "n": 2,
     "titre": "Saying It Differently",
-    "resume": "Module 2 of 8 — level C1, second part. Les registres de langue. Passer du familier au courant, puis au soutenu, en changeant à la fois les mots et la phrase ; l’inversion complexe et le ne seul ; et les formules de la lettre formelle.",
+    "resume": "Module 2 of 8 — level C1, second part. Registers. Moving from casual to standard to formal French by changing both the words and the sentence, complex inversion and ne on its own, and the set phrases of a formal letter.",
     "exercices": 12
    },
    {
     "n": 3,
     "titre": "Words That Don’t Mean What They Say",
-    "resume": "Module 3 of 8 — level C1, second part. Les expressions figées. Les images du corps et des animaux, les proverbes et les mots fossiles ; les verbes à pronom figé, en vouloir, s’en prendre, s’y prendre ; et les collocations, ces mots qui vont ensemble sans qu’aucune règle l’explique.",
+    "resume": "Module 3 of 8 — level C1, second part. Idioms. Images from the body and from animals, proverbs and fossil words, verbs with a fixed pronoun (en vouloir, s’en prendre, s’y prendre), and collocations, words that go together with no rule to explain why.",
     "exercices": 12
    },
    {
     "n": 4,
     "titre": "Every Sign Counts",
-    "resume": "Module 4 of 8 — level C1, second part. La ponctuation. La virgule qui détache sans jamais couper, la relative avec ou sans virgules, les autres signes ; et la typographie française, ses espaces, ses guillemets, ses minuscules et ses nombres.",
+    "resume": "Module 4 of 8 — level C1, second part. Punctuation. The comma that sets words apart without cutting the sentence, relative clauses with or without commas, the other punctuation marks, and French typography: its spaces, quotation marks, lowercase letters and numbers.",
     "exercices": 12
    },
    {
     "n": 5,
     "titre": "Holding a Text Together",
-    "resume": "Module 5 of 8 — level C1, second part. La cohésion du texte. Varier les reprises et lever l’ambiguïté avec ce dernier ou celui-ci ; les connecteurs du registre soutenu ; et aussi en tête de phrase, avec son inversion.",
+    "resume": "Module 5 of 8 — level C1, second part. Holding a text together. Varying the way you refer back and clearing up ambiguity with ce dernier or celui-ci, formal linking words, and aussi at the start of a sentence, with its inversion.",
     "exercices": 12
    },
    {
     "n": 6,
     "titre": "The Right Word",
-    "resume": "Module 6 of 8 — level C1, second part. Le mot juste. Les paronymes qui piègent, les synonymes qui ne se valent pas, les verbes précis qui remplacent faire et dire ; et l’art de dire moins pour faire entendre plus : la litote, l’euphémisme, l’atténuation.",
+    "resume": "Module 6 of 8 — level C1, second part. The right word. Look-alike words that trip you up, synonyms that are not equal, precise verbs to replace faire and dire, and the art of saying less to mean more: understatement, euphemism and softening.",
     "exercices": 12
    },
    {
     "n": 7,
     "titre": "Taking a Stand",
-    "resume": "Module 7 of 8 — level C1, second part. L’essai argumenté du DALF C1. La problématique et le plan, le paragraphe et son enchaînement ; la concession au niveau C1, avoir beau, si… que, il n’en reste pas moins ; et l’art de réfuter puis de prendre position.",
+    "resume": "Module 7 of 8 — level C1, second part. The DALF C1 argued essay. The central question and the outline, the paragraph and how one leads to the next, concession at C1 level (avoir beau, si… que, il n’en reste pas moins), and the art of refuting an idea and then taking a position.",
     "exercices": 12
    },
    {
     "n": 8,
-    "titre": "Facing the Jury",
-    "resume": "Module 8 of 8 — level C1, second part. L’épreuve orale du DALF C1 : l’exposé, puis l’entretien avec le jury. Prendre la parole, la garder, la rendre ; demander une précision et reformuler ; la question du registre soutenu ; et répondre à une objection sans perdre le fil.",
+    "titre": "Facing the Examiners",
+    "resume": "Module 8 of 8 — level C1, second part. The DALF C1 speaking exam: the presentation, then the interview with the examiners. Taking the floor, keeping it and handing it back, asking for clarification and rephrasing, choosing a formal register, and answering an objection without losing your train of thought.",
     "exercices": 12
    }
   ],
   "bilan": {
    "titre": "Level Check: The End of C1",
-   "resume": "Bilan de la seconde partie du C1. Vingt-quatre compétences testées une par une, du temps et du mode à l’entretien devant un jury, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "The end of C1. Twenty-four skills tested one by one, from tense and mood to the interview with the examiners, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "c2-part1": {
@@ -622,55 +622,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "Tenses of the Page",
-    "resume": "Module 1 of 8 — level C2, first part. Les temps de l’écrit soutenu. Le subjonctif imparfait, à reconnaître et à former ; la concordance des temps au registre littéraire ; et le conditionnel passé deuxième forme, celui de « il eût fallu ».",
+    "resume": "Module 1 of 8 — level C2, first part. The tenses of formal writing. The imperfect subjunctive, to recognize and to form, the sequence of tenses in literary French, and the second form of the past conditional, as in “il eût fallu”.",
     "exercices": 12
    },
    {
     "n": 2,
     "titre": "What If",
-    "resume": "Module 2 of 8 — level C2, first part. L’hypothèse au registre soutenu. L’inversion qui remplace « si », de « viendrait-il à partir » à « eût-il su » ; les locutions de condition et le mode qu’elles exigent ; et l’hypothèse sans conjonction, avec « faute de », « à défaut de » ou un simple gérondif.",
+    "resume": "Module 2 of 8 — level C2, first part. Hypotheses in formal French. The inversion that replaces “si”, from “viendrait-il à partir” to “eût-il su”, the phrases of condition and the mood they require, and hypotheses without a conjunction, with “faute de”, “à défaut de” or a simple gérondif.",
     "exercices": 12
    },
    {
     "n": 3,
     "titre": "Reading Between the Lines",
-    "resume": "Module 3 of 8 — level C2, first part. L’implicite. Le présupposé, que la phrase pose sans le dire, et le sous-entendu, que l’auditeur déduit ; l’ironie et l’allusion, qui supposent la complicité du lecteur ; et les marques par lesquelles on prend ses distances avec ce qu’on rapporte.",
+    "resume": "Module 3 of 8 — level C2, first part. What goes unsaid. The presupposition, which a sentence takes for granted without saying it, and the implication, which the listener works out, irony and allusion, which count on the reader to play along, and the signs that show you are keeping your distance from what you report.",
     "exercices": 12
    },
    {
     "n": 4,
     "titre": "Shades of Meaning",
-    "resume": "Module 4 of 8 — level C2, first part. Les nuances du sens. La connotation, qui fait d’un mot un jugement, et les suffixes qui méprisent ; le passage du sens propre au sens figuré ; et l’adjectif qui change de sens selon sa place, d’« un grand homme » à « un homme grand ».",
+    "resume": "Module 4 of 8 — level C2, first part. Shades of meaning. Connotation, which turns a word into a judgment, and suffixes that sound dismissive, the shift from literal to figurative meaning, and adjectives that change meaning with their position, from “un grand homme” (a great man) to “un homme grand” (a tall man).",
     "exercices": 12
    },
    {
     "n": 5,
     "titre": "The Art of the Figure",
-    "resume": "Module 5 of 8 — level C2, first part. Les figures de style. Les figures d’analogie, de la comparaison à la métonymie ; les figures d’opposition, de l’antithèse au chiasme ; et les figures d’insistance, de l’anaphore à la prétérition. Les reconnaître, les nommer, et les employer avec mesure.",
+    "resume": "Module 5 of 8 — level C2, first part. Figures of speech. Figures of comparison, from simile to metonymy, figures of contrast, from antithesis to chiasmus, and figures of emphasis, from anaphora to paralipsis. How to recognize them, name them, and use them sparingly.",
     "exercices": 12
    },
    {
     "n": 6,
     "titre": "Words of Another Age",
-    "resume": "Module 6 of 8 — level C2, first part. La langue des classiques. Le lexique vieilli qui survit dans les textes et les contrats, de « point » à « nonobstant » ; l’ordre des mots littéraire, comme dans « grande fut sa surprise » ; et l’art de lire, sans se perdre, une phrase de dix lignes.",
+    "resume": "Module 6 of 8 — level C2, first part. The language of the classics. Old-fashioned words that survive in books and contracts, from “point” to “nonobstant”, literary word order, as in “grande fut sa surprise”, and the art of reading a ten-line sentence without getting lost.",
     "exercices": 12
    },
    {
     "n": 7,
     "titre": "One Language, Many Voices",
-    "resume": "Module 7 of 8 — level C2, first part. Les variétés du français. Le français de la francophonie, de Bruxelles à Montréal, de Genève à Yaoundé ; l’argot et le verlan, à comprendre sans forcément les parler ; et les emprunts à l’anglais, avec leurs équivalents officiels, leurs faux amis et leurs calques.",
+    "resume": "Module 7 of 8 — level C2, first part. Varieties of French. French around the world, from Brussels to Montreal and from Geneva to Yaoundé, slang and verlan, to understand even if you don’t speak them, and words borrowed from English, with their official equivalents, false friends and literal translations.",
     "exercices": 12
    },
    {
     "n": 8,
     "titre": "The C2 Oral",
-    "resume": "Module 8 of 8 — level C2, first part. L’épreuve orale du DALF C2. Prendre des notes pendant deux écoutes, avec abréviations et symboles ; rendre compte d’un document sonore, fidèlement et sans le juger ; puis développer un point de vue et débattre avec le jury, au niveau de nuance qu’exige le C2.",
+    "resume": "Module 8 of 8 — level C2, first part. The DALF C2 speaking exam. Taking notes during two listenings, with abbreviations and symbols, reporting on a recording faithfully and without judging it, then developing a point of view and debating with the examiners, with the level of nuance C2 requires.",
     "exercices": 12
    }
   ],
   "bilan": {
    "titre": "Level Check: Halfway Through C2",
-   "resume": "Bilan de la première partie du C2. Vingt-quatre compétences testées une par une, du subjonctif imparfait au débat devant un jury, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "Halfway through C2. Twenty-four skills tested one by one, from the imperfect subjunctive to the debate with the examiners, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  },
  "c2-part2": {
@@ -678,55 +678,55 @@ const MODULES = {
    {
     "n": 1,
     "titre": "The Front Page",
-    "resume": "Module 1 of 8 — level C2, second part. L’article de presse. Le titre, le chapeau et les intertitres, qui décident si l’on lit ; la pyramide inversée, qui donne l’essentiel d’abord ; et le style journalistique, précis, concret et neutre, avec ses incises et ses périphrases.",
+    "resume": "Module 1 of 8 — level C2, second part. The news article. The headline, the lead and the subheadings, which decide whether anyone reads on, the inverted pyramid, which puts the essentials first, and journalistic style, precise, concrete and neutral, with its asides and roundabout phrases.",
     "exercices": 12
    },
    {
     "n": 2,
     "titre": "Speaking Your Mind",
-    "resume": "Module 2 of 8 — level C2, second part. L’éditorial et la tribune. Les genres de l’opinion, de l’éditorial qui engage le journal à la tribune qui n’engage que son auteur ; l’art d’interpeller le lecteur, par la question rhétorique et le « nous » qui l’associe ; et l’appel à l’action, avec « il est temps que » et « puisse ».",
+    "resume": "Module 2 of 8 — level C2, second part. Editorials and opinion pieces. Opinion writing, from the editorial that speaks for the newspaper to the op-ed that speaks only for its author, the art of addressing the reader through rhetorical questions and an inclusive “nous”, and the call to action, with “il est temps que” and “puisse”.",
     "exercices": 12
    },
    {
     "n": 3,
     "titre": "Facts Before Opinions",
-    "resume": "Module 3 of 8 — level C2, second part. Le rapport. Son plan, de la commande aux recommandations, en passant par le constat et l’analyse ; la neutralité d’un texte où l’auteur s’efface derrière les faits ; et l’art de recommander, entre la prudence du conditionnel et la netteté du subjonctif.",
+    "resume": "Module 3 of 8 — level C2, second part. The report. Its structure, from the brief to the recommendations, by way of findings and analysis, the neutral tone of a text where the author steps back behind the facts, and the art of making recommendations, between the caution of the conditional and the firmness of the subjunctive.",
     "exercices": 12
    },
    {
     "n": 4,
     "titre": "Words Spoken Aloud",
-    "resume": "Module 4 of 8 — level C2, second part. Le discours. S’adresser à un auditoire, dans l’ordre du protocole, et le remercier ; les trois temps du discours, de l’exorde à la péroraison, avec des transitions qu’on entend ; et le rythme ternaire, qui donne aux phrases leur élan.",
+    "resume": "Module 4 of 8 — level C2, second part. The speech. Addressing an audience in the proper order and thanking it, the three stages of a speech, from the opening to the closing, with transitions the audience can hear, and the rule of three, which gives sentences their drive.",
     "exercices": 12
    },
    {
     "n": 5,
     "titre": "A Critic’s Eye",
-    "resume": "Module 5 of 8 — level C2, second part. Le compte rendu critique. Présenter une œuvre sans en dévoiler la fin ; le lexique de l’évaluation, du dithyrambe à l’éreintement ; et l’art de nuancer un jugement, avec « si… que », « tout… que » et le « si » qui oppose.",
+    "resume": "Module 5 of 8 — level C2, second part. The critical review. Presenting a work without giving away the ending, the vocabulary of judgment, from rave review to scathing attack, and the art of qualifying an opinion, with “si… que”, “tout… que” and the “si” that contrasts.",
     "exercices": 12
    },
    {
     "n": 6,
     "titre": "Saying More with Less",
-    "resume": "Module 6 of 8 — level C2, second part. Condenser et reformuler. Condenser une phrase, un paragraphe, un texte, sans rien perdre d’essentiel ; reformuler sans recopier, en changeant les mots et la construction ; et garder la logique de l’original, ses causes, ses conséquences et ses oppositions.",
+    "resume": "Module 6 of 8 — level C2, second part. Condensing and rephrasing. Shortening a sentence, a paragraph or a whole text without losing anything essential, rewording without copying, by changing both the words and the structure, and keeping the logic of the original, with its causes, consequences and contrasts.",
     "exercices": 12
    },
    {
     "n": 7,
     "titre": "The Music of Prose",
-    "resume": "Module 7 of 8 — level C2, second part. Le style. Varier l’attaque des phrases, pour échapper à la monotonie du sujet-verbe ; le participe détaché, et la règle de son sujet ; et la reprise d’une conjonction par « que », comme dans « s’il fait beau et qu’il ne vente pas ».",
+    "resume": "Module 7 of 8 — level C2, second part. Style. Varying how sentences begin, to escape the monotony of subject-verb, the detached participle and the rule about its subject, and repeating a conjunction with “que”, as in “s’il fait beau et qu’il ne vente pas”.",
     "exercices": 12
    },
    {
     "n": 8,
     "titre": "The Final Paper",
-    "resume": "Module 8 of 8 — level C2, second part. L’épreuve écrite du DALF C2. Analyser la consigne, pour savoir quel texte écrire, pour qui et dans quel but ; exploiter un dossier de plusieurs documents sans le recopier ; et relire sa copie avec méthode, dans les trois heures et demie de l’examen.",
+    "resume": "Module 8 of 8 — level C2, second part. The DALF C2 written exam. Analyzing the instructions to know what text to write, for whom and why, using a file of several documents without copying it, and proofreading your paper methodically, all within the three and a half hours of the exam.",
     "exercices": 12
    }
   ],
   "bilan": {
    "titre": "Level Check: The End of C2",
-   "resume": "Bilan de la seconde partie du C2, et de tout le niveau. Vingt-quatre compétences testées une par une, du titre de presse à la relecture d’une copie de DALF, un profil qui montre où vous hésitez encore, et un plan de révision qui nomme la section à rouvrir."
+   "resume": "The end of C2, and of the whole course. Twenty-four skills tested one by one, from the newspaper headline to proofreading a DALF paper, a profile showing where you still hesitate, and a review plan that names the exact section to go back to."
   }
  }
 };
