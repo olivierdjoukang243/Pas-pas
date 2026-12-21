@@ -83,8 +83,8 @@
     return "≈ " + fmtMoney(usd * CURRENCIES[c].perUSD, c);
   }
   function moyens() {
-    return local() ? tr("MTN MoMo, Orange Money or bank card", "MTN MoMo, Orange Money ou carte bancaire")
-      : tr("bank card, Apple Pay or Google Pay", "carte bancaire, Apple Pay ou Google Pay");
+    return local() ? tr("MTN MoMo, Orange Money or card", "MTN MoMo, Orange Money ou carte bancaire")
+      : tr("card, Apple Pay or Google Pay", "carte bancaire, Apple Pay ou Google Pay");
   }
 
   function rendre() {

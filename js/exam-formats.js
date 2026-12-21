@@ -221,7 +221,7 @@ const EXAM_FORMATS = {
    "pass": "No pass mark: Listening and Reading are scored from 100 to 699, Writing and Speaking out of 20, and each score is converted into a CEFR level and an NCLC level",
    "source": "France Éducation international, format checked on September 26, 2026",
    "nclc": {
-    "source": "France Éducation international, correspondence between TCF results and NCLC levels",
+    "source": "France Éducation international, TCF score to NCLC level conversion table",
     "levels": [
      "4",
      "5",
@@ -282,7 +282,7 @@ const EXAM_FORMATS = {
      }
     ],
     "note": "Listening and Reading out of 699, Writing and Speaking out of 20.",
-    "target": "Immigration programmes that score French usually ask for NCLC 7 in all four skills: a solid B2, not a low one. Check the current rules with the authority concerned."
+    "target": "Immigration programs that score French usually ask for NCLC 7 in all four skills: a solid B2, not a low one. Check the current rules with the authority concerned."
    }
   },
   "tcf-quebec": {
@@ -453,7 +453,7 @@ const EXAM_FORMATS = {
      "name": "Speaking",
      "time": "15 min",
      "marks": null,
-     "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner"
+     "detail": "2 sections: getting information about an ad: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner"
     }
    ],
    "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
@@ -520,7 +520,7 @@ const EXAM_FORMATS = {
      }
     ],
     "note": "All four papers out of 699.",
-    "target": "Immigration programmes that score French usually ask for NCLC 7 in all four skills: a solid B2, not a low one. Check the current rules with the authority concerned."
+    "target": "Immigration programs that score French usually ask for NCLC 7 in all four skills: a solid B2, not a low one. Check the current rules with the authority concerned."
    }
   },
   "tef-etudes": {
@@ -555,7 +555,7 @@ const EXAM_FORMATS = {
      "name": "Speaking",
      "time": "15 min",
      "marks": null,
-     "detail": "2 sections: getting information about an advert: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner (optional)"
+     "detail": "2 sections: getting information about an ad: about ten questions, the examiner plays the other person (5 min); presenting a document and arguing to convince a friend played by the examiner (10 min), face to face with an examiner (optional)"
     }
    ],
    "source": "Le français des affaires (CCI Paris Île-de-France), lefrancaisdesaffaires.fr: the “Présentation” and “Passer le test” pages of the TEF Canada, TEF Québec, TEF Études and TEF IRN, “Le TEF IRN évolue au 1er avril 2025”, official sample papers (2024, 2025), TEF–CEFR and TEF–NCLC score tables; checked on December 3, 2026",
@@ -581,7 +581,7 @@ const EXAM_FORMATS = {
      "name": "Writing",
      "time": "30 min",
      "marks": null,
-     "detail": "2 sections: a message asking a friend for news, in standard French, not text-speak (40 words minimum, 10 min advised); answering an advert, explaining your motivation to convince (100 words minimum, 20 min advised)"
+     "detail": "2 sections: a message asking a friend for news, in standard French, not text-speak (40 words minimum, 10 min advised); answering an ad, explaining your motivation to convince (100 words minimum, 20 min advised)"
     },
     {
      "name": "Speaking",
