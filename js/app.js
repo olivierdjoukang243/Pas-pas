@@ -854,7 +854,8 @@ function submitCheckout(form) {
     country: state.country, method: data.get("pay"),
     phone: m.phone ? String(data.get("momo")).replace(/[\s.-]/g, "") : "",
     currency: usd ? "USD" : "XAF", amount: usd ? p.usd : p.xaf, quantity: q, preorder: isPre(p), booking: checkoutDraft, lang: LANG,
-    renew: p.plan ? (m.phone ? (data.get("renew") || "auto") : "lien") : undefined };
+    renew: p.plan ? (m.phone ? (data.get("renew") || "auto") : "lien") : undefined,
+    tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })() }; // payment reminders go out in the buyer's daytime
 
   // Live payment: the server creates the Notch Pay transaction and sends back its page.
   if (PAY_API) return payOnline(order);
