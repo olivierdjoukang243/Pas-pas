@@ -319,182 +319,238 @@
     <!-- livres:debut -->
   <url>
     <loc>https://pasapasfrench.com/books/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/a0-quotidien.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-quotidien.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-quotidien.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-quotidien.html"/>
   </url>
   <url>
+    <loc>https://pasapasfrench.com/books/a0-animaux.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-animaux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-animaux.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-animaux.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/books/a0-immeuble.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-immeuble.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-immeuble.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-immeuble.html"/>
+  </url>
+  <url>
     <loc>https://pasapasfrench.com/books/a1-enquetes.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-enquetes.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-enquetes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-enquetes.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/a1-voyage.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-voyage.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-voyage.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-voyage.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/a1-amour.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-amour.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-amour.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-amour.html"/>
   </url>
   <url>
+    <loc>https://pasapasfrench.com/books/a1-ecole.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-ecole.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-ecole.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-ecole.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/books/a1-magie.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-magie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-magie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-magie.html"/>
+  </url>
+  <url>
     <loc>https://pasapasfrench.com/books/a2-suspense.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-suspense.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-suspense.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-suspense.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/a2-gourmand.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-gourmand.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-gourmand.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-gourmand.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/a2-legendes.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-legendes.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-legendes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-legendes.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/b1-detective.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-detective.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-detective.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-detective.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/b1-temps.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-temps.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-temps.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-temps.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/b1-montreal.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-montreal.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-montreal.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-montreal.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/b2-polar.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b2-polar.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b2-polar.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b2-polar.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/books/b2-anticipation.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b2-anticipation.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b2-anticipation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b2-anticipation.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/a0-quotidien.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-quotidien.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-quotidien.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-quotidien.html"/>
   </url>
   <url>
+    <loc>https://pasapasfrench.com/fr/livres/a0-animaux.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-animaux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-animaux.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-animaux.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/livres/a0-immeuble.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a0-immeuble.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a0-immeuble.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a0-immeuble.html"/>
+  </url>
+  <url>
     <loc>https://pasapasfrench.com/fr/livres/a1-enquetes.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-enquetes.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-enquetes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-enquetes.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/a1-voyage.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-voyage.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-voyage.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-voyage.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/a1-amour.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-amour.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-amour.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-amour.html"/>
   </url>
   <url>
+    <loc>https://pasapasfrench.com/fr/livres/a1-ecole.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-ecole.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-ecole.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-ecole.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/livres/a1-magie.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a1-magie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a1-magie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a1-magie.html"/>
+  </url>
+  <url>
     <loc>https://pasapasfrench.com/fr/livres/a2-suspense.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-suspense.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-suspense.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-suspense.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/a2-gourmand.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-gourmand.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-gourmand.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-gourmand.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/a2-legendes.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/a2-legendes.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/a2-legendes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/a2-legendes.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/b1-detective.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-detective.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-detective.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-detective.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/b1-temps.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-temps.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-temps.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-temps.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/b1-montreal.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b1-montreal.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b1-montreal.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b1-montreal.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/b2-polar.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b2-polar.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b2-polar.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b2-polar.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/livres/b2-anticipation.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/books/b2-anticipation.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/livres/b2-anticipation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/books/b2-anticipation.html"/>
