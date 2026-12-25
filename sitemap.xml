@@ -309,6 +309,34 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/echelle-quebecoise.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/quebec-french-scale.html"/>
   </url>
+  <url>
+    <loc>https://pasapasfrench.com/exams/tcf-or-tef-canada.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/tcf-or-tef-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/tcf-ou-tef-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/tcf-or-tef-canada.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/examens/tcf-ou-tef-canada.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/tcf-or-tef-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/tcf-ou-tef-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/tcf-or-tef-canada.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/exams/french-level-canada-immigration.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/french-level-canada-immigration.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/niveau-francais-immigration-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/french-level-canada-immigration.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/examens/niveau-francais-immigration-canada.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/french-level-canada-immigration.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/niveau-francais-immigration-canada.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/french-level-canada-immigration.html"/>
+  </url>
   <!-- examens:fin -->
 <!-- cours:debut -->
   <url>
