@@ -295,6 +295,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/calculateur-nclc.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/nclc-calculator.html"/>
   </url>
+  <url>
+    <loc>https://pasapasfrench.com/exams/quebec-french-scale.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/quebec-french-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/echelle-quebecoise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/quebec-french-scale.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/examens/echelle-quebecoise.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/exams/quebec-french-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/examens/echelle-quebecoise.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/exams/quebec-french-scale.html"/>
+  </url>
   <!-- examens:fin -->
 <!-- cours:debut -->
   <url>
