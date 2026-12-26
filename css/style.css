@@ -1032,7 +1032,7 @@ body { font-size: 17px; }
 .essai-form select { width: 100%; }
 
 @media (max-width: 900px) {
-  .lp-hero-inner, .trial-band { grid-template-columns: 1fr; }
+  .lp-hero-inner, .trial-band { grid-template-columns: minmax(0, 1fr); }
   .lp-steps ol { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
@@ -1631,3 +1631,8 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
 .hero { overflow-x: clip; }
 fieldset.nc-ee { min-width: 0; }
 .nc-ee select, .nc-ee label { max-width: 100%; min-width: 0; }
+/* téléphones étroits (360 px) : renvois des leçons, tableau des durées, grands titres des pages d'examen */
+body .parole-renvoi { white-space: normal; }
+body .parole-table { min-width: 0; width: auto; max-width: 100%; }
+.lp-hero-text { min-width: 0; }
+.lp-hero h1 { overflow-wrap: break-word; hyphens: auto; }
