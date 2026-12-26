@@ -689,11 +689,42 @@ function renderExams() {
 function renderParole() {
   const g = $("#paroleGrid");
   if (!g) return;
-  g.innerHTML = PRODUCTS.filter((p) => p.kind === "guide" || p.kind === "review").map((p) => `<div class="pay-card parole-card">
+  g.innerHTML = PRODUCTS.filter((p) => p.kind === "guide" || p.kind === "review").map((p) => `<div class="pay-card parole-card${p.id === "parole-formation" ? " best" : ""}">
+    ${p.id === "parole-formation" ? `<span class="tag best">${t("The most complete", "La plus complète")}</span>` : ""}
     <h3>${esc(L(p, "name"))}</h3>
     <p class="exam-levels">${esc(L(p, "contents"))}</p>
     <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
   </div>`).join("");
+}
+
+// A few exams on the home page (fr site), with their price and the free listening paper (ids in data-ids).
+function renderHomeExams() {
+  const g = $("#homeExams");
+  if (!g) return;
+  g.innerHTML = g.dataset.ids.split(",").map(byId).filter(Boolean).map((p) => `<div class="pay-card exam-card home-exam">
+    <span class="tag">${p.level}</span>
+    <h3><a href="${t("exams/", "examens/")}${p.id}.html">${p.exam}</a></h3>
+    <p class="exam-levels">${L(p, "contents")}</p>
+    ${p.packs ? `<p class="exam-packs">${t(`<b>${p.packs} packs available</b>`, `<b>${p.packs} packs disponibles</b>`)}</p>` : ""}
+    <button type="button" class="exam-free" data-essai="${p.id}" data-essai-nom="${p.exam}">${t("▶ Try the listening paper free", "▶ Essayer la compréhension orale gratuitement")}</button>
+    <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-rouge mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
+  </div>`).join("");
+}
+
+// Reassurance under the offers of the home pages (Olivier, 26/12/2026: trust next to the buy buttons);
+// the same facts as the product pages and the footer, nothing new.
+function renderReassure() {
+  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const html = `<ul class="reassure">
+    <li>${ico("M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z")}${t("Secure payment: card, Apple Pay, Google Pay, MoMo, Orange Money", "Paiement sécurisé : carte, Apple Pay, Google Pay, MoMo, Orange Money")}</li>
+    <li>${ico("M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z")}${t("Sent by email right away", "Envoyé par e-mail aussitôt")}</li>
+    <li>${ico("M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z")}${t("A real teacher behind every page", "Un vrai professeur derrière chaque page")}</li>
+  </ul>`;
+  ["#homeExams", "#paroleGrid", "#examSoon", "#liveGrid"].forEach((sel) => {
+    const g = $(sel);
+    if (!g || (g.nextElementSibling && g.nextElementSibling.classList.contains("reassure"))) return;
+    g.insertAdjacentHTML("afterend", html);
+  });
 }
 
 function renderLive() {
@@ -727,7 +758,7 @@ function renderSavings() {
     if (s) el.textContent = amount(s.usd, s.xaf);
   });
 }
-function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderLive(); renderParole(); renderSavings(); renderPayCurrency(); }
+function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderHomeExams(); renderLive(); renderParole(); renderReassure(); renderSavings(); renderPayCurrency(); }
 
 // ====== Dialogs ======
 const modal = $("#modal");
@@ -1546,6 +1577,18 @@ if (contact && $("#contactLine")) { $("#contactLine").innerHTML = contact; $("#c
 $("#year").textContent = new Date().getFullYear();
 renderCurrencyPicker();
 renderLevelTabs();
+// The teacher on the home page (Olivier, 26/12/2026: trust): his photo and figures from the #live section,
+// his words from the #author section, copied as they are (nothing written twice in the page).
+(function homeTeacher() {
+  const box = document.querySelector("[data-home-teacher]");
+  const visual = document.querySelector("#live .live-visual"), body = document.querySelector("#author .author-body");
+  if (!box || !visual || !body) { if (box) box.remove(); return; }
+  const wrap = document.createElement("div");
+  wrap.className = "author home-author";
+  wrap.append(visual.cloneNode(true), body.cloneNode(true));
+  wrap.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  box.append(wrap);
+})();
 renderPrices();
 refreshRates().then(renderPrices);
 // The shop server says which ready courses aren't in stock yet: those show "Coming soon".
