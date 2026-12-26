@@ -467,6 +467,14 @@ details.mods { margin: .5em 0 0; padding: 0; background: none; box-shadow: none;
 .live-steps b { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--rouge); color: #fff; font-size: .85rem; }
 .live-card .price { margin-top: auto; }
 .checkout textarea { padding: .7em .9em; border: 1.5px solid var(--ligne); border-radius: 10px; font: inherit; color: var(--encre); resize: vertical; }
+.speech-box { border: 1.5px solid var(--ligne); border-radius: 14px; padding: .4em 1em 1em; margin: 0 0 1em; display: flex; flex-direction: column; gap: .6em; }
+.speech-box legend { font-weight: 700; color: var(--encre); padding: 0 .4em; }
+.speech-box label { display: flex; flex-direction: column; font-size: .85rem; gap: .25em; color: var(--gris); }
+.speech-box .sp-label { font-size: .85rem; color: var(--gris); margin: 0; }
+.sp-rec { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+.sp-rec .sp-file { display: inline-flex; flex-direction: row; color: var(--bleu); font-size: .82rem; font-weight: 600; cursor: pointer; }
+.sp-clock { font-weight: 600; color: #d6283b; }
+#spPreview video, #spPreview audio { width: 100%; border-radius: 10px; }
 
 .chips-row { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0; }
 .slot { border: 1.5px solid var(--ligne); background: #fff; border-radius: 999px; padding: .45em .9em; cursor: pointer; font: inherit; font-size: .88rem; color: var(--encre); }
