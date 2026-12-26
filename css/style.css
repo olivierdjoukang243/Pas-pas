@@ -1343,14 +1343,14 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .header-inner { display: contents; }
   .header .logo { order: 0; margin-right: .8em; }
   .header .nav { order: 1; flex: 1 1 auto; min-width: 0; padding: 0; gap: .15em; }
-  .header .nav button, .header .nav a { padding: .4em .75em; font-size: .95rem; }
+  .header .nav button, .header .nav a { padding: .4em .62em; font-size: .95rem; }
   .header-inner > :not(.logo) { order: 2; flex: none; }
   .header .logo { flex: none; white-space: nowrap; }
   .header-tools .picker-btn { min-width: 0; }
 }
 @media (min-width: 1320px) and (max-width: 1499px) {
   .header .logo { margin-right: .3em; }
-  .header .nav button, .header .nav a { padding: .4em .5em; font-size: .88rem; }
+  .header .nav button, .header .nav a { padding: .4em .4em; font-size: .88rem; }
   .header .header-cta, .header .account-link { padding-inline: .8em; }
 }
 
@@ -1496,4 +1496,33 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
   .footer-grid > div, .footer:has(.exam-links[aria-label="French courses"]) .footer-grid > div { grid-column: 1 / -1; }
   .footer-grid > div:not(:first-child) { padding-top: .6rem; }
   .footer:has(> .footer-grid) > .legal-row { margin-top: .9rem; }
+}
+
+/* ===== Barre du haut allégée (Olivier, 26/12/2026 : « moins touffue ») =====
+   Logo à gauche, rubriques, puis à droite : langue et devise en texte discret, « Mes cours », le bouton rouge. */
+.header-inner { justify-content: flex-start; }
+.header .header-inner > .lang-link { order: 2; margin-left: auto; }
+.header .header-inner > .devise-pick { order: 3; margin: 0; }
+.header .devise-pick select { border-color: transparent; background-color: transparent; color: var(--gris); padding: .4em .3em; font-size: .9rem; field-sizing: content; }
+.header .devise-pick select:hover { color: var(--bleu); }
+.header-inner > .header-tools { order: 3; margin-left: 0; }
+.header-inner > .account-link { order: 4; margin-left: .5em; }
+.header-inner > .header-cta { order: 5; margin-left: .5em; }
+.header-inner > .btn.mini:not(.header-cta) { order: 6; }
+.lang-link { border-color: transparent; min-width: 0; padding: .4em .45em; color: var(--gris); font-weight: 600; }
+.lang-link:hover { border-color: transparent; color: var(--bleu); }
+.header-tools .picker-btn, .header-tools select { border-color: transparent; background-color: transparent; min-width: 0; width: auto; padding: .4em .45em; gap: .3em; color: var(--gris); font-size: .9rem; font-weight: 600; box-shadow: none; }
+.header-tools .picker-btn:hover, .header-tools select:hover { border-color: transparent; color: var(--bleu); }
+/* « Retour à la boutique » des pages intérieures : le logo et les rubriques y ramènent déjà */
+.header:has(.nav) .header-inner > .btn.mini:not(.header-cta) { display: none; }
+@media (min-width: 1320px) {
+  .header .header-inner > .lang-link { order: 2; }
+  .header-inner > .header-tools { order: 3; }
+  .header-inner > .account-link { order: 4; }
+  .header-inner > .header-cta { order: 5; }
+}
+/* Téléphone et tablette : les rubriques sur deux lignes au plus, sans rien de coupé */
+@media (max-width: 900px) {
+  .nav { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 0; row-gap: .1em; }
+  .nav button, .nav a { padding: .25em .42em; font-size: .8rem; }
 }
