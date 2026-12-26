@@ -670,7 +670,7 @@ function renderExams() {
     <h3>${p.exam}</h3>
     ${(examFormat(p.format) || {}).official ? `<p class="exam-official" lang="fr">${examFormat(p.format).official}</p>` : ""}
     <p class="exam-levels">${L(p, "contents")}</p>
-    <p class="exam-packs">${p.packs ? t(`${p.packs} packs, all different: each purchase sends your next one.`, `${p.packs} packs, tous différents : chaque achat vous envoie le suivant.`) : t("At least 5 packs, all different: each purchase sends your next one.", "Au moins 5 packs, tous différents : chaque achat vous envoie le suivant.")}</p>
+    <p class="exam-packs">${p.packs ? t(`<b>${p.packs} packs available</b> (${6 * p.packs} complete tests), all different: each purchase sends your next one.`, `<b>${p.packs} packs disponibles</b> (${6 * p.packs} sujets complets), tous différents : chaque achat vous envoie le suivant.`) : t("At least 5 packs, all different: each purchase sends your next one.", "Au moins 5 packs, tous différents : chaque achat vous envoie le suivant.")}</p>
     ${formatHTML(examFormat(p.format))}
     <div class="exam-try"><button type="button" class="btn btn-rouge mini" data-essai="${p.id}" data-essai-nom="${p.exam}">${t("Try the listening paper free", "Essai gratuit : compréhension orale")}</button><a class="exam-more" href="${t("exams/", "examens/")}${p.id}.html">${t("Full format and details →", "Format complet et détails →")}</a></div>
     <div class="exam-buy"><span class="price">${price(p)}<small class="per-test">${t("6 complete tests · ", "6 sujets complets · ")}${amount(Math.round(p.usd / 6 * 100) / 100, Math.round(p.xaf / 6 / 25) * 25)} ${t("per test", "le sujet")}</small></span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
@@ -681,6 +681,18 @@ function renderExams() {
     <p class="exam-levels">${L(e, "levels")}</p>
     <p>${L(e, "note")}</p>
     ${formatHTML(examFormat(e.format))}
+  </div>`).join("");
+}
+
+// « Prendre la parole » (guides, formation, correction de discours ; atelier : pages_parole_vente.py) : the cards of
+// the home section #paroleGrid, both sites, from js/products.js (kind guide and review).
+function renderParole() {
+  const g = $("#paroleGrid");
+  if (!g) return;
+  g.innerHTML = PRODUCTS.filter((p) => p.kind === "guide" || p.kind === "review").map((p) => `<div class="pay-card parole-card">
+    <h3>${esc(L(p, "name"))}</h3>
+    <p class="exam-levels">${esc(L(p, "contents"))}</p>
+    <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
   </div>`).join("");
 }
 
@@ -715,7 +727,7 @@ function renderSavings() {
     if (s) el.textContent = amount(s.usd, s.xaf);
   });
 }
-function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderLive(); renderSavings(); renderPayCurrency(); }
+function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderLive(); renderParole(); renderSavings(); renderPayCurrency(); }
 
 // ====== Dialogs ======
 const modal = $("#modal");
@@ -1397,7 +1409,7 @@ refreshRates().then(renderPrices);
 // The shop server says which ready courses aren't in stock yet: those show "Coming soon".
 if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   (d.soon || []).forEach((id) => SOON.add(id));
-  if (SOON.size) { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); }
+  if (SOON.size) { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderParole(); }
   if (d.card !== undefined && d.card !== CARD) { CARD = d.card; renderPayCurrency(); if ($("#checkoutForm")) renderPayDetails(); }
 }).catch(() => { /* the server refuses unstocked courses anyway */ });
 { const n = new URLSearchParams(location.search).get("next"); if (n) setTimeout(() => openNext(n), 300); }
