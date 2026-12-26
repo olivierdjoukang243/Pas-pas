@@ -765,6 +765,7 @@ function openBuy(id, draft = null) {
     <p class="eyebrow">${pre ? t("Pre-order · ", "Précommande · ") : ""}${p.level === "A0–B1" ? "Introduction to Intermediate" : p.online ? "Introduction to Advanced · online" : p.kind === "live" ? t("Live", "Cours en direct") : L(p, "level")}${DEMO ? " · demo" : ""}</p>
     <h2>${L(p, "name")}</h2>
     <p>${draft ? `${localDay(draft.start)}, ${localTime(draft.start)} ${t("your time", "à votre heure")} · ${draft.minutes} min${draft.need ? ` · ${draft.need}` : ""}` : L(p, "contents")}</p>
+    ${p.kind === "review" && PAY_API ? speechBox() : ""}
     <div class="form-grid">
       ${qtyMax(p) > 1 ? `<label for="coQty">${t("Number of packs (each one: 6 new tests, none of them in another pack)", "Nombre de packs (chacun : 6 nouveaux sujets, absents des autres packs)")}
         <select id="coQty" name="qty">${Array.from({ length: qtyMax(p) }, (_, i) => `<option value="${i + 1}">${i + 1} pack${i ? "s" : ""} · ${price(withQty(p, i + 1))}</option>`).join("")}</select></label>` : ""}
@@ -795,6 +796,133 @@ function openBuy(id, draft = null) {
   </form>`);
   renderResidenceCheckout();
   renderPayOptions();
+  if ($("#speechBox")) speechInit();
+}
+
+// ====== The speech to correct, sent with the order (Olivier, 26/12/2026) ======
+// Recorded in the page (sound or video, 5 minutes at most) or chosen on the device, before paying. It waits on the
+// server, seen by nobody, and only the payment sends it to Olivier (email and private messages); unpaid, it is
+// deleted. Optional: it can also be sent after payment from "My courses".
+const SPEECH_MAX = 60 * 1024 * 1024, SPEECH_SECONDS = 300;
+let speech = { blob: null, type: "", rec: null, stream: null, timer: 0, sent: null };
+function speechBox() {
+  return `<fieldset class="speech-box" id="speechBox">
+    <legend>${t("Your speech", "Votre discours")}</legend>
+    <p class="note">${t("Record it here or choose a recording, then pay: your speech goes to Olivier only once the payment has gone through. You can also send it later from “My courses”.",
+      "Enregistrez-le ici ou choisissez un enregistrement, puis payez : votre discours ne part chez Olivier qu'une fois le paiement passé. Vous pouvez aussi l'envoyer plus tard depuis « Mes cours ».")}</p>
+    <label for="spSituation">${t("The situation: who will you speak to, on what occasion, for how long?", "La situation : devant qui parlerez-vous, à quelle occasion, combien de temps ?")}<textarea id="spSituation" rows="2" maxlength="1500"></textarea></label>
+    <label for="spPriority">${t("What would you like feedback on first? (optional)", "Sur quoi voulez-vous un retour en priorité ? (facultatif)")}<textarea id="spPriority" rows="2" maxlength="600"></textarea></label>
+    <label for="spText">${t("The text or notes of your speech", "Le texte ou les notes de votre discours")}<textarea id="spText" rows="5" maxlength="12000"></textarea></label>
+    <p class="sp-label">${t("Your recording (5 minutes maximum)", "Votre enregistrement (5 minutes au plus)")}</p>
+    <div class="sp-rec">
+      <button type="button" class="btn btn-ghost mini" id="spSound">${t("Record sound", "Enregistrer le son")}</button>
+      <button type="button" class="btn btn-ghost mini" id="spVideo">${t("Record video", "Enregistrer en vidéo")}</button>
+      <button type="button" class="btn btn-primary mini" id="spStop" hidden>${t("Stop", "Arrêter")}</button>
+      <span class="sp-clock" id="spClock"></span>
+      <label class="btn btn-ghost mini sp-file">${t("Choose a file", "Choisir un fichier")}<input type="file" id="spFile" accept="audio/*,video/*" hidden></label>
+    </div>
+    <div id="spPreview"></div>
+    <p class="note" id="spState"></p>
+  </fieldset>`;
+}
+const spSize = (n) => n > 1048576 ? `${(n / 1048576).toFixed(1)} ${t("MB", "Mo")}` : `${Math.max(1, Math.round(n / 1024))} ${t("KB", "Ko")}`;
+function spPreview(blob, video) {
+  const el = document.createElement(video ? "video" : "audio");
+  el.controls = true; el.src = URL.createObjectURL(blob); if (video) el.playsInline = true;
+  $("#spPreview").replaceChildren(el);
+}
+function spStop() {
+  if (speech.rec && speech.rec.state !== "inactive") speech.rec.stop();
+  else if (speech.stream) speech.stream.getTracks().forEach((x) => x.stop());
+  clearInterval(speech.timer);
+}
+function spError(msg) { const err = $("#formError"); err.textContent = msg; err.hidden = !msg; }
+function spRecord(video) {
+  spError("");
+  const fail = () => spError(t("The microphone or camera could not be opened. Check your browser's permissions, or choose a file.",
+    "Le micro ou la caméra n'a pas pu s'ouvrir. Vérifiez les autorisations de votre navigateur, ou choisissez un fichier."));
+  if (!navigator.mediaDevices || !window.MediaRecorder) return fail();
+  navigator.mediaDevices.getUserMedia(video ? { audio: true, video: { width: { ideal: 640 }, height: { ideal: 480 } } } : { audio: true }).then((s) => {
+    speech.stream = s;
+    const mt = [video ? "video/webm;codecs=vp8,opus" : "audio/webm;codecs=opus", video ? "video/webm" : "audio/webm", video ? "video/mp4" : "audio/mp4"]
+      .find((c) => MediaRecorder.isTypeSupported(c)) || "";
+    const parts = [], rec = new MediaRecorder(s, mt ? { mimeType: mt, audioBitsPerSecond: 64000, videoBitsPerSecond: 500000 } : {});
+    speech.rec = rec;
+    rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) parts.push(ev.data); };
+    rec.onstop = () => {
+      s.getTracks().forEach((x) => x.stop()); speech.stream = null;
+      speech.type = (rec.mimeType || mt || (video ? "video/webm" : "audio/webm")).split(";")[0];
+      speech.blob = new Blob(parts, { type: speech.type }); speech.sent = null;
+      if (!$("#spPreview")) return;
+      spPreview(speech.blob, video);
+      $("#spState").textContent = t(`Recording ready (${spSize(speech.blob.size)}). Listen to it before paying.`, `Enregistrement prêt (${spSize(speech.blob.size)}). Écoutez-le avant de payer.`);
+      $("#spStop").hidden = true; $("#spSound").hidden = $("#spVideo").hidden = false; $("#spClock").textContent = "";
+    };
+    if (video) { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = s; $("#spPreview").replaceChildren(v); }
+    else $("#spPreview").replaceChildren();
+    rec.start(1000);
+    const t0 = Date.now();
+    $("#spStop").hidden = false; $("#spSound").hidden = $("#spVideo").hidden = true; $("#spState").textContent = "";
+    speech.timer = setInterval(() => {
+      const n = Math.floor((Date.now() - t0) / 1000);
+      if ($("#spClock")) $("#spClock").textContent = `● ${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")} / 5:00`;
+      if (n >= SPEECH_SECONDS) spStop();
+    }, 250);
+  }).catch(fail);
+}
+function speechInit() {
+  spStop();
+  speech = { blob: null, type: "", rec: null, stream: null, timer: 0, sent: null };
+  $("#spSound").onclick = () => spRecord(false);
+  $("#spVideo").onclick = () => spRecord(true);
+  $("#spStop").onclick = spStop;
+  const EXT = { "3gp": "video/3gpp", mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", ogg: "audio/ogg", webm: "video/webm", mp4: "video/mp4", mov: "video/quicktime" };
+  $("#spFile").onchange = function () {
+    spError("");
+    const f = this.files[0];
+    if (!f) return;
+    let ty = f.type || EXT[(f.name.split(".").pop() || "").toLowerCase()] || "";
+    if (ty === "audio/x-m4a") ty = "audio/mp4";
+    if (!/^(audio|video)\//.test(ty)) return spError(t("Please choose a sound or video file.", "Choisissez un fichier son ou vidéo."));
+    if (f.size > SPEECH_MAX) return spError(t("This file is too large (60 MB maximum). Record in the page instead: it makes lighter files.", "Ce fichier est trop lourd (60 Mo au plus). Enregistrez plutôt dans la page : les fichiers sont plus légers."));
+    speech.blob = f; speech.type = ty; speech.sent = null;
+    spPreview(f, ty.startsWith("video/"));
+    $("#spState").textContent = `${f.name} (${spSize(f.size)})`;
+  };
+}
+modal.addEventListener("close", spStop);
+// Nothing filled in: no speech (it will be sent from "My courses"). Something filled in: all of it is needed.
+function speechCheck() {
+  if (!$("#speechBox")) return "";
+  const any = speech.blob || $("#spSituation").value.trim() || $("#spText").value.trim() || $("#spPriority").value.trim();
+  if (!any) return "";
+  if (speech.rec && speech.rec.state === "recording") return t("Stop the recording before paying.", "Arrêtez l'enregistrement avant de payer.");
+  if (!$("#spSituation").value.trim() || !$("#spText").value.trim() || !speech.blob)
+    return t("To send your speech now, add the situation, the text or notes, and a recording. Or leave these fields empty and send it later from “My courses”.",
+      "Pour envoyer votre discours maintenant, ajoutez la situation, le texte ou les notes, et un enregistrement. Ou laissez ces champs vides et envoyez-le plus tard depuis « Mes cours ».");
+  return "";
+}
+// Before the payment page: the form, then the recording, with the progress on the button. Sent once per recording.
+async function speechUpload(email) {
+  if (!$("#speechBox") || !speech.blob) return null;
+  const key = `${email}|${$("#spSituation").value}|${$("#spPriority").value}|${$("#spText").value}`;
+  if (speech.sent && speech.sent.key === key) return speech.sent.ref;
+  const btn = $("#payBtn");
+  const r = await fetch(`${PAY_API}/speech/draft`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, situation: $("#spSituation").value, priorite: $("#spPriority").value, texte: $("#spText").value, lang: LANG }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "");
+  await new Promise((ok, ko) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `${PAY_API}/speech/draft/${d.id}/file?k=${encodeURIComponent(d.key)}`);
+    x.setRequestHeader("Content-Type", speech.type);
+    x.upload.onprogress = (ev) => { if (ev.lengthComputable) btn.textContent = t(`Sending your speech… ${Math.round(ev.loaded * 100 / ev.total)}%`, `Envoi de votre discours… ${Math.round(ev.loaded * 100 / ev.total)} %`); };
+    x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch {} if (x.status === 200 && j.ok) ok(); else ko(new Error(j.error || "")); };
+    x.onerror = () => ko(new Error(""));
+    x.send(speech.blob);
+  });
+  speech.sent = { key, ref: { id: d.id, key: d.key } };
+  return speech.sent.ref;
 }
 
 function renderPayOptions() {
@@ -855,6 +983,7 @@ function submitCheckout(form) {
   let msg = "";
   if (!form.coEmail.value || !form.coEmail.checkValidity()) msg = t("Please enter a valid email address so we can send you your order.", "Entrez une adresse e-mail valide pour recevoir votre commande.");
   else if (!form.coTerms.checked) msg = t("Please accept the terms of sale to continue.", "Acceptez les conditions de vente pour continuer.");
+  else if (speechCheck()) msg = speechCheck();
   else if (m.phone && !CM_MOBILE.test(String(data.get("momo")).replace(/[\s.-]/g, ""))) msg = t(`Please enter a Cameroonian mobile number for ${m.label}. It should have 9 digits and start with 6 (for example, 677 12 34 56).`,
     `Entrez un numéro mobile camerounais pour ${m.label} : 9 chiffres commençant par 6 (par exemple 677 12 34 56).`);
   if (msg) { err.textContent = msg; err.hidden = false; return; }
@@ -892,7 +1021,14 @@ function submitCheckout(form) {
 
 async function payOnline(order) {
   const btn = $("#payBtn"), err = $("#formError");
-  busy(btn, true); btn.textContent = t("Opening the secure payment page…", "Ouverture de la page de paiement sécurisée…");
+  busy(btn, true);
+  try {
+    order.speech = await speechUpload(order.email);
+  } catch (e) {
+    err.textContent = e.message || t("Your speech couldn't be sent. Check your connection and try again. You haven't been charged.", "Votre discours n'a pas pu être envoyé. Vérifiez votre connexion et réessayez. Rien n'a été débité.");
+    err.hidden = false; busy(btn, false); renderPayDetails(); return;
+  }
+  btn.textContent = t("Opening the secure payment page…", "Ouverture de la page de paiement sécurisée…");
   try {
     const r = await fetch(`${PAY_API}/checkout`, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...order, return_url: location.href.split(/[?#]/)[0] }) });
@@ -928,6 +1064,12 @@ async function checkReturn() {
       return openModal(`<div class="checkout"><h2>${t("Payment not completed", "Paiement non abouti")}</h2><p>${t("You haven't been charged, and you can try again whenever you're ready.", "Rien n'a été débité. Vous pouvez réessayer quand vous voulez.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
     }
     if (d.booking) return paidBooking(d);
+    if (d.review) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${d.speech_sent
+      ? t(`Your payment went through and your speech has been sent to Olivier. He will send you his correction within 72 hours, by email to ${esc(d.email)} and in “My courses”.`,
+        `Votre paiement est passé et votre discours est envoyé à Olivier. Il vous enverra sa correction sous 72 heures, par e-mail à ${esc(d.email)} et dans « Mes cours ».`)
+      : t(`Your payment went through. Send your speech from “My courses” when you are ready: Olivier replies within 72 hours. We've also emailed the link to ${esc(d.email)}.`,
+        `Votre paiement est passé. Envoyez votre discours depuis « Mes cours » quand vous êtes prêt : Olivier vous répond sous 72 heures. Le lien vous a aussi été envoyé à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
+      ${d.account_url ? `<a class="btn btn-primary" href="${esc(d.account_url)}">${d.speech_sent ? t("See my speech", "Voir mon discours") : t("Send my speech", "Envoyer mon discours")}</a> ` : ""}<button class="btn btn-ghost" data-modal-close>${t("Later", "Plus tard")}</button></div>`);
     if (d.preorder) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through and your pre-order is confirmed. We'll send the files to ${esc(d.email)} as soon as they're ready, and you can cancel for a full refund until then.`,
       `Votre paiement est passé et votre précommande est confirmée. Nous enverrons les fichiers à ${esc(d.email)} dès qu'ils seront prêts, et vous pouvez annuler jusque-là pour un remboursement intégral.`)}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
     if (d.account_url) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${d.online ? t(`Your payment went through and your course is ready: all seven levels, from A0 to C2. Start reading online now, and pick up where you left off at any time: your access never expires. We've also emailed the link to ${esc(d.email)}.`,
