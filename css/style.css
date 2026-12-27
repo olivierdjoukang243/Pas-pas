@@ -1636,3 +1636,8 @@ body .parole-renvoi { white-space: normal; }
 body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 .lp-hero-text { min-width: 0; }
 .lp-hero h1 { overflow-wrap: break-word; hyphens: auto; }
+
+/* Bas de page : une phrase d'accroche au-dessus de la ligne légale (Olivier, 27/12/2026) */
+.footer .legal-row .legal-text .legal-hook { display: block; margin-bottom: .45rem; font-family: var(--serif); font-size: 1.02rem; line-height: 1.4; color: #fff; }
+.footer .legal-row .legal-text .legal-hook a { color: #ffb4a8; font-family: var(--sans); font-size: .85rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.footer .legal-row .legal-text .legal-hook a:hover { text-decoration: underline; }
