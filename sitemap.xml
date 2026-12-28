@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pasapasfrench.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pasapasfrench.com/"/>
@@ -657,97 +657,609 @@
   <!-- parole:debut -->
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/duree-discours.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/duree-discours.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/capter-attention.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/capter-attention.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/garder-attention.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/garder-attention.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/bien-conclure.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/bien-conclure.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/voix.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/voix.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/pauses-silence.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/pauses-silence.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/corps.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/corps.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/trac.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/trac.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/erreurs.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/erreurs.html"/>
   </url>
   <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/petites-phrases.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/petites-phrases.html"/>
+  </url>
+  <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/temoin-mariage.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/temoin-mariage.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/anniversaire.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/anniversaire.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/pot-depart.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/pot-depart.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/entretien-embauche.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/entretien-embauche.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/soutenance.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/soutenance.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/presentation-reunion.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/presentation-reunion.html"/>
   </url>
   <!-- parole:fin -->
   <!-- parole-vente:debut -->
   <url>
     <loc>https://pasapasfrench.com/public-speaking/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/public-speaking/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/guides.html"/>
   </url>
   <url>
     <loc>https://pasapasfrench.com/fr/prendre-la-parole/guides.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pasapasfrench.com/public-speaking/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/guides.html"/>
   </url>
   <!-- parole-vente:fin -->
+  <!-- quotidien:debut -->
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/situations.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/situations.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/presenter-de-vraies-excuses.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/presenter-de-vraies-excuses.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/remercier-pour-un-service-une-aide-ou-un-cadeau.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/remercier-pour-un-service-une-aide-ou-un-cadeau.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/faire-un-compliment-et-savoir-le-recevoir.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/faire-un-compliment-et-savoir-le-recevoir.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/feliciter-quelqu-un-pour-une-bonne-nouvelle.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/feliciter-quelqu-un-pour-une-bonne-nouvelle.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/recevoir-un-cadeau-qui-ne-vous-plait-pas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/recevoir-un-cadeau-qui-ne-vous-plait-pas.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/s-excuser-pour-une-betise-de-son-enfant.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/s-excuser-pour-une-betise-de-son-enfant.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-qu-on-n-a-pas-compris-faire-repeter.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-qu-on-n-a-pas-compris-faire-repeter.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/expliquer-clairement-quelque-chose.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/expliquer-clairement-quelque-chose.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-qu-on-ne-sait-pas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-qu-on-ne-sait-pas.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/quand-on-vous-fait-remarquer-votre-accent-ou-vos-fautes.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/quand-on-vous-fait-remarquer-votre-accent-ou-vos-fautes.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-un-service-ou-une-faveur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-un-service-ou-une-faveur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-non-poliment.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-non-poliment.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-son-chemin-ou-de-l-aide-a-un-inconnu.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-son-chemin-ou-de-l-aide-a-un-inconnu.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/rappeler-a-quelqu-un-l-argent-ou-l-objet-prete.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/rappeler-a-quelqu-un-l-argent-ou-l-objet-prete.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/refuser-de-preter-de-l-argent-a-un-proche.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/refuser-de-preter-de-l-argent-a-un-proche.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/relancer-quelqu-un-qui-ne-repond-pas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/relancer-quelqu-un-qui-ne-repond-pas.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annuler-ou-reporter-un-rendez-vous.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annuler-ou-reporter-un-rendez-vous.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-a-quelqu-un-de-baisser-le-ton.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-a-quelqu-un-de-baisser-le-ton.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/exprimer-son-desaccord-dans-une-conversation.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/exprimer-son-desaccord-dans-une-conversation.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/poser-une-limite.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/poser-une-limite.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/repondre-aux-questions-sur-sa-vie-privee.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/repondre-aux-questions-sur-sa-vie-privee.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/repondre-aux-conseils-qu-on-n-a-pas-demandes.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/repondre-aux-conseils-qu-on-n-a-pas-demandes.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/regler-un-probleme-avec-un-voisin.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/regler-un-probleme-avec-un-voisin.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/avec-le-proprietaire-d-un-chien.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/avec-le-proprietaire-d-un-chien.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/quand-quelqu-un-passe-devant-vous-dans-une-file.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/quand-quelqu-un-passe-devant-vous-dans-une-file.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/garder-son-calme-face-a-quelqu-un-d-agressif.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/garder-son-calme-face-a-quelqu-un-d-agressif.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/reagir-a-une-rumeur-ou-a-un-mensonge-a-votre-sujet.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/reagir-a-une-rumeur-ou-a-un-mensonge-a-votre-sujet.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/apaiser-une-dispute-avec-un-proche-et-se-reconcilier.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/apaiser-une-dispute-avec-un-proche-et-se-reconcilier.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-conseil-a-un-vendeur-et-repartir-sans-acheter.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-conseil-a-un-vendeur-et-repartir-sans-acheter.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/faire-une-reclamation-en-magasin.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/faire-une-reclamation-en-magasin.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/une-erreur-de-caisse-ou-de-monnaie-rendue.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/une-erreur-de-caisse-ou-de-monnaie-rendue.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/au-restaurant-reserver-commander-signaler-un-probleme.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/au-restaurant-reserver-commander-signaler-un-probleme.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/negocier-un-prix.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/negocier-un-prix.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/chez-le-coiffeur-dire-ce-qu-on-veut-et-ce-qui-ne-va-pas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/chez-le-coiffeur-dire-ce-qu-on-veut-et-ce-qui-ne-va-pas.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/avec-un-artisan-ou-un-reparateur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/avec-un-artisan-ou-un-reparateur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/un-colis-perdu-ou-une-livraison-en-retard.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/un-colis-perdu-ou-une-livraison-en-retard.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/a-un-guichet-de-l-administration.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/a-un-guichet-de-l-administration.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/a-la-banque-ou-chez-l-assureur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/a-la-banque-ou-chez-l-assureur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/chez-le-medecin-se-faire-comprendre.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/chez-le-medecin-se-faire-comprendre.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/a-la-pharmacie-demander-et-bien-comprendre.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/a-la-pharmacie-demander-et-bien-comprendre.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/appeler-les-secours-dire-ou-quoi-qui.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/appeler-les-secours-dire-ou-quoi-qui.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/visiter-un-logement-et-poser-les-bonnes-questions.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/visiter-un-logement-et-poser-les-bonnes-questions.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/se-presenter-a-ses-nouveaux-voisins.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/se-presenter-a-ses-nouveaux-voisins.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/avec-son-proprietaire.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/avec-son-proprietaire.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/en-colocation-fixer-les-regles-et-regler-un-desaccord.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/en-colocation-fixer-les-regles-et-regler-un-desaccord.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/l-etat-des-lieux-a-l-entree-et-a-la-sortie-d-un-logement.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/l-etat-des-lieux-a-l-entree-et-a-la-sortie-d-un-logement.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/votre-place-reservee-est-occupee.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/votre-place-reservee-est-occupee.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/en-taxi-ou-en-vtc.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/en-taxi-ou-en-vtc.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/lors-d-un-controle-police-douane-controleur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/lors-d-un-controle-police-douane-controleur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/apres-un-petit-accrochage-en-voiture.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/apres-un-petit-accrochage-en-voiture.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/a-l-aeroport-retard-annulation-bagage-perdu.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/a-l-aeroport-retard-annulation-bagage-perdu.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/a-l-hotel-arriver-demander-se-plaindre.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/a-l-hotel-arriver-demander-se-plaindre.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/passer-un-appel-pour-prendre-rendez-vous.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/passer-un-appel-pour-prendre-rendez-vous.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/avec-un-service-client-au-telephone.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/avec-un-service-client-au-telephone.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/laisser-un-message-sur-un-repondeur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/laisser-un-message-sur-un-repondeur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/refuser-un-demarchage-commercial.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/refuser-un-demarchage-commercial.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dans-un-groupe-de-messages-famille-parents-d-eleves-amis.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dans-un-groupe-de-messages-famille-parents-d-eleves-amis.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/engager-la-conversation-avec-un-inconnu.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/engager-la-conversation-avec-un-inconnu.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/arriver-seul-a-une-soiree-ou-l-on-connait-peu-de-monde.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/arriver-seul-a-une-soiree-ou-l-on-connait-peu-de-monde.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/se-presenter-en-quelques-phrases.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/se-presenter-en-quelques-phrases.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/mettre-fin-poliment-a-une-conversation.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/mettre-fin-poliment-a-une-conversation.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/quand-on-a-oublie-le-prenom-de-quelqu-un.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/quand-on-a-oublie-le-prenom-de-quelqu-un.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/inviter-quelqu-un.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/inviter-quelqu-un.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/recevoir-des-invites-chez-soi.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/recevoir-des-invites-chez-soi.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/reprendre-contact-apres-longtemps.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/reprendre-contact-apres-longtemps.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/un-premier-rendez-vous-amoureux.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/un-premier-rendez-vous-amoureux.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/repousser-une-avance-insistante.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/repousser-une-avance-insistante.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/rencontrer-la-famille-de-son-conjoint.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/rencontrer-la-famille-de-son-conjoint.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annoncer-une-bonne-nouvelle-a-sa-famille.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annoncer-une-bonne-nouvelle-a-sa-famille.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-a-son-conjoint-ce-qui-ne-va-pas-sans-dispute.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-a-son-conjoint-ce-qui-ne-va-pas-sans-dispute.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/partager-une-depense-entre-freres-et-soeurs.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/partager-une-depense-entre-freres-et-soeurs.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/parler-a-un-parent-age-d-une-decision-difficile.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/parler-a-un-parent-age-d-une-decision-difficile.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-non-a-son-enfant-et-tenir-bon.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-non-a-son-enfant-et-tenir-bon.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/parler-avec-un-adolescent-qui-repond-par-oui-ou-par-non.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/parler-avec-un-adolescent-qui-repond-par-oui-ou-par-non.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/donner-des-consignes-a-une-baby-sitter-ou-a-une-nounou.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/donner-des-consignes-a-une-baby-sitter-ou-a-une-nounou.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/parler-aux-parents-d-un-enfant-qui-a-frappe-le-votre.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/parler-aux-parents-d-un-enfant-qui-a-frappe-le-votre.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/inscrire-son-enfant-a-une-activite-et-poser-les-bonnes-questions.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/inscrire-son-enfant-a-une-activite-et-poser-les-bonnes-questions.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/parler-a-l-enseignant-de-son-enfant.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/parler-a-l-enseignant-de-son-enfant.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-une-explication-sur-une-note-a-un-professeur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-une-explication-sur-une-note-a-un-professeur.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dans-un-travail-de-groupe-repartir-les-taches-relancer-un-camarade.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dans-un-travail-de-groupe-repartir-les-taches-relancer-un-camarade.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/appeler-une-entreprise-apres-avoir-envoye-sa-candidature.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/appeler-une-entreprise-apres-avoir-envoye-sa-candidature.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/le-premier-jour-dans-un-nouveau-travail.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/le-premier-jour-dans-un-nouveau-travail.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/la-petite-conversation-entre-collegues-a-la-pause.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/la-petite-conversation-entre-collegues-a-la-pause.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-quelque-chose-a-son-responsable.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-quelque-chose-a-son-responsable.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/refuser-une-tache-de-plus-au-travail.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/refuser-une-tache-de-plus-au-travail.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annoncer-un-retard-ou-une-erreur-dans-son-travail.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annoncer-un-retard-ou-une-erreur-dans-son-travail.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/desamorcer-une-tension-avec-un-collegue.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/desamorcer-une-tension-avec-un-collegue.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/quand-un-collegue-s-attribue-votre-travail.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/quand-un-collegue-s-attribue-votre-travail.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/demander-a-un-collegue-de-vous-remplacer-ou-d-echanger-un-horaire.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/demander-a-un-collegue-de-vous-remplacer-ou-d-echanger-un-horaire.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/reprendre-le-travail-apres-une-longue-absence.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/reprendre-le-travail-apres-une-longue-absence.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/l-entretien-annuel-parler-de-ses-resultats-et-de-ses-souhaits.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/l-entretien-annuel-parler-de-ses-resultats-et-de-ses-souhaits.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annoncer-sa-demission-a-son-responsable.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annoncer-sa-demission-a-son-responsable.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annoncer-une-mauvaise-nouvelle.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annoncer-une-mauvaise-nouvelle.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/presenter-ses-condoleances-et-reconforter-quelqu-un.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/presenter-ses-condoleances-et-reconforter-quelqu-un.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/parler-a-un-ami-qui-traverse-une-maladie.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/parler-a-un-ami-qui-traverse-une-maladie.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/soutenir-un-proche-qui-a-perdu-son-travail.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/soutenir-un-proche-qui-a-perdu-son-travail.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-a-un-proche-qu-on-ne-va-pas-bien.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-a-un-proche-qu-on-ne-va-pas-bien.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/dire-a-quelqu-un-qu-on-tient-a-lui.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/dire-a-quelqu-un-qu-on-tient-a-lui.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/mettre-fin-a-une-relation-amoureuse-avec-respect.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/mettre-fin-a-une-relation-amoureuse-avec-respect.html"/>
+  </url>
+  <url>
+    <loc>https://pasapasfrench.com/fr/prendre-la-parole/annoncer-qu-on-arrete-une-activite-une-colocation-un-engagement.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pasapasfrench.com/fr/prendre-la-parole/annoncer-qu-on-arrete-une-activite-une-colocation-un-engagement.html"/>
+  </url>
+  <!-- quotidien:fin -->
 </urlset>
