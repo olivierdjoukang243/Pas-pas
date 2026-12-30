@@ -6,6 +6,7 @@
 // le montant exact s'affiche au paiement. Sans JavaScript, la page garde ses prix écrits ($ et FCFA).
 (function () {
   "use strict";
+  const ICI = document.currentScript && document.currentScript.src;
   const FR = (document.documentElement.lang || "").slice(0, 2) === "fr";
   const tr = (en, fr) => (FR ? fr : en);
   const store = {
@@ -150,6 +151,15 @@
   selecteur();
   rendre();
   taux().then(rendre);
+  // the products on sale right now (js/promo.js, next to this script): old price struck through, new price, countdown
+  if (ICI) {
+    const s = document.createElement("script");
+    s.src = ICI.replace(/devise\.js(\?.*)?$/, "promo.js$1");
+    s.onload = () => window.PAP_PROMO && window.PAP_PROMO.ready.then((items) => {
+      if (Object.keys(items).length) { window.PAP_PROMO.applyStatic(); rendre(); }
+    });
+    document.head.appendChild(s);
+  }
   if (!choixPays) pays().then((c) => {
     if (!c) return;
     st.code = c;
