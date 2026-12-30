@@ -550,12 +550,17 @@ function renderLevelPanel() {
       <button class="btn btn-ghost mini" data-level="C2">See C2</button></div>`;
   } else {
     const g = bundleOf(l.code), gs = g && bundleSaving(g);
+    // the level's group, at the top of the tab: what it saves, the price struck through, one click to see it
+    const codes = g ? g.includes.map((id) => id.slice(0, 2).toUpperCase()).join(", ").replace(/, ([^,]*)$/, " and $1") : "";
+    const saves = gs && gs.usd > 0;
     const groupNote = g ? `<button type="button" class="lp-group" data-group="${g.id}" style="--h:${g.hue}">
+      <span class="lp-group-badge">Best value</span>
       <span class="group-letter">${g.group}</span>
-      <span><b>Going further than ${l.code}?</b> Group ${g.group} holds ${g.includes.map((id) => id.slice(0, 2).toUpperCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} in one order for ${price(g)}${gs && gs.usd > 0 ? `, ${amount(gs.usd, gs.xaf)} less than level by level` : ""}.</span>
-      <span class="lp-book-go">See group ${g.group} &rarr;</span>
+      <span class="lp-group-text"><b>${saves ? `Save ${amount(gs.usd, gs.xaf)}: get ${codes} together` : `Get ${codes} together`}</b>
+        <span>Group ${g.group} · ${g.includes.length} full levels in one order · ${saves ? `<s>${amount(g.usd + gs.usd, g.xaf + gs.xaf)}</s> ` : ""}<strong>${price(g)}</strong></span></span>
+      <span class="lp-group-cta">See group ${g.group} &rarr;</span>
     </button>` : "";
-    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + groupNote + bookNote;
+    $("#levelPanel").innerHTML = head + groupNote + `<ol class="prods">${products.map(productRow).join("")}</ol>` + bookNote;
   }
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === l.code));
 }
@@ -649,6 +654,53 @@ function renderGroups() {
         <div class="group-buy"><span class="price">${priceTag(b)}</span>${s && s.usd > 0 ? `<span class="group-save">save ${amount(s.usd, s.xaf)}</span>` : ""}</div>
         ${!buyable(b) ? `<span class="tag soon">${waitTag(b)}</span>` : `<button class="btn btn-primary" data-buy="${b.id}">Buy group ${b.group}</button>`}
       </article>`;
+    }).join("")}</div>`;
+}
+
+// ====== Doors on the home page: one card per section of the site, for visitors who miss the menu ======
+const DOOR_ICONS = {
+  courses: '<path d="M12 3 2 8l10 5 10-5-10-5Zm-7.5 8.3L2 12.5l10 5 10-5-2.5-1.2L12 15l-7.5-3.7Zm0 4.5L2 17l10 5 10-5-2.5-1.2L12 19.5l-7.5-3.7Z"/>',
+  textbooks: '<path d="M6 2h11a2 2 0 0 1 2 2v14H7a1 1 0 0 0 0 2h12v2H7a3 3 0 0 1-3-3V4a2 2 0 0 1 2-2Zm2 4v2h8V6H8Zm0 4v2h6v-2H8Z"/>',
+  exams: '<path d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1Zm1 2v2h4V4h-4Zm5.3 6.3-4.3 4.3-2.3-2.3-1.4 1.4 3.7 3.7 5.7-5.7-1.4-1.4Z"/>',
+  books: '<path d="M2 4h6a4 4 0 0 1 4 3 4 4 0 0 1 4-3h6v15h-6a3 3 0 0 0-3 2h-2a3 3 0 0 0-3-2H2V4Zm2 2v11h4a5 5 0 0 1 3 1V8a2 2 0 0 0-2-2H4Zm16 0h-5a2 2 0 0 0-2 2v10a5 5 0 0 1 3-1h4V6Z"/>',
+  speaking: '<path d="M12 2a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h3v2H8v-2h3v-3.1A7 7 0 0 1 5 11Z"/>',
+  live: '<path d="M4 5h11a2 2 0 0 1 2 2v2.5l5-3v11l-5-3V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
+  test: '<path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/>',
+  teacher: '<path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 12c5 0 9 2.5 9 6v2H3v-2c0-3.5 4-6 9-6Z"/>',
+};
+// from: the products whose lowest price the door shows; href or attr: where it leads
+const DOORS = FR ? [
+  { k: "exams", hue: 168, href: "#exams", t: "Examens", d: "DELF, DALF, TCF et TEF : des sujets d'entraînement au format officiel actuel, chronométrés comme le jour J.", free: "Une épreuve gratuite", from: (p) => p.kind === "exam" },
+  { k: "books", hue: 32, href: "livres/index.html", t: "Livres", d: "Des histoires entièrement en français, de A0 à B2. La première histoire de chaque livre est offerte.", free: "Histoire 1 offerte", from: (p) => p.kind === "book" && p.lang === "fr" },
+  { k: "live", hue: 38, href: "#live", t: "Cours en direct", d: "En tête-à-tête avec Olivier, en vidéo : préparer l'oral et l'écrit, ou progresser à votre rythme.", from: (p) => p.kind === "live" },
+  { k: "speaking", hue: 350, href: "prendre-la-parole/", t: "Prendre la parole", d: "Leçons, discours modèles et outils gratuits, puis des guides et une formation complète pour parler en public.", free: "Leçons gratuites", from: (p) => p.kind === "guide" || p.kind === "review" },
+  { k: "test", hue: 228, attr: "data-test", t: "Test de niveau", d: "Grammaire, puis écoute et lecture jusqu'au C2 : votre niveau en quelques minutes, sans compte.", free: "Gratuit" },
+  { k: "teacher", hue: 272, href: "#author", t: "Votre professeur", d: "Qui est Olivier, depuis quand il enseigne et comment il prépare ses élèves aux examens." },
+] : [
+  { k: "courses", hue: 210, href: "#levels", t: "Self-Study Courses", d: "From your first word to C2: step-by-step modules, grammar in plain English and audio in every module.", free: "Module 1 free", from: (p) => p.kind === "part" },
+  { k: "textbooks", hue: 248, href: "#textbooks", t: "Textbooks", d: "Every course from A0 to C2 as a printable book: PDF + MP3, with an answer key that explains every answer.", from: (p) => p.kind === "manual" },
+  { k: "exams", hue: 168, href: "#exams", t: "Exams", d: "DELF, DALF, TCF and TEF practice tests in the current official format, timed like the real exam.", free: "Free listening paper", from: (p) => p.kind === "exam" },
+  { k: "books", hue: 32, href: "books/index.html", t: "Storybooks", d: "Stories to read in French, from A0 to B2. The first story of every book is free.", free: "Story 1 free", from: (p) => p.kind === "book" && p.lang !== "fr" },
+  { k: "speaking", hue: 350, href: "public-speaking/", t: "Public speaking", d: "Guides and a complete course to speak in French at work, in your studies and at life's big moments.", from: (p) => p.kind === "guide" || p.kind === "review" },
+  { k: "live", hue: 38, href: "#live", t: "Live lessons", d: "One-to-one with Olivier, on video: for an exam, an interview, or steady progress at your pace.", from: (p) => p.kind === "live" },
+];
+function renderDoors() {
+  const box = $("#doors");
+  if (!box) return;
+  box.innerHTML = `<div class="block-head"><div><p class="eyebrow">${t("Everything on Pas à Pas", "Tout Pas à Pas")}</p>
+      <h2 class="section-title">${t("Where would you like to start?", "Par où voulez-vous commencer ?")}</h2>
+      <p class="sub">${t("Six ways to learn French. Each card opens its section of the site.", "Chaque carte ouvre sa rubrique du site.")}</p></div></div>
+    <div class="doors">${DOORS.map((d) => {
+      const list = d.from ? PRODUCTS.filter((p) => d.from(p) && p.usd > 0) : [];
+      const low = list.length ? list.reduce((a, b) => (b.usd < a.usd ? b : a)) : null;
+      const go = d.attr ? `button type="button" ${d.attr}` : `a href="${d.href}"`;
+      return `<${go} class="door" style="--h:${d.hue}">
+        <span class="door-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${DOOR_ICONS[d.k]}</svg></span>
+        ${d.free ? `<span class="door-free">${d.free}</span>` : ""}
+        <b class="door-title">${d.t}</b>
+        <span class="door-text">${d.d}</span>
+        <span class="door-foot">${low ? `<span>${t("From", "À partir de")} <strong>${price(low)}</strong></span>` : "<span></span>"}<span class="door-go">${t("Open", "Ouvrir")} &rarr;</span></span>
+      </${d.attr ? "button" : "a"}>`;
     }).join("")}</div>`;
 }
 
@@ -825,7 +877,7 @@ function renderSavings() {
     if (s) el.textContent = amount(s.usd, s.xaf);
   });
 }
-function renderPrices() { renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderHomeExams(); renderLive(); renderParole(); renderReassure(); renderSavings(); renderPayCurrency(); }
+function renderPrices() { renderDoors(); renderLevelPanel(); renderTextbooks(); renderMethod(); renderCompare(); renderExams(); renderHomeExams(); renderLive(); renderParole(); renderReassure(); renderSavings(); renderPayCurrency(); }
 
 // ====== Dialogs ======
 const modal = $("#modal");
