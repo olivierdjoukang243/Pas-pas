@@ -612,13 +612,12 @@ function renderTextbooks() {
       </div>
     </article>`;
   }).join("");
-  // the launch strip on the home page ends by itself (Olivier, 20/12/2026: « faire les meilleurs
-  // choix »); the Textbooks menu and the note in the A0 and A1 tabs stay
+  // the launch strip on the home page ends by itself; the Textbooks menu and the note in the level tabs stay
   if (Date.now() >= Date.parse(TB_STRIP_END)) { document.querySelectorAll(".tb-strip").forEach((el) => { el.innerHTML = ""; }); return; }
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
-      <span class="tb-strip-covers">${books.filter((p) => !p.books).map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books.filter((p) => !p.books)[0])}.</span>
+      <span class="tb-strip-covers">${books.filter((p) => !p.books && p.cover).slice(0, 3).map((p) => coverHTML(p, "cover-mini")).join("")}</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> every level from A0 to C2 also as printable books to work through alone, with audio and an explained answer key. From ${price(books.filter((p) => !p.books)[0])}.</span>
       <span class="tb-strip-go">See the textbooks &rarr;</span>
     </a>`;
   });
