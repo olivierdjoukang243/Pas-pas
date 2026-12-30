@@ -1403,7 +1403,7 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
 .tb-buy { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: auto; padding-top: .8em; border-top: 1px solid var(--ligne); }
 .tb-buy .price { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
 .tb-half { margin: .2em 0 0; font-size: .82rem; color: var(--vert); }
-/* Manuels par niveau (Olivier, 30/12/2026) : un onglet par niveau qui a des manuels, le niveau entier en tête */
+/* Textbooks by level: one tab per level, the whole level first */
 .tb-tabs, .tb-tabs[role] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); justify-content: center; margin: 1.6rem 0 1.2rem; }
 .tb-tabs:empty { display: none; }
 .tb-card { position: relative; }

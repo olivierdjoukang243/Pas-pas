@@ -552,8 +552,7 @@ function halfPriceNote(p) {
   return `Already have the course? Half price (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): order with the email address of your course order.`;
 }
 const TB_STRIP_END = "2027-02-01T00:00:00";   // last day shown: 31 January 2027 (visitor's time)
-// Textbooks by level (Olivier, 30/12/2026: « dans le site les publier par niveau »): one tab per level that has
-// textbooks, the whole level (books: 2) first, then its books in order.
+// Textbooks by level: one tab per level that has textbooks, the whole level (books: 2) first, then its books in order.
 const tbLevels = () => [...new Set(PRODUCTS.filter((p) => p.kind === "manual").map(manualLevel))]
   .sort((a, b) => LEVELS.findIndex((l) => l.code === a) - LEVELS.findIndex((l) => l.code === b));
 function tbVolume(p) {
