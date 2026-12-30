@@ -459,7 +459,7 @@ const manualLevel = (p) => p.vol.split("-")[0];
 // the level tab that holds a product (a textbook's level field is "Textbook · A1")
 const tabLevel = (p) => p.kind === "manual" ? manualLevel(p) : p.level;
 function coverHTML(p, cls = "") {
-  if (p.kind === "manual" && p.cover) return `<div class="cover cover-book${cls ? " " + cls : ""}" aria-hidden="true"><img src="${FR ? "../" : ""}${p.cover}" alt="" loading="lazy" width="600" height="849"></div>`;
+  if (p.kind === "manual" && p.cover) return `<div class="cover cover-book${p.books ? " cover-lot" : ""}${cls ? " " + cls : ""}" aria-hidden="true"><img src="${FR ? "../" : ""}${p.cover}" alt="" loading="lazy" width="600" height="849"></div>`;
   const id = p.kind === "live" ? "live" : p.kind === "manual" ? p.owners[0] : p.id, img = COVERS.has(id);
   const l = levelOf(p.kind === "manual" ? manualLevel(p) : p.level);
   const hue = l ? l.hue : COVER_HUE[p.level] ?? 227;
@@ -467,7 +467,7 @@ function coverHTML(p, cls = "") {
   const small = p.kind === "exam" ? rest.join(" ") : p.kind === "part" ? t(`Part ${p.part}`, `Partie ${p.part}`)
     : p.kind === "level" ? t("Full level", "Niveau entier") : p.kind === "method" ? t("Complete method", "Méthode complète")
     : p.kind === "live" ? t("With Olivier", "Avec Olivier")
-    : p.kind === "manual" ? t("Textbook", "Manuel") + (p.vol.includes("-P") ? " " + p.vol.slice(-1) : "") : "";
+    : p.kind === "manual" ? (p.books ? t("Textbooks 1 + 2", "Manuels 1 + 2") : t("Textbook", "Manuel") + (p.vol.includes("-P") ? " " + p.vol.slice(-1) : "")) : "";
   return `<div class="cover${img ? " has-img" : ""}${cls ? " " + cls : ""}" style="--h:${hue}" aria-hidden="true">${img ? `<img src="${FR ? "../" : ""}img/covers/${id}.webp" alt="" loading="lazy" width="1200" height="800">` : ""}<b>${big}</b>${small ? `<span>${small}</span>` : ""}</div>`;
 }
 
@@ -484,8 +484,8 @@ function modulesOf(p) {
   if (MODULES[p.id]) return [{ offset: p.part === 2 ? 8 : 0, data: MODULES[p.id] }];
   // a textbook holds the modules of its course, numbered 1 to 8 as the book prints them
   if (p.kind === "manual" && MODULES[p.owners[0]]) return [{ offset: 0, data: MODULES[p.owners[0]] }];
-  if (p.kind === "level") {
-    const base = p.id.replace("-complete", "");
+  if (p.kind === "level" || (p.kind === "manual" && p.books)) {
+    const base = p.kind === "manual" ? manualLevel(p).toLowerCase() : p.id.replace("-complete", "");
     const parts = [1, 2].map((n) => MODULES[`${base}-part${n}`]);
     if (parts.every(Boolean)) return parts.map((data, i) => ({ offset: i * 8, data }));
   }
@@ -527,7 +527,7 @@ function renderLevelPanel() {
   // someone who wanted the course); the level's textbooks get a note that leads to their menu
   const products = PRODUCTS.filter((p) => p.level === l.code && p.kind !== "manual")
     .sort((a, b) => (b.kind === "level") - (a.kind === "level") || (a.part || 0) - (b.part || 0));
-  const books = PRODUCTS.filter((p) => p.kind === "manual" && manualLevel(p) === l.code);
+  const books = PRODUCTS.filter((p) => p.kind === "manual" && !p.books && manualLevel(p) === l.code);
   const bookNote = books.length ? `<a href="#textbooks" class="lp-book">
       <span class="lp-book-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
       <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " textbooks" : "a textbook"}: a separate product, the course in one printable book (PDF + MP3), without the online lessons. From ${price(books[0])}, half price if you already have the course.</span>
@@ -552,23 +552,46 @@ function halfPriceNote(p) {
   return `Already have the course? Half price (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): order with the email address of your course order.`;
 }
 const TB_STRIP_END = "2027-02-01T00:00:00";   // last day shown: 31 January 2027 (visitor's time)
+// Textbooks by level (Olivier, 30/12/2026: « dans le site les publier par niveau »): one tab per level that has
+// textbooks, the whole level (books: 2) first, then its books in order.
+const tbLevels = () => [...new Set(PRODUCTS.filter((p) => p.kind === "manual").map(manualLevel))]
+  .sort((a, b) => LEVELS.findIndex((l) => l.code === a) - LEVELS.findIndex((l) => l.code === b));
+function tbVolume(p) {
+  return p.books ? "Both books" : p.vol.includes("-P") ? `Book ${p.vol.slice(-1)} of 2` : "Complete level";
+}
+function tbSaving(p) {
+  const singles = PRODUCTS.filter((x) => x.kind === "manual" && !x.books && manualLevel(x) === manualLevel(p));
+  const usd = singles.reduce((n, x) => n + x.usd, 0) - p.usd, xaf = singles.reduce((n, x) => n + x.xaf, 0) - p.xaf;
+  return singles.length > 1 && usd > 0 ? amount(usd, xaf) : "";
+}
 function renderTextbooks() {
   const books = PRODUCTS.filter((p) => p.kind === "manual");
+  const levels = tbLevels();
+  if (!levels.includes(state.tbLevel)) state.tbLevel = levels.includes(state.level) ? state.level : levels[0];
+  const tabs = $("#textbookTabs");
+  if (tabs) tabs.innerHTML = levels.length > 1 ? levels.map((c) => {
+    const l = levelOf(c), n = books.filter((p) => !p.books && manualLevel(p) === c).length;
+    return `<button role="tab" aria-selected="${c === state.tbLevel}" data-tb-level="${c}" style="--h:${l ? l.hue : 227}">
+      <b>${l ? l.name.replace(/ (\d)$/, "\u00a0$1") : c}</b><span>${c} · ${n > 1 ? n + " books" : "1 book"}</span></button>`;
+  }).join("") : "";
+  const shown = books.filter((p) => manualLevel(p) === state.tbLevel)
+    .sort((a, b) => (b.books || 0) - (a.books || 0) || a.vol.localeCompare(b.vol));
   const box = $("#textbooksList");
-  if (box) box.innerHTML = books.map((p) => {
+  if (box) box.innerHTML = shown.map((p) => {
     const l = levelOf(manualLevel(p));
-    const vol = p.vol.includes("-P") ? `Book ${p.vol.slice(-1)} of 2` : "Complete level";
-    return `<article class="tb-card" style="--h:${l ? l.hue : 227}">
+    const save = p.books ? tbSaving(p) : "";
+    return `<article class="tb-card${p.books ? " tb-card-lot" : ""}" style="--h:${l ? l.hue : 227}">
+      ${p.books ? `<span class="tb-best">Best value${save ? ` · save ${save}` : ""}</span>` : ""}
       ${coverHTML(p, "cover-tb")}
       <div class="tb-body">
-        <p class="tb-level"><b>${manualLevel(p)}</b> ${l ? l.name : ""} · ${vol}</p>
+        <p class="tb-level"><b>${manualLevel(p)}</b> ${l ? l.name : ""} · ${tbVolume(p)}</p>
         <h3>${p.name.replace("Pas à Pas French ", "")}</h3>
         <small>${p.contents}</small>
         <p>${p.desc.replace(/ Half price if you already have [^.]*\.$/, "")}</p>
         ${modulesHTML(p).replace(/See all (\d+) modules/, "See the $1 units")}
         <div class="tb-buy">
           <span class="price">${price(p)}</span>
-          ${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">Buy the textbook</button>` : `<span class="tag soon">${waitTag(p)}</span>`}
+          ${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${p.books ? "Buy both textbooks" : "Buy the textbook"}</button>` : `<span class="tag soon">${waitTag(p)}</span>`}
         </div>
         ${p.owners ? `<p class="tb-half">${halfPriceNote(p)}</p>` : ""}
       </div>
@@ -579,8 +602,8 @@ function renderTextbooks() {
   if (Date.now() >= Date.parse(TB_STRIP_END)) { document.querySelectorAll(".tb-strip").forEach((el) => { el.innerHTML = ""; }); return; }
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
-      <span class="tb-strip-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books[0])}.</span>
+      <span class="tb-strip-covers">${books.filter((p) => !p.books).map((p) => coverHTML(p, "cover-mini")).join("")}</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books.filter((p) => !p.books)[0])}.</span>
       <span class="tb-strip-go">See the textbooks &rarr;</span>
     </a>`;
   });
@@ -1512,10 +1535,11 @@ document.addEventListener("submit", (e) => {
 
 // ====== Events ======
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-buy],[data-level],[data-modal-close],[data-test],[data-goto-level],[data-free]");
+  const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-modal-close],[data-test],[data-goto-level],[data-free]");
   if (!el) return;
   const d = el.dataset;
   if (d.buy) openBuy(d.buy);
+  else if (d.tbLevel) { state.tbLevel = d.tbLevel; renderTextbooks(); }
   else if (d.level) { state.level = d.level; store.set("level", d.level); renderLevelTabs(); renderLevelPanel();
     if (d.scroll) $("#" + d.scroll).scrollIntoView({ behavior: "smooth" }); }
   else if ("modalClose" in d) modal.close();
@@ -1567,6 +1591,7 @@ function openNext(id) {
     return bringIntoView($("#exams"));
   }
   if (p.kind === "method") return bringIntoView($("#method") || $("#levels"));
+  if (p.kind === "manual" && $("#textbooks")) { state.tbLevel = manualLevel(p); renderTextbooks(); }
   if (p.kind === "manual" && $("#textbooks")) return bringIntoView($(`#textbooks [data-buy="${p.id}"]`)?.closest("article") || $("#textbooks"));
   state.level = tabLevel(p); store.set("level", state.level); renderLevelTabs(); renderLevelPanel();
   const row = document.querySelector(`#levelPanel [data-buy="${p.id}"]`);
@@ -1600,7 +1625,9 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
 { const n = new URLSearchParams(location.search).get("next"); if (n) setTimeout(() => openNext(n), 300); }
 // Link from an exam page (exams/<id>.html): ?buy=<id> opens that product's purchase window.
 { const b = new URLSearchParams(location.search).get("buy");
-  if (b && byId(b)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
+  if (b && byId(b)) {
+    if (byId(b).kind === "manual") { state.tbLevel = manualLevel(byId(b)); renderTextbooks(); }   // its level's tab behind the window
+    history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
 if (new URLSearchParams(location.search).has("test")) setTimeout(openTest, 300);
 // ?free: the free Module 1 window opens at once (link from the course pages, courses/*.html).
