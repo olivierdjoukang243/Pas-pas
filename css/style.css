@@ -1648,3 +1648,28 @@ body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 
 .tb-lp .tb-lot-cover { box-shadow: none; border-radius: 0; }
 .tb-lp .tb-book-units { margin: 1.2rem 0 .4rem; font-family: var(--serif); color: var(--bleu); }
+
+/* Levels by group (A, B, C): three cards before the methods, and a note in each level tab */
+.groups { margin-bottom: 1.6em; }
+.groups-head { text-align: center; max-width: 62ch; margin: 0 auto 1.2em; }
+.groups-head h2 { font-family: var(--serif); color: var(--bleu); font-size: clamp(1.5rem, 3vw, 2rem); margin: .1em 0 .3em; }
+.groups-head p:not(.eyebrow) { color: var(--gris, #5b6070); margin: 0; }
+.groups-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1em; }
+.group-card { display: flex; flex-direction: column; gap: .5em; padding: 1.3em; border-radius: 18px; background: #fff; border: 1px solid hsl(var(--h) 40% 88%); box-shadow: 0 10px 28px -18px hsl(var(--h) 50% 30% / .45); transition: transform .2s, box-shadow .2s; }
+.group-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -18px hsl(var(--h) 50% 30% / .55); }
+.group-top { display: flex; align-items: center; gap: .7em; }
+.group-letter { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 12px; font: 700 1.5rem var(--serif); color: #fff; background: linear-gradient(140deg, hsl(var(--h) 60% 42%), hsl(calc(var(--h) + 25) 55% 32%)); }
+.group-levels { display: flex; gap: .3em; flex-wrap: wrap; }
+.group-levels b { font-size: .78rem; padding: .15em .55em; border-radius: 999px; color: hsl(var(--h) 55% 30%); background: hsl(var(--h) 60% 94%); }
+.group-card h3 { font-family: var(--serif); color: var(--bleu); font-size: 1.2rem; margin: .2em 0 0; }
+.group-contents { margin: 0; font-weight: 600; font-size: .92rem; color: hsl(var(--h) 45% 32%); }
+.group-desc { margin: 0; font-size: .93rem; color: #4a4f5e; flex: 1; }
+.group-buy { display: flex; align-items: baseline; gap: .7em; flex-wrap: wrap; margin-top: .3em; }
+.group-buy .price { font-size: 1.6rem; }
+.group-save { font-size: .85rem; font-weight: 700; color: #1f7a45; background: #e4f6ec; padding: .2em .6em; border-radius: 999px; }
+.group-card .btn { align-self: flex-start; }
+.lp-group { display: flex; align-items: center; gap: .9em; width: 100%; margin-top: 1em; padding: .9em 1.1em; border-radius: 14px; text-align: left; font: inherit; cursor: pointer; color: inherit; background: hsl(var(--h) 60% 97%); border: 1px dashed hsl(var(--h) 45% 70%); }
+.lp-group:hover { background: hsl(var(--h) 60% 94%); }
+.lp-group .group-letter { width: 2.2rem; height: 2.2rem; font-size: 1.2rem; }
+.lp-group > span:nth-child(2) { flex: 1; }
+@media (max-width: 560px) { .lp-group { flex-wrap: wrap; } }

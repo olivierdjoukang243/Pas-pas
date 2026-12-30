@@ -1,9 +1,9 @@
-// ====== Live lessons: choose a time, pay, booked; then "My courses" ======
+// ====== Live lessons: choose a time, pay, booked; then "My Journey" ======
 // The student picks one of Olivier's free times, read live by the payment server from his Google
 // Calendar (GET /slots: any hour without an event, 06:00–22:00 Douala time, from 3 h to 2 weeks
 // ahead), then pays: the server holds the time during the payment and writes the lesson in a
 // separate "Pas à Pas" calendar. A pack or a plan: its first lesson is chosen here, the others
-// are booked by the student in "My courses" on the server, where the video room also opens.
+// are booked by the student in "My Journey" on the server, where the video room also opens.
 // Olivier's calendar is the only source of his free times: no times are suggested to him.
 //
 // Without a server (PAY_API empty) nothing is booked. Add ?demo to the address to try the
@@ -97,7 +97,7 @@ function openBooking(product, credit = null, start = null) {
   Object.assign(booking, { product: product || booking.product, day: null, credit, slot: null, stage: "time" });
   openModal(`<form class="checkout book" id="bookForm" novalidate></form>`);
   loadFree(LIVE_MINUTES[booking.product]).then(() => {
-    // a time already chosen in "My courses" (?book=…&start=…): selected, if it is still free
+    // a time already chosen in "My Journey" (?book=…&start=…): selected, if it is still free
     if (start && (freeSlots || []).includes(start)) { booking.slot = start; booking.day = localDay(start); }
     if (modal.open && $("#bookForm")) renderBooking();
   });
@@ -138,8 +138,8 @@ function renderBooking() {
     </div>
     ${details}
     <p class="form-error" id="bkError" hidden></p>
-    ${PACK_SIZE[booking.product] ? `<p class="note">${t(`You book the other ${PACK_SIZE[booking.product] - 1} lessons yourself in “My courses”, whenever you like over the next 2 months.${p.plan ? " Next step: choose how the plan renews, automatically or by link. Nothing is taken without your approval." : ""}`,
-      `Vous réservez vous-même les ${PACK_SIZE[booking.product] - 1} autres cours dans « Mes cours », quand vous voulez pendant 2 mois.${p.plan ? " Étape suivante : choisir comment la formule se renouvelle, automatiquement ou par lien. Rien n'est prélevé sans votre accord." : ""}`)}</p>` : ""}
+    ${PACK_SIZE[booking.product] ? `<p class="note">${t(`You book the other ${PACK_SIZE[booking.product] - 1} lessons yourself in “My Journey”, whenever you like over the next 2 months.${p.plan ? " Next step: choose how the plan renews, automatically or by link. Nothing is taken without your approval." : ""}`,
+      `Vous réservez vous-même les ${PACK_SIZE[booking.product] - 1} autres cours dans « Mon parcours », quand vous voulez pendant 2 mois.${p.plan ? " Étape suivante : choisir comment la formule se renouvelle, automatiquement ou par lien. Rien n'est prélevé sans votre accord." : ""}`)}</p>` : ""}
     <button class="btn btn-primary btn-block">${t("Continue to payment", "Continuer vers le paiement")} · ${price(p)}${p.plan ? every : ""}</button>`;
     return;
   }
@@ -245,21 +245,21 @@ function bookedScreen(b) {
 }
 
 // Back from the payment (app.js checkReturn): what the server booked. The lesson, the next
-// bookings and the video room are in "My courses" on the server.
+// bookings and the video room are in "My Journey" on the server.
 function paidBooking(d) {
   const b = d.booking, url = d.account_url ? esc(d.account_url) : `${PAY_API}/account?lang=${LANG}`;
-  const open = `<a class="btn btn-primary" href="${url}">${t("Open My courses", "Ouvrir Mes cours")}</a>`;
+  const open = `<a class="btn btn-primary" href="${url}">${t("Open My Journey", "Ouvrir Mon parcours")}</a>`;
   if (b.renewed) return openModal(`<div class="checkout"><h2>${t("Your plan is renewed", "Votre formule est renouvelée")}</h2>
-    <p>${t(`Thank you! Your new lessons are ready to book in “My courses”. We've also sent the details to ${esc(d.email)}.`, `Merci ! Vos nouveaux cours sont à réserver dans « Mes cours ». Le détail vous a aussi été envoyé à ${esc(d.email)}.`)}</p>${open}</div>`);
+    <p>${t(`Thank you! Your new lessons are ready to book in “My Journey”. We've also sent the details to ${esc(d.email)}.`, `Merci ! Vos nouveaux cours sont à réserver dans « Mon parcours ». Le détail vous a aussi été envoyé à ${esc(d.email)}.`)}</p>${open}</div>`);
   if (!b.booked) return openModal(`<div class="checkout"><h2>${t("Choose a new time", "Choisissez une autre heure")}</h2>
-    <p>${t(`Your payment went through, but the time you chose was taken while you were paying. Pick another one in “My courses”. If none suits you, reply to the email we've sent to ${esc(d.email)} and you'll be refunded.`,
-      `Votre paiement est passé, mais l'heure choisie a été prise pendant le paiement. Choisissez-en une autre dans « Mes cours ». Si aucune ne vous convient, répondez à l'e-mail envoyé à ${esc(d.email)} : vous serez remboursé.`)}</p>${open}</div>`);
+    <p>${t(`Your payment went through, but the time you chose was taken while you were paying. Pick another one in “My Journey”. If none suits you, reply to the email we've sent to ${esc(d.email)} and you'll be refunded.`,
+      `Votre paiement est passé, mais l'heure choisie a été prise pendant le paiement. Choisissez-en une autre dans « Mon parcours ». Si aucune ne vous convient, répondez à l'e-mail envoyé à ${esc(d.email)} : vous serez remboursé.`)}</p>${open}</div>`);
   const more = b.lessons - 1;
   openModal(`<div class="checkout"><p class="eyebrow">${t("Booked", "Réservé")}</p><h2>${t("Your live lesson is booked", "Votre cours en direct est réservé")}</h2>
     <p><strong>${localDay(b.start)}, ${localTime(b.start)}</strong> ${t("your time", "à votre heure")} · ${b.minutes} minutes.</p>
-    <p>${t(`When it's time, open “My courses” and press <strong>Join</strong>: the room opens ${LIVE_CONFIG.joinEarly} minutes before the start. We've emailed the details to ${esc(d.email)}.`,
-      `À l'heure du cours, ouvrez « Mes cours » et cliquez sur <strong>Rejoindre</strong> : la salle ouvre ${LIVE_CONFIG.joinEarly} minutes avant le début. Le détail vous a été envoyé à ${esc(d.email)}.`)}</p>
-    ${more > 0 ? `<p class="note">${t(`Book your other ${more} lesson${more === 1 ? "" : "s"} yourself in “My courses”, whenever you like until ${localDay(b.until)}.`, `Réservez vous-même vos ${more} autres cours dans « Mes cours », quand vous voulez jusqu'au ${localDay(b.until)}.`)}</p>` : ""}
+    <p>${t(`When it's time, open “My Journey” and press <strong>Join</strong>: the room opens ${LIVE_CONFIG.joinEarly} minutes before the start. We've emailed the details to ${esc(d.email)}.`,
+      `À l'heure du cours, ouvrez « Mon parcours » et cliquez sur <strong>Rejoindre</strong> : la salle ouvre ${LIVE_CONFIG.joinEarly} minutes avant le début. Le détail vous a été envoyé à ${esc(d.email)}.`)}</p>
+    ${more > 0 ? `<p class="note">${t(`Book your other ${more} lesson${more === 1 ? "" : "s"} yourself in “My Journey”, whenever you like until ${localDay(b.until)}.`, `Réservez vous-même vos ${more} autres cours dans « Mon parcours », quand vous voulez jusqu'au ${localDay(b.until)}.`)}</p>` : ""}
     ${open} ${planOffer({ product: d.booking.product }) ? `<button class="btn btn-ghost" data-modal-close data-goto-plans>${t("See the plans", "Voir les formules")}</button>` : ""}</div>`);
 }
 
@@ -314,7 +314,7 @@ function tick() {
   roomTick(now);
 }
 
-// ---- the video room (demo; real lessons: "My courses" on the server) ------
+// ---- the video room (demo; real lessons: "My Journey" on the server) ------
 let room = null;
 
 function openRoom(id) {
@@ -337,7 +337,7 @@ function openRoom(id) {
 
 async function startVideo(b) {
   const box = $("#roomVideo");
-  // Demo: no call, only the camera and microphone check. Real lessons open in "My courses".
+  // Demo: no call, only the camera and microphone check. Real lessons open in "My Journey".
   box.innerHTML = `<video id="selfView" autoplay muted playsinline></video>
     <p class="room-msg">${t("Demo: in a real lesson, your call with Olivier connects here. Use the preview to check that your camera and microphone are working.", "Démo : pendant un vrai cours, l'appel avec Olivier s'ouvre ici. Vérifiez dans l'aperçu que votre caméra et votre micro fonctionnent.")}</p>`;
   try {
@@ -426,7 +426,7 @@ modal.addEventListener("close", () => { if (room) leaveRoom(); });
 renderMySessions();
 setInterval(tick, 1000);
 checkReturn();
-// From "My courses" on the server: ?book=live-60&start=<ms> opens the booking with that time.
+// From "My Journey" on the server: ?book=live-60&start=<ms> opens the booking with that time.
 // From the live lessons page (live-lessons/, fr/cours-en-direct/): ?book=<lesson>, or ?book alone to choose.
 {
   const q = new URLSearchParams(location.search), id = q.get("book");

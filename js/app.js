@@ -415,6 +415,15 @@ function amount(usd, xaf, currency = state.currency) {
   return "≈ " + fmtMoney(usd * CURRENCIES[currency].perUSD, currency);
 }
 const price = (p) => amount(p.usd, p.xaf);
+// A product on sale (js/promo.js, prices from the shop server): old price struck through, new price, discount, countdown.
+const priceTag = (p) => p.promo && window.PAP_PROMO
+  ? `<s class="promo-was">${amount(p.was_usd, p.was_xaf)}</s><span class="promo-now">${price(p)}</span><span class="promo-pct">−${p.promo.pct}%</span>${window.PAP_PROMO.countdown(p.promo.end)}`
+  : price(p);
+// Half price for owners of the course, from the catalogue price as the server does; none when the sale price is lower.
+function halfOf(p) {
+  const usd = Math.ceil((p.was_usd ?? p.usd) / 2), xaf = Math.ceil((p.was_xaf ?? p.xaf) / 200) * 100;
+  return p.promo && p.xaf <= xaf ? null : { usd, xaf };
+}
 // Short product name for notes: "A1 Part 1", "A0".
 const shortName = (x) => (x.kind === "part" ? `${x.level} Part ${x.part}` : x.level);
 
@@ -513,7 +522,7 @@ function productRow(p) {
       ${modulesHTML(p)}
     </div>
     <div class="prod-buy">
-      <span class="price">${price(p)}</span>
+      <span class="price">${priceTag(p)}</span>
       ${!buyable(p) ? `<span class="tag soon">${waitTag(p)}</span>` : `<button class="btn ${p.kind === "level" ? "btn-primary" : "btn-ghost"} mini" data-buy="${p.id}">${buyLabel(p)}</button>`}
       ${isPre(p) ? `<span class="pre-note">${readyParts(p).length ? `${readyParts(p).map((x) => shortName(x)).join(", ")} can already be bought on its own. This pre-order sends the whole level as soon as the last part is illustrated, and you can cancel for a full refund until then.` : `Illustrations are in progress. ${PRE_NOTE}`}</span>` : ""}
     </div>
@@ -540,7 +549,13 @@ function renderLevelPanel() {
     $("#levelPanel").innerHTML = head + `<div class="lp-empty"><p>${l.code} isn't on sale yet. Levels from Introduction to Advanced 2 are available now.</p>
       <button class="btn btn-ghost mini" data-level="C2">See C2</button></div>`;
   } else {
-    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + bookNote;
+    const g = bundleOf(l.code), gs = g && bundleSaving(g);
+    const groupNote = g ? `<button type="button" class="lp-group" data-group="${g.id}" style="--h:${g.hue}">
+      <span class="group-letter">${g.group}</span>
+      <span><b>Going further than ${l.code}?</b> Group ${g.group} holds ${g.includes.map((id) => id.slice(0, 2).toUpperCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} in one order for ${price(g)}${gs && gs.usd > 0 ? `, ${amount(gs.usd, gs.xaf)} less than level by level` : ""}.</span>
+      <span class="lp-book-go">See group ${g.group} &rarr;</span>
+    </button>` : "";
+    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + groupNote + bookNote;
   }
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === l.code));
 }
@@ -549,7 +564,8 @@ function renderLevelPanel() {
 // Their own menu entry and view, with the real covers; a strip on the home page and above the
 // level tabs leads there. Everything comes from MANUALS in js/products.js.
 function halfPriceNote(p) {
-  return `Already have the course? Half price (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): order with the email address of your course order.`;
+  const h = halfOf(p);
+  return h ? `Already have the course? Half price (${amount(h.usd, h.xaf)}): order with the email address of your course order.` : "";
 }
 const TB_STRIP_END = "2027-02-01T00:00:00";   // last day shown: 31 January 2027 (visitor's time)
 // Textbooks by level: one tab per level that has textbooks, the whole level (books: 2) first, then its books in order.
@@ -589,26 +605,55 @@ function renderTextbooks() {
         <p>${p.desc.replace(/ Half price if you already have [^.]*\.$/, "")}</p>
         ${modulesHTML(p).replace(/See all (\d+) modules/, "See the $1 units")}
         <div class="tb-buy">
-          <span class="price">${price(p)}</span>
+          <span class="price">${priceTag(p)}</span>
           ${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${p.books ? "Buy both textbooks" : "Buy the textbook"}</button>` : `<span class="tag soon">${waitTag(p)}</span>`}
         </div>
         ${p.owners ? `<p class="tb-half">${halfPriceNote(p)}</p>` : ""}
       </div>
     </article>`;
   }).join("");
-  // the launch strip on the home page ends by itself (Olivier, 20/12/2026: « faire les meilleurs
-  // choix »); the Textbooks menu and the note in the A0 and A1 tabs stay
+  // the launch strip on the home page ends by itself; the Textbooks menu and the note in the level tabs stay
   if (Date.now() >= Date.parse(TB_STRIP_END)) { document.querySelectorAll(".tb-strip").forEach((el) => { el.innerHTML = ""; }); return; }
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
-      <span class="tb-strip-covers">${books.filter((p) => !p.books).map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books.filter((p) => !p.books)[0])}.</span>
+      <span class="tb-strip-covers">${books.filter((p) => !p.books && p.cover).slice(0, 3).map((p) => coverHTML(p, "cover-mini")).join("")}</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> every level from A0 to C2 also as printable books to work through alone, with audio and an explained answer key. From ${price(books.filter((p) => !p.books)[0])}.</span>
       <span class="tb-strip-go">See the textbooks &rarr;</span>
     </a>`;
   });
 }
 
+// Levels by group (kind bundle): A, B and C, each a few levels in one order. The saving comes
+// from the levels it includes, never typed by hand.
+const bundles = () => PRODUCTS.filter((p) => p.kind === "bundle");
+const bundleOf = (code) => bundles().find((b) => b.includes.some((id) => id.slice(0, 2).toUpperCase() === code));
+function bundleSaving(b) {
+  const levels = b.includes.map(byId);
+  if (!levels.every(Boolean)) return null;
+  return { usd: levels.reduce((s, p) => s + p.usd, 0) - b.usd, xaf: levels.reduce((s, p) => s + p.xaf, 0) - b.xaf };
+}
+function renderGroups() {
+  const box = $("#groupBand");
+  if (!box) return;
+  const list = bundles();
+  if (!list.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="groups-head"><p class="eyebrow">Save by level group</p><h2>Take a whole group of levels</h2>
+      <p>Each group is several levels in one order: every module, recording, progress test and answer key, to keep. Cheaper than level by level.</p></div>
+    <div class="groups-list">${list.map((b) => {
+      const s = bundleSaving(b);
+      return `<article class="group-card" style="--h:${b.hue}">
+        <div class="group-top"><span class="group-letter">${b.group}</span><span class="group-levels">${b.includes.map((id) => `<b>${id.slice(0, 2).toUpperCase()}</b>`).join("")}</span></div>
+        <h3>${b.name.replace(/^Pas à Pas French [ABC] — /, "")}</h3>
+        <p class="group-contents">${b.contents}</p>
+        <p class="group-desc">${b.desc}</p>
+        <div class="group-buy"><span class="price">${priceTag(b)}</span>${s && s.usd > 0 ? `<span class="group-save">save ${amount(s.usd, s.xaf)}</span>` : ""}</div>
+        ${!buyable(b) ? `<span class="tag soon">${waitTag(b)}</span>` : `<button class="btn btn-primary" data-buy="${b.id}">Buy group ${b.group}</button>`}
+      </article>`;
+    }).join("")}</div>`;
+}
+
 function renderMethod() {
+  renderGroups();
   if (!$("#methodBand")) return;
   const m = byId("complete-method");
   const s = methodSaving();
@@ -619,7 +664,7 @@ function renderMethod() {
       <p class="method-meta">${m.contents} · <span>${amount(s.usd, s.xaf)} less than buying the four levels separately</span></p>
     </div>
     <div class="method-buy">
-      <span class="price">${price(m)}</span>
+      <span class="price">${priceTag(m)}</span>
       ${!buyable(m) ? `<span class="tag soon">${SOON.has(m.id) ? "Coming soon" : "In preparation: on sale once every level is illustrated"}</span>` : `<button class="btn btn-light" data-buy="${m.id}">${isPre(m) ? "Pre-order the Foundations Method" : "Buy the Foundations Method"}</button>`}
       <span class="pre-note light">Finished B1? Carry on with <button class="link-btn" data-level="B2" data-scroll="levels">B2</button>, <button class="link-btn" data-level="C1" data-scroll="levels">C1</button> and <button class="link-btn" data-level="C2" data-scroll="levels">C2</button>, sold level by level.</span>
       ${isPre(m) ? `<span class="pre-note light">${readyParts(m).map((x) => shortName(x)).join(", ")} can already be bought level by level. This pre-order sends the whole method as soon as the last level is illustrated, and you can cancel for a full refund until then.</span>` : ""}
@@ -641,7 +686,7 @@ function renderMethodOnline() {
       <p class="method-meta">${o.contents}${s && s.usd > 0 ? ` · <span>${amount(s.usd, s.xaf)} less than buying the seven levels separately</span>` : ""}</p>
     </div>
     <div class="method-buy">
-      <span class="price">${price(o)}</span>
+      <span class="price">${priceTag(o)}</span>
       ${!buyable(o) ? `<span class="tag soon">${waitTag(o)}</span>` : `<button class="btn btn-light" data-buy="${o.id}">Buy the Complete Method Online</button>`}
       <span class="pre-note light">Online only, never expires. Prefer files to keep and print? Choose a level, or the Foundations Method above.</span>
     </div>`;
@@ -695,7 +740,7 @@ function renderExams() {
     <p class="exam-packs">${p.packs ? t(`<b>${p.packs} packs available</b> (${6 * p.packs} complete tests), all different: each purchase sends your next one.`, `<b>${p.packs} packs disponibles</b> (${6 * p.packs} sujets complets), tous différents : chaque achat vous envoie le suivant.`) : t("At least 5 packs, all different: each purchase sends your next one.", "Au moins 5 packs, tous différents : chaque achat vous envoie le suivant.")}</p>
     ${formatHTML(examFormat(p.format))}
     <div class="exam-try"><button type="button" class="btn btn-rouge mini" data-essai="${p.id}" data-essai-nom="${p.exam}">${t("Try the listening paper free", "Essai gratuit : compréhension orale")}</button><a class="exam-more" href="${t("exams/", "examens/")}${p.id}.html">${t("Full format and details →", "Format complet et détails →")}</a></div>
-    <div class="exam-buy"><span class="price">${price(p)}<small class="per-test">${t("6 complete tests · ", "6 sujets complets · ")}${amount(Math.round(p.usd / 6 * 100) / 100, Math.round(p.xaf / 6 / 25) * 25)} ${t("per test", "le sujet")}</small></span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
+    <div class="exam-buy"><span class="price">${priceTag(p)}<small class="per-test">${t("6 complete tests · ", "6 sujets complets · ")}${amount(Math.round(p.usd / 6 * 100) / 100, Math.round(p.xaf / 6 / 25) * 25)} ${t("per test", "le sujet")}</small></span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${t("Not on sale yet", "Pas encore en vente")}</span>`}</div>
     ${isPre(p) ? `<p class="pre-note">${t("Emailed as soon as they're written. Cancel anytime for a full refund.", "Envoyés dès qu'ils sont rédigés. Annulable à tout moment, remboursement intégral.")}</p>` : ""}
   </div>`).join("") + EXAMS_SOON.map((e) => `<div class="pay-card exam-card" data-group="delf">
     <span class="tag soon">${t("Coming soon", "Bientôt")}</span>
@@ -715,7 +760,7 @@ function renderParole() {
     ${p.id === "parole-formation" ? `<span class="tag best">${t("The most complete", "La plus complète")}</span>` : ""}
     <h3>${esc(L(p, "name"))}</h3>
     <p class="exam-levels">${esc(L(p, "contents"))}</p>
-    <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
+    <div class="exam-buy"><span class="price">${priceTag(p)}</span>${buyable(p) ? `<button class="btn btn-primary mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
   </div>`).join("");
 }
 
@@ -729,7 +774,7 @@ function renderHomeExams() {
     <p class="exam-levels">${L(p, "contents")}</p>
     ${p.packs ? `<p class="exam-packs">${t(`<b>${p.packs} packs available</b>`, `<b>${p.packs} packs disponibles</b>`)}</p>` : ""}
     <button type="button" class="exam-free" data-essai="${p.id}" data-essai-nom="${p.exam}">${t("▶ Try the listening paper free", "▶ Essayer la compréhension orale gratuitement")}</button>
-    <div class="exam-buy"><span class="price">${price(p)}</span>${buyable(p) ? `<button class="btn btn-rouge mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
+    <div class="exam-buy"><span class="price">${priceTag(p)}</span>${buyable(p) ? `<button class="btn btn-rouge mini" data-buy="${p.id}">${buyLabel(p)}</button>` : `<span class="exam-wait">${waitTag(p)}</span>`}</div>
   </div>`).join("");
 }
 
@@ -755,7 +800,7 @@ function renderLive() {
   $("#liveGrid").innerHTML = LIVE.filter((p) => !p.plan).map((p) => `<div class="pay-card live-card" data-book="${p.id}" role="button" tabindex="0" aria-label="${t("Book", "Réserver")} : ${esc(L(p, "name"))}">
     <h3>${L(p, "name")}</h3>
     <p>${L(p, "desc")}</p>
-    <div class="live-buy"><span class="price">${price(p)}</span><button class="btn btn-primary mini" data-book="${p.id}">${t("Book", "Réserver")}</button></div>
+    <div class="live-buy"><span class="price">${priceTag(p)}</span><button class="btn btn-primary mini" data-book="${p.id}">${t("Book", "Réserver")}</button></div>
   </div>`).join("");
   const plans = LIVE.filter((p) => p.plan), box = $("#livePlans");
   if (!box || !plans.length) return;
@@ -765,12 +810,12 @@ function renderLive() {
     <div class="plans">${plans.map((p) => { const save = Math.round(100 * (1 - p.usd / p.lessons / one.usd));
       return `<div class="pay-card plan-card${p.best ? " best" : ""}">${p.best ? `<span class="tag best">${t("Most popular", "La plus choisie")}</span>` : ""}
       <h4>${L(p, "name").split(" · ")[0]}</h4><p class="plan-n">${t(`<b>${p.lessons} lessons</b> of 60 minutes every 2 months`, `<b>${p.lessons} cours</b> de 60 minutes tous les 2 mois`)} · ${L(p, "contents").toLowerCase()}</p>
-      <p class="plan-price"><span class="price">${price(p)}</span> <small>${t("every 2 months", "tous les 2 mois")}</small></p>
+      <p class="plan-price"><span class="price">${priceTag(p)}</span> <small>${t("every 2 months", "tous les 2 mois")}</small></p>
       <p class="plan-per">${amount(p.usd / p.lessons, p.xaf / p.lessons)} ${t("per lesson", "le cours")} · <span class="ok">${t(`save ${save}%`, `${save} % d'économie`)}</span></p>
       <p>${L(p, "desc")}</p>
       <button class="btn ${p.best ? "btn-primary" : "btn-ghost"} mini" data-book="${p.id}">${t("Choose this plan", "Choisir cette formule")}</button></div>`; }).join("")}</div>
-    <p class="note">${t("Unused lessons don't carry over to the next 2-month period, so book them as you go. You can stop the renewal at any time in one click from “My courses”.",
-      "Les cours non réservés ne sont pas reportés sur la période suivante : réservez-les au fil de l'eau. Vous pouvez arrêter le renouvellement à tout moment, en un clic, depuis « Mes cours ».")}</p>`;
+    <p class="note">${t("Unused lessons don't carry over to the next 2-month period, so book them as you go. You can stop the renewal at any time in one click from “My Journey”.",
+      "Les cours non réservés ne sont pas reportés sur la période suivante : réservez-les au fil de l'eau. Vous pouvez arrêter le renouvellement à tout moment, en un clic, depuis « Mon parcours ».")}</p>`;
 }
 
 // Amounts written in the page text follow the chosen currency too, computed from the catalogue.
@@ -807,7 +852,7 @@ let checkoutDraft = null;   // a live lesson being booked, set by live.js
 // server refuses more than the packs they don't have yet, and charges the number chosen × the price.
 function qtyMax(p) { return p.kind === "exam" && !isPre(p) && p.packs > 1 ? p.packs : 1; }
 function qtyOf() { const q = parseInt(($("#coQty") || {}).value, 10); return q > 0 ? q : 1; }
-function withQty(p, q) { return q > 1 ? { ...p, usd: p.usd * q, xaf: p.xaf * q } : p; }
+function withQty(p, q) { return q > 1 ? { ...p, usd: p.usd * q, xaf: p.xaf * q, ...(p.promo ? { was_usd: p.was_usd * q, was_xaf: p.was_xaf * q } : {}) } : p; }
 
 function openBuy(id, draft = null) {
   const p = byId(id);
@@ -831,21 +876,21 @@ function openBuy(id, draft = null) {
     <div id="payDetails"></div>
     ${p.plan ? `<div id="renewBox"></div>` : ""}
     <div class="totals" id="coTotals"></div>
-    ${p.owners ? `<p class="note">${t(`Already have the course? You pay half (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours ? Vous payez moitié prix (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
+    ${p.owners && halfOf(p) ? `<p class="note">${t(`Already have the course? You pay half (${amount(halfOf(p).usd, halfOf(p).xaf)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours ? Vous payez moitié prix (${amount(halfOf(p).usd, halfOf(p).xaf)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
     <label class="check"><input type="checkbox" name="terms" id="coTerms"> ${FR ? (p.kind === "live"
-      ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mes cours ».`
+      ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mon parcours ».`
         : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a> (report gratuit jusqu'à 24 heures avant le cours).`)
       : pre ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et la <a href="${POLICIES}#licence" target="_blank">licence</a>. Je comprends qu'il s'agit d'une précommande : les fichiers seront envoyés dès qu'ils seront prêts, et je peux annuler jusque-là pour un remboursement intégral.`
       : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et la <a href="${POLICIES}#licence" target="_blank">licence</a>. Je veux ${p.online ? "accéder au cours" : "recevoir les fichiers"} immédiatement et je comprends que je renonce ainsi à mon droit de rétractation.`)
       : p.kind === "live"
-      ? (p.plan ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a>. I understand that my plan lasts 2 months, that unused lessons don't carry over, and that it renews in the way I chose above, which I can change or stop at any time in “My courses”.`
+      ? (p.plan ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a>. I understand that my plan lasts 2 months, that unused lessons don't carry over, and that it renews in the way I chose above, which I can change or stop at any time in “My Journey”.`
         : `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a> (free rescheduling up to 24 hours before the lesson).`)
       : pre ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#licence" target="_blank">license</a>. I understand that this is a pre-order. The files will be sent as soon as they're ready, and I can cancel for a full refund until then.`
       : `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#licence" target="_blank">license</a>. I want ${p.online ? "access to the course" : "the files delivered"} immediately, and I understand that this means I lose my right of withdrawal.`}</label>
     <p class="form-error" id="formError" hidden></p>
     <button class="btn btn-primary btn-block" id="payBtn"></button>
-    <p class="note">${FR ? (p.plan ? `Le paiement confirme votre premier cours et ouvre votre formule pour 2 mois. Vous réservez les autres cours vous-même dans « Mes cours ».` : p.kind === "live" ? "Le paiement confirme votre cours et vous garde l'heure choisie." : pre ? `C'est une précommande. ${PRE_NOTE} Si elle n'est pas livrée sous 90 jours, vous êtes remboursé, sauf si vous choisissez d'attendre.` : "Les fichiers étant livrés immédiatement, la vente est définitive. Si un fichier est défectueux, nous le remplaçons.")
-      : p.plan ? `Payment confirms your first lesson and starts your plan for 2 months. You book the other lessons yourself in “My courses”.` : p.kind === "live" ? "Payment confirms your lesson and holds the time for you." : pre ? `This is a pre-order. ${PRE_NOTE} If it isn't delivered within 90 days, you'll be refunded unless you choose to wait.` : "Because the files are delivered instantly, all sales are final. If a file is faulty, we'll replace it."}</p>
+    <p class="note">${FR ? (p.plan ? `Le paiement confirme votre premier cours et ouvre votre formule pour 2 mois. Vous réservez les autres cours vous-même dans « Mon parcours ».` : p.kind === "live" ? "Le paiement confirme votre cours et vous garde l'heure choisie." : pre ? `C'est une précommande. ${PRE_NOTE} Si elle n'est pas livrée sous 90 jours, vous êtes remboursé, sauf si vous choisissez d'attendre.` : "Les fichiers étant livrés immédiatement, la vente est définitive. Si un fichier est défectueux, nous le remplaçons.")
+      : p.plan ? `Payment confirms your first lesson and starts your plan for 2 months. You book the other lessons yourself in “My Journey”.` : p.kind === "live" ? "Payment confirms your lesson and holds the time for you." : pre ? `This is a pre-order. ${PRE_NOTE} If it isn't delivered within 90 days, you'll be refunded unless you choose to wait.` : "Because the files are delivered instantly, all sales are final. If a file is faulty, we'll replace it."}</p>
   </form>`);
   renderResidenceCheckout();
   renderPayOptions();
@@ -855,14 +900,14 @@ function openBuy(id, draft = null) {
 // ====== The speech to correct, sent with the order (Olivier, 26/12/2026) ======
 // Recorded in the page (sound or video, 5 minutes at most) or chosen on the device, before paying. It waits on the
 // server, seen by nobody, and only the payment sends it to Olivier (email and private messages); unpaid, it is
-// deleted. Optional: it can also be sent after payment from "My courses".
+// deleted. Optional: it can also be sent after payment from "My Journey".
 const SPEECH_MAX = 60 * 1024 * 1024, SPEECH_SECONDS = 300;
 let speech = { blob: null, type: "", rec: null, stream: null, timer: 0, sent: null };
 function speechBox() {
   return `<fieldset class="speech-box" id="speechBox">
     <legend>${t("Your speech", "Votre discours")}</legend>
-    <p class="note">${t("Record it here or choose a recording, then pay: your speech goes to Olivier only once the payment has gone through. You can also send it later from “My courses”.",
-      "Enregistrez-le ici ou choisissez un enregistrement, puis payez : votre discours ne part chez Olivier qu'une fois le paiement passé. Vous pouvez aussi l'envoyer plus tard depuis « Mes cours ».")}</p>
+    <p class="note">${t("Record it here or choose a recording, then pay: your speech goes to Olivier only once the payment has gone through. You can also send it later from “My Journey”.",
+      "Enregistrez-le ici ou choisissez un enregistrement, puis payez : votre discours ne part chez Olivier qu'une fois le paiement passé. Vous pouvez aussi l'envoyer plus tard depuis « Mon parcours ».")}</p>
     <label for="spSituation">${t("The situation: who will you speak to, on what occasion, for how long?", "La situation : devant qui parlerez-vous, à quelle occasion, combien de temps ?")}<textarea id="spSituation" rows="2" maxlength="1500"></textarea></label>
     <label for="spPriority">${t("What would you like feedback on first? (optional)", "Sur quoi voulez-vous un retour en priorité ? (facultatif)")}<textarea id="spPriority" rows="2" maxlength="600"></textarea></label>
     <label for="spText">${t("The text or notes of your speech", "Le texte ou les notes de votre discours")}<textarea id="spText" rows="5" maxlength="12000"></textarea></label>
@@ -944,15 +989,15 @@ function speechInit() {
   };
 }
 modal.addEventListener("close", spStop);
-// Nothing filled in: no speech (it will be sent from "My courses"). Something filled in: all of it is needed.
+// Nothing filled in: no speech (it will be sent from "My Journey"). Something filled in: all of it is needed.
 function speechCheck() {
   if (!$("#speechBox")) return "";
   const any = speech.blob || $("#spSituation").value.trim() || $("#spText").value.trim() || $("#spPriority").value.trim();
   if (!any) return "";
   if (speech.rec && speech.rec.state === "recording") return t("Stop the recording before paying.", "Arrêtez l'enregistrement avant de payer.");
   if (!$("#spSituation").value.trim() || !$("#spText").value.trim() || !speech.blob)
-    return t("To send your speech now, add the situation, the text or notes, and a recording. Or leave these fields empty and send it later from “My courses”.",
-      "Pour envoyer votre discours maintenant, ajoutez la situation, le texte ou les notes, et un enregistrement. Ou laissez ces champs vides et envoyez-le plus tard depuis « Mes cours ».");
+    return t("To send your speech now, add the situation, the text or notes, and a recording. Or leave these fields empty and send it later from “My Journey”.",
+      "Pour envoyer votre discours maintenant, ajoutez la situation, le texte ou les notes, et un enregistrement. Ou laissez ces champs vides et envoyez-le plus tard depuis « Mon parcours ».");
   return "";
 }
 // Before the payment page: the form, then the recording, with the progress on the button. Sent once per recording.
@@ -997,6 +1042,7 @@ function renderPayDetails() {
   const shown = usd ? amount(p.usd, p.xaf) : price(p);
   const preByCard = usd && isPre(p);
   $("#coTotals").innerHTML = `<div class="grand"><span>${t("Total (taxes included)", "Total (taxes comprises)")}</span><span>${charged}</span></div>
+    ${p.promo && window.PAP_PROMO ? `<div class="note promo-note"><span>${t("Sale price", "Prix promotionnel")} <span class="promo-pct">−${p.promo.pct}%</span> · ${t("instead of", "au lieu de")} <s class="promo-was">${usd ? fmtUSD(p.was_usd) : fmtXAF(p.was_xaf)}</s></span><span>${window.PAP_PROMO.countdown(p.promo.end)}</span></div>` : ""}
     ${shown !== charged && !(usd && state.currency === "USD") ? `<div class="note"><span>${t("About", "Environ")} ${CURRENCIES[state.currency].label}</span><span>${shown.replace(/^≈ /, "≈ ")}</span></div>` : ""}
     ${m.phone ? "" : usd ? `<div class="note"><span>${t("Sold by Nuvalex LLC (Pas à Pas FRENCH) · payment processed by Whop, in US dollars.", "Vendu par Nuvalex LLC (Pas à Pas FRENCH) · paiement traité par Whop, en dollars US.")}</span><span></span></div>`
       : `<div class="note"><span>${t("Your bank converts FCFA into your currency.", "Votre banque convertit les FCFA dans votre devise.")}</span><span></span></div>`}
@@ -1025,7 +1071,7 @@ function renderRenew(p, m) {
         <span class="pm-t">${t("By link", "Par lien")}<small>${t("7 days before the end, we email you a link: you pay if you want to continue, otherwise the plan simply stops.",
           "7 jours avant la fin, vous recevez un lien par e-mail : vous payez si vous voulez continuer, sinon la formule s'arrête simplement.")}</small></span></label>
     </div>
-    <p class="note">${t("You can switch between the two, or stop the renewal, at any time in “My courses” → Settings.", "Vous pouvez passer de l'un à l'autre, ou arrêter le renouvellement, à tout moment dans « Mes cours » → Paramètres.")}</p>`;
+    <p class="note">${t("You can switch between the two, or stop the renewal, at any time in “My Journey” → Settings.", "Vous pouvez passer de l'un à l'autre, ou arrêter le renouvellement, à tout moment dans « Mon parcours » → Paramètres.")}</p>`;
 }
 
 function submitCheckout(form) {
@@ -1118,10 +1164,10 @@ async function checkReturn() {
     }
     if (d.booking) return paidBooking(d);
     if (d.review) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${d.speech_sent
-      ? t(`Your payment went through and your speech has been sent to Olivier. He will send you his correction within 72 hours, by email to ${esc(d.email)} and in “My courses”.`,
-        `Votre paiement est passé et votre discours est envoyé à Olivier. Il vous enverra sa correction sous 72 heures, par e-mail à ${esc(d.email)} et dans « Mes cours ».`)
-      : t(`Your payment went through. Send your speech from “My courses” when you are ready: Olivier replies within 72 hours. We've also emailed the link to ${esc(d.email)}.`,
-        `Votre paiement est passé. Envoyez votre discours depuis « Mes cours » quand vous êtes prêt : Olivier vous répond sous 72 heures. Le lien vous a aussi été envoyé à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
+      ? t(`Your payment went through and your speech has been sent to Olivier. He will send you his correction within 72 hours, by email to ${esc(d.email)} and in “My Journey”.`,
+        `Votre paiement est passé et votre discours est envoyé à Olivier. Il vous enverra sa correction sous 72 heures, par e-mail à ${esc(d.email)} et dans « Mon parcours ».`)
+      : t(`Your payment went through. Send your speech from “My Journey” when you are ready: Olivier replies within 72 hours. We've also emailed the link to ${esc(d.email)}.`,
+        `Votre paiement est passé. Envoyez votre discours depuis « Mon parcours » quand vous êtes prêt : Olivier vous répond sous 72 heures. Le lien vous a aussi été envoyé à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
       ${d.account_url ? `<a class="btn btn-primary" href="${esc(d.account_url)}">${d.speech_sent ? t("See my speech", "Voir mon discours") : t("Send my speech", "Envoyer mon discours")}</a> ` : ""}<button class="btn btn-ghost" data-modal-close>${t("Later", "Plus tard")}</button></div>`);
     if (d.preorder) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through and your pre-order is confirmed. We'll send the files to ${esc(d.email)} as soon as they're ready, and you can cancel for a full refund until then.`,
       `Votre paiement est passé et votre précommande est confirmée. Nous enverrons les fichiers à ${esc(d.email)} dès qu'ils seront prêts, et vous pouvez annuler jusque-là pour un remboursement intégral.`)}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
@@ -1135,7 +1181,7 @@ async function checkReturn() {
   }
 }
 
-// Buyers come back to their courses ("My courses", top right), once the payment server exists:
+// Buyers come back to their courses ("My Journey", top right), once the payment server exists:
 // they sign in with the email used at checkout and receive a sign-in link (no password).
 if (PAY_API && $("#accountLink")) {
   $("#accountLink").href = `${PAY_API}/account?lang=${LANG}`;
@@ -1342,7 +1388,7 @@ function testResultFr(finishedAll) {
     Pour le Canada ou le Québec, le TCF donne directement votre niveau, du A1 au C2.</p>
     ${compSummary()}
     <p class="quiz-note">Vous avez passé ${minutes} sur le test. Votre niveau tient compte de vos réponses et de leur rapidité.</p>
-    ${offres.length ? `<ul class="pick-list">${offres.map((x) => `<li><span>${L(x, "name")}</span><span><strong>${price(x)}</strong> ${!buyable(x) ? `<span class="tag soon">En préparation</span>` : `<button class="btn btn-primary mini" ${x.kind === "live" ? `data-book="${x.id}"` : `data-buy="${x.id}"`}>${x.kind === "live" ? "Réserver" : buyLabel(x)}</button>`}</span></li>`).join("")}</ul>` : ""}
+    ${offres.length ? `<ul class="pick-list">${offres.map((x) => `<li><span>${L(x, "name")}</span><span><strong>${priceTag(x)}</strong> ${!buyable(x) ? `<span class="tag soon">En préparation</span>` : `<button class="btn btn-primary mini" ${x.kind === "live" ? `data-book="${x.id}"` : `data-buy="${x.id}"`}>${x.kind === "live" ? "Réserver" : buyLabel(x)}</button>`}</span></li>`).join("")}</ul>` : ""}
     <div class="hero-cta tight">
       <a href="#exams" class="btn btn-ghost" data-modal-close>Voir les sujets TCF</a>
       <button class="link-btn" data-test>Refaire le test</button>
@@ -1373,7 +1419,7 @@ function testResult(finishedAll) {
     ${compSummary()}
     <p class="quiz-note">You spent ${minutes} on the test. Your level takes into account both your answers and how quickly you gave them.</p>
     ${!finishedAll && last.wrong.length ? `<p class="quiz-note">This course will help you with:</p><ul class="quiz-skills">${last.wrong.map((w) => `<li>${esc(w.skill)}</li>`).join("")}</ul>` : ""}
-    <ul class="pick-list">${(p ? (p.ready === false ? [p, live] : [p]) : [live]).map((x) => `<li><span>${x.name}</span><span><strong>${price(x)}</strong> ${!buyable(x) ? `<span class="tag soon">In preparation</span>` : `<button class="btn btn-primary mini" ${x.kind === "live" ? `data-book="${x.id}"` : `data-buy="${x.id}"`}>${x.kind === "live" ? "Book" : buyLabel(x)}</button>`}</span></li>`).join("")}</ul>
+    <ul class="pick-list">${(p ? (p.ready === false ? [p, live] : [p]) : [live]).map((x) => `<li><span>${x.name}</span><span><strong>${priceTag(x)}</strong> ${!buyable(x) ? `<span class="tag soon">In preparation</span>` : `<button class="btn btn-primary mini" ${x.kind === "live" ? `data-book="${x.id}"` : `data-buy="${x.id}"`}>${x.kind === "live" ? "Book" : buyLabel(x)}</button>`}</span></li>`).join("")}</ul>
     ${p && p.ready === false ? `<p class="quiz-note">${isPre(p) ? `This course is still being illustrated. Pre-order it now and we'll send it as soon as it's ready, with a full refund if you cancel before then.` : "This course is still being illustrated and isn't on sale yet."} In the meantime, a live lesson with Olivier can focus on exactly these points.</p>` : ""}
     <div class="hero-cta tight">
       ${p ? `<button class="btn btn-ghost" data-goto-level="${p.level}">See all ${p.level} courses</button>` : ""}
@@ -1534,10 +1580,11 @@ document.addEventListener("submit", (e) => {
 
 // ====== Events ======
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-modal-close],[data-test],[data-goto-level],[data-free]");
+  const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-group],[data-modal-close],[data-test],[data-goto-level],[data-free]");
   if (!el) return;
   const d = el.dataset;
   if (d.buy) openBuy(d.buy);
+  else if (d.group) openNext(d.group);
   else if (d.tbLevel) { state.tbLevel = d.tbLevel; renderTextbooks(); }
   else if (d.level) { state.level = d.level; store.set("level", d.level); renderLevelTabs(); renderLevelPanel();
     if (d.scroll) $("#" + d.scroll).scrollIntoView({ behavior: "smooth" }); }
@@ -1590,6 +1637,7 @@ function openNext(id) {
     return bringIntoView($("#exams"));
   }
   if (p.kind === "method") return bringIntoView($("#method") || $("#levels"));
+  if (p.kind === "bundle") return bringIntoView($(`#groupBand [data-buy="${p.id}"]`)?.closest("article") || $("#groupBand"));
   if (p.kind === "manual" && $("#textbooks")) { state.tbLevel = manualLevel(p); renderTextbooks(); }
   if (p.kind === "manual" && $("#textbooks")) return bringIntoView($(`#textbooks [data-buy="${p.id}"]`)?.closest("article") || $("#textbooks"));
   state.level = tabLevel(p); store.set("level", state.level); renderLevelTabs(); renderLevelPanel();
@@ -1615,6 +1663,27 @@ renderLevelTabs();
 })();
 renderPrices();
 refreshRates().then(renderPrices);
+// Products on sale right now (js/promo.js): the shop server's sale prices replace the catalogue's on this page;
+// the server charges them at checkout whatever the page shows.
+const PROMOS = new Promise((done) => {
+  const me = document.querySelector('script[src*="js/app.js"]');
+  if (!PAY_API || !me) return done({});
+  const sc = document.createElement("script");
+  sc.src = me.src.replace(/app\.js(\?.*)?$/, "promo.js$1");
+  sc.onload = () => window.PAP_PROMO.ready.then(done);
+  sc.onerror = () => done({});
+  document.head.appendChild(sc);
+}).then((items) => {
+  let n = 0;
+  Object.entries(items || {}).forEach(([id, x]) => {
+    const p = byId(id);
+    if (!p || p.promo || p.usd !== x.was_usd || p.xaf !== x.was_xaf) return;
+    Object.assign(p, { was_usd: p.usd, was_xaf: p.xaf, usd: x.usd, xaf: x.xaf, promo: { pct: x.pct, end: x.end } });
+    n++;
+  });
+  if (n) renderPrices();
+  return n;
+});
 // The shop server says which ready courses aren't in stock yet: those show "Coming soon".
 if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   (d.soon || []).forEach((id) => SOON.add(id));
@@ -1626,7 +1695,9 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
 { const b = new URLSearchParams(location.search).get("buy");
   if (b && byId(b)) {
     if (byId(b).kind === "manual") { state.tbLevel = manualLevel(byId(b)); renderTextbooks(); }   // its level's tab behind the window
-    history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => openBuy(b), 400); } }
+    history.replaceState(null, "", location.pathname + location.hash);
+    // the window opens with the sale price if there is one (at most 1.5 s of waiting)
+    Promise.race([PROMOS, new Promise((ok) => setTimeout(ok, 1500))]).then(() => setTimeout(() => openBuy(b), 100)); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
 if (new URLSearchParams(location.search).has("test")) setTimeout(openTest, 300);
 // ?free: the free Module 1 window opens at once (link from the course pages, courses/*.html).
