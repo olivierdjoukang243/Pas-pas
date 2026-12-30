@@ -1403,6 +1403,15 @@ main > section.view-first:not(.hero) { padding-top: 2.2rem; }
 .tb-buy { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: auto; padding-top: .8em; border-top: 1px solid var(--ligne); }
 .tb-buy .price { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
 .tb-half { margin: .2em 0 0; font-size: .82rem; color: var(--vert); }
+/* Manuels par niveau (Olivier, 30/12/2026) : un onglet par niveau qui a des manuels, le niveau entier en tête */
+.tb-tabs, .tb-tabs[role] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); justify-content: center; margin: 1.6rem 0 1.2rem; }
+.tb-tabs:empty { display: none; }
+.tb-card { position: relative; }
+.tb-card-lot { outline: 2px solid hsl(var(--h) 55% 40%); }
+.tb-best { position: absolute; top: 1.1em; left: 1.1em; z-index: 2; background: var(--rouge, #c0392b); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .03em; padding: .3em .7em; border-radius: 999px; }
+.cover.cover-book.cover-lot { background: none; box-shadow: none; border-radius: 0; }
+.cover.cover-book.cover-lot::before { display: none; }
+.tb-card .cover-tb.cover-lot { width: 62%; }
 @media (max-width: 960px) {
   .tb-points { grid-template-columns: repeat(2, 1fr); }
   .tb-list { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
@@ -1637,3 +1646,5 @@ body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 .lp-hero-text { min-width: 0; }
 .lp-hero h1 { overflow-wrap: break-word; hyphens: auto; }
 
+.tb-lp .tb-lot-cover { box-shadow: none; border-radius: 0; }
+.tb-lp .tb-book-units { margin: 1.2rem 0 .4rem; font-family: var(--serif); color: var(--bleu); }
