@@ -539,7 +539,7 @@ function renderLevelPanel() {
   const books = PRODUCTS.filter((p) => p.kind === "manual" && !p.books && manualLevel(p) === l.code);
   const bookNote = books.length ? `<a href="#textbooks" class="lp-book">
       <span class="lp-book-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " textbooks" : "a textbook"}: a separate product, the course in one printable book (PDF + MP3), without the online lessons. From ${price(books[0])}, half price if you already have the course.</span>
+      <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " textbooks" : "a textbook"}: a separate product, the course in one printable book (PDF + MP3), without the online lessons. From ${price(books[0])}, half price if you have the ${l.code} Self-Study Course.</span>
       <span class="lp-book-go">See the ${l.code} textbook${books.length > 1 ? "s" : ""} &rarr;</span>
     </a>` : "";
   const head = `<div class="lp-head" style="--h:${l.hue}">
@@ -570,7 +570,9 @@ function renderLevelPanel() {
 // level tabs leads there. Everything comes from MANUALS in js/products.js.
 function halfPriceNote(p) {
   const h = halfOf(p);
-  return h ? `Already have the course? Half price (${amount(h.usd, h.xaf)}): order with the email address of your course order.` : "";
+  const m = p.vol.match(/^(\w\d)-P(\d)$/), scope = m ? `${m[1]} Part ${m[2]}` : p.vol;
+  const what = p.books ? `an ${p.vol} Self-Study Course (Part 1, Part 2 or the full level, ` : `the ${scope} Self-Study Course (`;
+  return h ? `Half price with ${what}bought alone, in a group or in a method): you pay ${amount(h.usd, h.xaf)}. Order with the email address of your course order.` : "";
 }
 const TB_STRIP_END = "2027-02-01T00:00:00";   // last day shown: 31 January 2027 (visitor's time)
 // Textbooks by level: one tab per level that has textbooks, the whole level (books: 2) first, then its books in order.
@@ -928,7 +930,7 @@ function openBuy(id, draft = null) {
     <div id="payDetails"></div>
     ${p.plan ? `<div id="renewBox"></div>` : ""}
     <div class="totals" id="coTotals"></div>
-    ${p.owners && halfOf(p) ? `<p class="note">${t(`Already have the course? You pay half (${amount(halfOf(p).usd, halfOf(p).xaf)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours ? Vous payez moitié prix (${amount(halfOf(p).usd, halfOf(p).xaf)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
+    ${p.owners && halfOf(p) ? `<p class="note">${t(`Already have the Self-Study Course of this book? You pay half (${amount(halfOf(p).usd, halfOf(p).xaf)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours en autonomie de ce livre ? Vous payez moitié prix (${amount(halfOf(p).usd, halfOf(p).xaf)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
     <label class="check"><input type="checkbox" name="terms" id="coTerms"> ${FR ? (p.kind === "live"
       ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mon parcours ».`
         : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a> (report gratuit jusqu'à 24 heures avant le cours).`)
