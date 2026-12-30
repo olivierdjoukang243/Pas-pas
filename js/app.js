@@ -452,7 +452,7 @@ function methodSaving() {
 // the graphic cover in its level colours, so a missing image never leaves a hole.
 const COVERS = new Set([]);
 const COVER_HUE = { DELF: 168, DALF: 286, TCF: 227, TEF: 7, Live: 38 };
-// A self-study textbook (kind manual) shows page 1 of the book itself (p.cover, atelier:
+// A textbook (kind manual) shows page 1 of the book itself (p.cover, atelier:
 // manuels_boutique.py --couvertures); without it, the cover of its course (owners[0]).
 // Its level is the first part of its volume (A1-P2 -> A1).
 const manualLevel = (p) => p.vol.split("-")[0];
@@ -508,7 +508,7 @@ function productRow(p) {
     ${coverHTML(p, "cover-prod")}
     <div class="prod-body">
       <strong>${p.name}</strong>
-      <small>${p.contents}${saving ? ` · <span class="ok">save ${amount(saving.usd, saving.xaf)} vs. buying both parts</span>` : ""}</small>
+      <small>${["part", "level"].includes(p.kind) ? t("Self-study course · ", "Cours en autonomie · ") : ""}${p.contents}${saving ? ` · <span class="ok">save ${amount(saving.usd, saving.xaf)} vs. buying both parts</span>` : ""}</small>
       <p>${p.desc}</p>
       ${modulesHTML(p)}
     </div>
@@ -526,11 +526,11 @@ function renderLevelPanel() {
   // only the courses (Olivier, 20/12/2026: a textbook listed like a course could be bought by
   // someone who wanted the course); the level's textbooks get a note that leads to their menu
   const products = PRODUCTS.filter((p) => p.level === l.code && p.kind !== "manual")
-    .sort((a, b) => (a.kind === "level") - (b.kind === "level") || (a.part || 0) - (b.part || 0));
+    .sort((a, b) => (b.kind === "level") - (a.kind === "level") || (a.part || 0) - (b.part || 0));
   const books = PRODUCTS.filter((p) => p.kind === "manual" && manualLevel(p) === l.code);
   const bookNote = books.length ? `<a href="#textbooks" class="lp-book">
       <span class="lp-book-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " self-study textbooks" : "a self-study textbook"}: a separate product, one printable book (PDF + MP3) to work through alone, without the online lessons. From ${price(books[0])}, half price if you already have the course.</span>
+      <span><b>Prefer a book?</b> ${l.code} also exists as ${books.length > 1 ? books.length + " textbooks" : "a textbook"}: a separate product, the course in one printable book (PDF + MP3), without the online lessons. From ${price(books[0])}, half price if you already have the course.</span>
       <span class="lp-book-go">See the ${l.code} textbook${books.length > 1 ? "s" : ""} &rarr;</span>
     </a>` : "";
   const head = `<div class="lp-head" style="--h:${l.hue}">
@@ -580,7 +580,7 @@ function renderTextbooks() {
   document.querySelectorAll(".tb-strip").forEach((el) => {
     el.innerHTML = `<a href="#textbooks" class="tb-strip-in">
       <span class="tb-strip-covers">${books.map((p) => coverHTML(p, "cover-mini")).join("")}</span>
-      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Self-study textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books[0])}.</span>
+      <span class="tb-strip-text"><span class="tb-new">New</span> <b>Textbooks</b> A0 and A1 also as printable books to work through alone, with audio and an explained answer key. From ${price(books[0])}.</span>
       <span class="tb-strip-go">See the textbooks &rarr;</span>
     </a>`;
   });
