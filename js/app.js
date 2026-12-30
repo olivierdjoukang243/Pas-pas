@@ -540,7 +540,13 @@ function renderLevelPanel() {
     $("#levelPanel").innerHTML = head + `<div class="lp-empty"><p>${l.code} isn't on sale yet. Levels from Introduction to Advanced 2 are available now.</p>
       <button class="btn btn-ghost mini" data-level="C2">See C2</button></div>`;
   } else {
-    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + bookNote;
+    const g = bundleOf(l.code), gs = g && bundleSaving(g);
+    const groupNote = g ? `<button type="button" class="lp-group" data-group="${g.id}" style="--h:${g.hue}">
+      <span class="group-letter">${g.group}</span>
+      <span><b>Going further than ${l.code}?</b> Group ${g.group} holds ${g.includes.map((id) => id.slice(0, 2).toUpperCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} in one order for ${price(g)}${gs && gs.usd > 0 ? `, ${amount(gs.usd, gs.xaf)} less than level by level` : ""}.</span>
+      <span class="lp-book-go">See group ${g.group} &rarr;</span>
+    </button>` : "";
+    $("#levelPanel").innerHTML = head + `<ol class="prods">${products.map(productRow).join("")}</ol>` + groupNote + bookNote;
   }
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === l.code));
 }
@@ -608,7 +614,37 @@ function renderTextbooks() {
   });
 }
 
+// Levels by group (kind bundle): A, B and C, each a few levels in one order. The saving comes
+// from the levels it includes, never typed by hand.
+const bundles = () => PRODUCTS.filter((p) => p.kind === "bundle");
+const bundleOf = (code) => bundles().find((b) => b.includes.some((id) => id.slice(0, 2).toUpperCase() === code));
+function bundleSaving(b) {
+  const levels = b.includes.map(byId);
+  if (!levels.every(Boolean)) return null;
+  return { usd: levels.reduce((s, p) => s + p.usd, 0) - b.usd, xaf: levels.reduce((s, p) => s + p.xaf, 0) - b.xaf };
+}
+function renderGroups() {
+  const box = $("#groupBand");
+  if (!box) return;
+  const list = bundles();
+  if (!list.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="groups-head"><p class="eyebrow">Save by level group</p><h2>Take a whole group of levels</h2>
+      <p>Each group is several levels in one order: every module, recording, progress test and answer key, to keep. Cheaper than level by level.</p></div>
+    <div class="groups-list">${list.map((b) => {
+      const s = bundleSaving(b);
+      return `<article class="group-card" style="--h:${b.hue}">
+        <div class="group-top"><span class="group-letter">${b.group}</span><span class="group-levels">${b.includes.map((id) => `<b>${id.slice(0, 2).toUpperCase()}</b>`).join("")}</span></div>
+        <h3>${b.name.replace(/^Pas à Pas French [ABC] — /, "")}</h3>
+        <p class="group-contents">${b.contents}</p>
+        <p class="group-desc">${b.desc}</p>
+        <div class="group-buy"><span class="price">${price(b)}</span>${s && s.usd > 0 ? `<span class="group-save">save ${amount(s.usd, s.xaf)}</span>` : ""}</div>
+        ${!buyable(b) ? `<span class="tag soon">${waitTag(b)}</span>` : `<button class="btn btn-primary" data-buy="${b.id}">Buy group ${b.group}</button>`}
+      </article>`;
+    }).join("")}</div>`;
+}
+
 function renderMethod() {
+  renderGroups();
   if (!$("#methodBand")) return;
   const m = byId("complete-method");
   const s = methodSaving();
@@ -769,8 +805,8 @@ function renderLive() {
       <p class="plan-per">${amount(p.usd / p.lessons, p.xaf / p.lessons)} ${t("per lesson", "le cours")} · <span class="ok">${t(`save ${save}%`, `${save} % d'économie`)}</span></p>
       <p>${L(p, "desc")}</p>
       <button class="btn ${p.best ? "btn-primary" : "btn-ghost"} mini" data-book="${p.id}">${t("Choose this plan", "Choisir cette formule")}</button></div>`; }).join("")}</div>
-    <p class="note">${t("Unused lessons don't carry over to the next 2-month period, so book them as you go. You can stop the renewal at any time in one click from “My courses”.",
-      "Les cours non réservés ne sont pas reportés sur la période suivante : réservez-les au fil de l'eau. Vous pouvez arrêter le renouvellement à tout moment, en un clic, depuis « Mes cours ».")}</p>`;
+    <p class="note">${t("Unused lessons don't carry over to the next 2-month period, so book them as you go. You can stop the renewal at any time in one click from “My Journey”.",
+      "Les cours non réservés ne sont pas reportés sur la période suivante : réservez-les au fil de l'eau. Vous pouvez arrêter le renouvellement à tout moment, en un clic, depuis « Mon parcours ».")}</p>`;
 }
 
 // Amounts written in the page text follow the chosen currency too, computed from the catalogue.
@@ -833,19 +869,19 @@ function openBuy(id, draft = null) {
     <div class="totals" id="coTotals"></div>
     ${p.owners ? `<p class="note">${t(`Already have the course? You pay half (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}): use the email address of your course order, and the payment page will show your price.`, `Vous avez déjà le cours ? Vous payez moitié prix (${amount(Math.ceil(p.usd / 2), Math.ceil(p.xaf / 200) * 100)}) : donnez l'adresse e-mail de votre commande du cours, la page de paiement affichera votre prix.`)}</p>` : ""}
     <label class="check"><input type="checkbox" name="terms" id="coTerms"> ${FR ? (p.kind === "live"
-      ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mes cours ».`
+      ? (p.plan ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a>. Je comprends que ma formule dure 2 mois, que les cours non réservés ne sont pas reportés, et qu'elle se renouvelle selon le mode choisi ci-dessus, que je peux changer ou arrêter à tout moment dans « Mon parcours ».`
         : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et les <a href="${POLICIES}#live" target="_blank">règles des cours en direct</a> (report gratuit jusqu'à 24 heures avant le cours).`)
       : pre ? `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et la <a href="${POLICIES}#licence" target="_blank">licence</a>. Je comprends qu'il s'agit d'une précommande : les fichiers seront envoyés dès qu'ils seront prêts, et je peux annuler jusque-là pour un remboursement intégral.`
       : `J'accepte les <a href="${POLICIES}#terms" target="_blank">conditions de vente</a> et la <a href="${POLICIES}#licence" target="_blank">licence</a>. Je veux ${p.online ? "accéder au cours" : "recevoir les fichiers"} immédiatement et je comprends que je renonce ainsi à mon droit de rétractation.`)
       : p.kind === "live"
-      ? (p.plan ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a>. I understand that my plan lasts 2 months, that unused lessons don't carry over, and that it renews in the way I chose above, which I can change or stop at any time in “My courses”.`
+      ? (p.plan ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a>. I understand that my plan lasts 2 months, that unused lessons don't carry over, and that it renews in the way I chose above, which I can change or stop at any time in “My Journey”.`
         : `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#live" target="_blank">live lesson rules</a> (free rescheduling up to 24 hours before the lesson).`)
       : pre ? `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#licence" target="_blank">license</a>. I understand that this is a pre-order. The files will be sent as soon as they're ready, and I can cancel for a full refund until then.`
       : `I accept the <a href="policies.html#terms" target="_blank">terms of sale</a> and the <a href="policies.html#licence" target="_blank">license</a>. I want ${p.online ? "access to the course" : "the files delivered"} immediately, and I understand that this means I lose my right of withdrawal.`}</label>
     <p class="form-error" id="formError" hidden></p>
     <button class="btn btn-primary btn-block" id="payBtn"></button>
-    <p class="note">${FR ? (p.plan ? `Le paiement confirme votre premier cours et ouvre votre formule pour 2 mois. Vous réservez les autres cours vous-même dans « Mes cours ».` : p.kind === "live" ? "Le paiement confirme votre cours et vous garde l'heure choisie." : pre ? `C'est une précommande. ${PRE_NOTE} Si elle n'est pas livrée sous 90 jours, vous êtes remboursé, sauf si vous choisissez d'attendre.` : "Les fichiers étant livrés immédiatement, la vente est définitive. Si un fichier est défectueux, nous le remplaçons.")
-      : p.plan ? `Payment confirms your first lesson and starts your plan for 2 months. You book the other lessons yourself in “My courses”.` : p.kind === "live" ? "Payment confirms your lesson and holds the time for you." : pre ? `This is a pre-order. ${PRE_NOTE} If it isn't delivered within 90 days, you'll be refunded unless you choose to wait.` : "Because the files are delivered instantly, all sales are final. If a file is faulty, we'll replace it."}</p>
+    <p class="note">${FR ? (p.plan ? `Le paiement confirme votre premier cours et ouvre votre formule pour 2 mois. Vous réservez les autres cours vous-même dans « Mon parcours ».` : p.kind === "live" ? "Le paiement confirme votre cours et vous garde l'heure choisie." : pre ? `C'est une précommande. ${PRE_NOTE} Si elle n'est pas livrée sous 90 jours, vous êtes remboursé, sauf si vous choisissez d'attendre.` : "Les fichiers étant livrés immédiatement, la vente est définitive. Si un fichier est défectueux, nous le remplaçons.")
+      : p.plan ? `Payment confirms your first lesson and starts your plan for 2 months. You book the other lessons yourself in “My Journey”.` : p.kind === "live" ? "Payment confirms your lesson and holds the time for you." : pre ? `This is a pre-order. ${PRE_NOTE} If it isn't delivered within 90 days, you'll be refunded unless you choose to wait.` : "Because the files are delivered instantly, all sales are final. If a file is faulty, we'll replace it."}</p>
   </form>`);
   renderResidenceCheckout();
   renderPayOptions();
@@ -855,14 +891,14 @@ function openBuy(id, draft = null) {
 // ====== The speech to correct, sent with the order (Olivier, 26/12/2026) ======
 // Recorded in the page (sound or video, 5 minutes at most) or chosen on the device, before paying. It waits on the
 // server, seen by nobody, and only the payment sends it to Olivier (email and private messages); unpaid, it is
-// deleted. Optional: it can also be sent after payment from "My courses".
+// deleted. Optional: it can also be sent after payment from "My Journey".
 const SPEECH_MAX = 60 * 1024 * 1024, SPEECH_SECONDS = 300;
 let speech = { blob: null, type: "", rec: null, stream: null, timer: 0, sent: null };
 function speechBox() {
   return `<fieldset class="speech-box" id="speechBox">
     <legend>${t("Your speech", "Votre discours")}</legend>
-    <p class="note">${t("Record it here or choose a recording, then pay: your speech goes to Olivier only once the payment has gone through. You can also send it later from “My courses”.",
-      "Enregistrez-le ici ou choisissez un enregistrement, puis payez : votre discours ne part chez Olivier qu'une fois le paiement passé. Vous pouvez aussi l'envoyer plus tard depuis « Mes cours ».")}</p>
+    <p class="note">${t("Record it here or choose a recording, then pay: your speech goes to Olivier only once the payment has gone through. You can also send it later from “My Journey”.",
+      "Enregistrez-le ici ou choisissez un enregistrement, puis payez : votre discours ne part chez Olivier qu'une fois le paiement passé. Vous pouvez aussi l'envoyer plus tard depuis « Mon parcours ».")}</p>
     <label for="spSituation">${t("The situation: who will you speak to, on what occasion, for how long?", "La situation : devant qui parlerez-vous, à quelle occasion, combien de temps ?")}<textarea id="spSituation" rows="2" maxlength="1500"></textarea></label>
     <label for="spPriority">${t("What would you like feedback on first? (optional)", "Sur quoi voulez-vous un retour en priorité ? (facultatif)")}<textarea id="spPriority" rows="2" maxlength="600"></textarea></label>
     <label for="spText">${t("The text or notes of your speech", "Le texte ou les notes de votre discours")}<textarea id="spText" rows="5" maxlength="12000"></textarea></label>
@@ -944,15 +980,15 @@ function speechInit() {
   };
 }
 modal.addEventListener("close", spStop);
-// Nothing filled in: no speech (it will be sent from "My courses"). Something filled in: all of it is needed.
+// Nothing filled in: no speech (it will be sent from "My Journey"). Something filled in: all of it is needed.
 function speechCheck() {
   if (!$("#speechBox")) return "";
   const any = speech.blob || $("#spSituation").value.trim() || $("#spText").value.trim() || $("#spPriority").value.trim();
   if (!any) return "";
   if (speech.rec && speech.rec.state === "recording") return t("Stop the recording before paying.", "Arrêtez l'enregistrement avant de payer.");
   if (!$("#spSituation").value.trim() || !$("#spText").value.trim() || !speech.blob)
-    return t("To send your speech now, add the situation, the text or notes, and a recording. Or leave these fields empty and send it later from “My courses”.",
-      "Pour envoyer votre discours maintenant, ajoutez la situation, le texte ou les notes, et un enregistrement. Ou laissez ces champs vides et envoyez-le plus tard depuis « Mes cours ».");
+    return t("To send your speech now, add the situation, the text or notes, and a recording. Or leave these fields empty and send it later from “My Journey”.",
+      "Pour envoyer votre discours maintenant, ajoutez la situation, le texte ou les notes, et un enregistrement. Ou laissez ces champs vides et envoyez-le plus tard depuis « Mon parcours ».");
   return "";
 }
 // Before the payment page: the form, then the recording, with the progress on the button. Sent once per recording.
@@ -1025,7 +1061,7 @@ function renderRenew(p, m) {
         <span class="pm-t">${t("By link", "Par lien")}<small>${t("7 days before the end, we email you a link: you pay if you want to continue, otherwise the plan simply stops.",
           "7 jours avant la fin, vous recevez un lien par e-mail : vous payez si vous voulez continuer, sinon la formule s'arrête simplement.")}</small></span></label>
     </div>
-    <p class="note">${t("You can switch between the two, or stop the renewal, at any time in “My courses” → Settings.", "Vous pouvez passer de l'un à l'autre, ou arrêter le renouvellement, à tout moment dans « Mes cours » → Paramètres.")}</p>`;
+    <p class="note">${t("You can switch between the two, or stop the renewal, at any time in “My Journey” → Settings.", "Vous pouvez passer de l'un à l'autre, ou arrêter le renouvellement, à tout moment dans « Mon parcours » → Paramètres.")}</p>`;
 }
 
 function submitCheckout(form) {
@@ -1118,10 +1154,10 @@ async function checkReturn() {
     }
     if (d.booking) return paidBooking(d);
     if (d.review) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${d.speech_sent
-      ? t(`Your payment went through and your speech has been sent to Olivier. He will send you his correction within 72 hours, by email to ${esc(d.email)} and in “My courses”.`,
-        `Votre paiement est passé et votre discours est envoyé à Olivier. Il vous enverra sa correction sous 72 heures, par e-mail à ${esc(d.email)} et dans « Mes cours ».`)
-      : t(`Your payment went through. Send your speech from “My courses” when you are ready: Olivier replies within 72 hours. We've also emailed the link to ${esc(d.email)}.`,
-        `Votre paiement est passé. Envoyez votre discours depuis « Mes cours » quand vous êtes prêt : Olivier vous répond sous 72 heures. Le lien vous a aussi été envoyé à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
+      ? t(`Your payment went through and your speech has been sent to Olivier. He will send you his correction within 72 hours, by email to ${esc(d.email)} and in “My Journey”.`,
+        `Votre paiement est passé et votre discours est envoyé à Olivier. Il vous enverra sa correction sous 72 heures, par e-mail à ${esc(d.email)} et dans « Mon parcours ».`)
+      : t(`Your payment went through. Send your speech from “My Journey” when you are ready: Olivier replies within 72 hours. We've also emailed the link to ${esc(d.email)}.`,
+        `Votre paiement est passé. Envoyez votre discours depuis « Mon parcours » quand vous êtes prêt : Olivier vous répond sous 72 heures. Le lien vous a aussi été envoyé à ${esc(d.email)}.`)}${MAIL_TIP()}</p>
       ${d.account_url ? `<a class="btn btn-primary" href="${esc(d.account_url)}">${d.speech_sent ? t("See my speech", "Voir mon discours") : t("Send my speech", "Envoyer mon discours")}</a> ` : ""}<button class="btn btn-ghost" data-modal-close>${t("Later", "Plus tard")}</button></div>`);
     if (d.preorder) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t(`Your payment went through and your pre-order is confirmed. We'll send the files to ${esc(d.email)} as soon as they're ready, and you can cancel for a full refund until then.`,
       `Votre paiement est passé et votre précommande est confirmée. Nous enverrons les fichiers à ${esc(d.email)} dès qu'ils seront prêts, et vous pouvez annuler jusque-là pour un remboursement intégral.`)}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Done", "Terminé")}</button></div>`);
@@ -1135,7 +1171,7 @@ async function checkReturn() {
   }
 }
 
-// Buyers come back to their courses ("My courses", top right), once the payment server exists:
+// Buyers come back to their courses ("My Journey", top right), once the payment server exists:
 // they sign in with the email used at checkout and receive a sign-in link (no password).
 if (PAY_API && $("#accountLink")) {
   $("#accountLink").href = `${PAY_API}/account?lang=${LANG}`;
@@ -1534,10 +1570,11 @@ document.addEventListener("submit", (e) => {
 
 // ====== Events ======
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-modal-close],[data-test],[data-goto-level],[data-free]");
+  const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-group],[data-modal-close],[data-test],[data-goto-level],[data-free]");
   if (!el) return;
   const d = el.dataset;
   if (d.buy) openBuy(d.buy);
+  else if (d.group) openNext(d.group);
   else if (d.tbLevel) { state.tbLevel = d.tbLevel; renderTextbooks(); }
   else if (d.level) { state.level = d.level; store.set("level", d.level); renderLevelTabs(); renderLevelPanel();
     if (d.scroll) $("#" + d.scroll).scrollIntoView({ behavior: "smooth" }); }
@@ -1590,6 +1627,7 @@ function openNext(id) {
     return bringIntoView($("#exams"));
   }
   if (p.kind === "method") return bringIntoView($("#method") || $("#levels"));
+  if (p.kind === "bundle") return bringIntoView($(`#groupBand [data-buy="${p.id}"]`)?.closest("article") || $("#groupBand"));
   if (p.kind === "manual" && $("#textbooks")) { state.tbLevel = manualLevel(p); renderTextbooks(); }
   if (p.kind === "manual" && $("#textbooks")) return bringIntoView($(`#textbooks [data-buy="${p.id}"]`)?.closest("article") || $("#textbooks"));
   state.level = tabLevel(p); store.set("level", state.level); renderLevelTabs(); renderLevelPanel();

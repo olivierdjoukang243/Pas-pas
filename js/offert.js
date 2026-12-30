@@ -1,6 +1,6 @@
-// Le guide offert de « Prendre la parole » (Olivier, 28/12/2026 : livré dans « Mes cours » comme l'histoire
+// Le guide offert de « Prendre la parole », livré dans « Mon parcours » comme l'histoire
 // offerte des livres). Le visiteur donne son e-mail ; le serveur (serveur.py, POST /free-guide) tatoue le guide
-// à son nom, le range dans « Mes cours » et lui envoie le lien qui le connecte. Formulaire : form[data-offert].
+// à son nom, le range dans « Mon parcours » et lui envoie le lien qui le connecte. Formulaire : form[data-offert].
 (function () {
   const API = typeof PAY_API !== "undefined" ? PAY_API
     : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8767" : "https://api.pasapasfrench.com";
@@ -20,7 +20,7 @@
         body: JSON.stringify({ email, name: form.name.value.trim(), product: form.dataset.offert, lang: "fr" }) });
       if (!r.ok) throw { said: (await r.json().catch(() => ({}))).error };
       form.innerHTML = `<h2>Regardez votre boîte e-mail</h2>
-        <p class="parole-offert-merci">Votre guide vous attend dans « Mes cours ». Le lien qui l’ouvre part vers <b>${esc(email)}</b>.
+        <p class="parole-offert-merci">Votre guide vous attend dans « Mon parcours ». Le lien qui l’ouvre part vers <b>${esc(email)}</b>.
         S’il n’arrive pas d’ici quelques minutes, regardez dans l’onglet Promotions ou les courriers indésirables.</p>`;
     } catch (e) {
       err.textContent = (e && e.said) || "Envoi impossible pour l’instant. Réessayez dans un instant.";
