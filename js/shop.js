@@ -29,3 +29,14 @@ const LOCAL_API = (() => {
 const PAY_API = /[?&]demo\b/.test(location.search) ? ""
   : !LOCAL_SITE ? (SHOP.pay || SHOP.api)
   : LOCAL_API === "en-ligne" ? "https://api.pasapasfrench.com" : "http://127.0.0.1:8767";
+
+// Purchase path, counted by the server like page views: a click on Buy or Book (the product and the page it
+// came from) and a level test started or finished. Counters only: no cookie, no identifier.
+function track(k, x, o) {
+  if (!PAY_API || LOCAL_SITE || navigator.webdriver) return;
+  try {
+    const d = JSON.stringify({ p: o || location.pathname, k, x: x || "" });
+    if (navigator.sendBeacon) navigator.sendBeacon(PAY_API + "/v", new Blob([d], { type: "text/plain" }));
+    else fetch(PAY_API + "/v", { method: "POST", body: d, keepalive: true, mode: "no-cors" });
+  } catch (e) { /* never in the way of a purchase */ }
+}
