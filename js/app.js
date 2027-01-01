@@ -1213,11 +1213,22 @@ async function checkReturn() {
   history.replaceState(null, "", location.pathname + location.hash);
   try {
     let d;
-    for (let i = 0; i < 15; i++) {
+    // The payment provider may tell the server a few seconds after the buyer is back: while the payment is
+    // still being confirmed, keep checking (about 30 seconds) rather than saying it did not go through.
+    for (let i = 0, attente = 0; i < 15; i++) {
       d = await (await fetch(`${PAY_API}/payments/${encodeURIComponent(ref)}`)).json();
+      if (d.status === "pending" && attente < 15) {
+        if (attente === 0) openModal(`<div class="checkout"><h2><span class="spin" aria-hidden="true"></span>${t("Confirming your payment", "Confirmation du paiement")}</h2><p>${t("This only takes a few seconds…", "Cela ne prend que quelques secondes…")}</p></div>`);
+        attente++; i--;
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
       if (d.status !== "complete" || d.booking || d.preorder || d.delivery !== "preparing") break;
       if (i === 0) openModal(`<div class="checkout"><h2><span class="spin" aria-hidden="true"></span>${t("Payment received", "Paiement reçu")}</h2><p>${d.live ? t("We're writing your lesson in Olivier's calendar.", "Nous inscrivons votre cours dans l'agenda d'Olivier.") : t("We're adding your name to your files.", "Nous ajoutons votre nom à vos fichiers.")} ${t("This only takes a few seconds…", "Cela ne prend que quelques secondes…")}</p></div>`);
       await new Promise((r) => setTimeout(r, 2000));
+    }
+    if (d.status === "pending") {
+      return openModal(`<div class="checkout"><h2>${t("Checking your payment…", "Vérification du paiement…")}</h2><p>${t("Your payment is still being confirmed. As soon as it is, your files are sent to you by email and appear in “My Journey”. If you didn't finish paying, you haven't been charged.", "Votre paiement est en cours de confirmation. Dès qu'il l'est, vos fichiers vous sont envoyés par e-mail et apparaissent dans « Mon parcours ». Si vous n'avez pas terminé le paiement, rien n'a été débité.")}${MAIL_TIP()}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
     }
     if (d.status !== "complete") {
       return openModal(`<div class="checkout"><h2>${t("Payment not completed", "Paiement non abouti")}</h2><p>${t("You haven't been charged, and you can try again whenever you're ready.", "Rien n'a été débité. Vous pouvez réessayer quand vous voulez.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
