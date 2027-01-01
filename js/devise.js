@@ -96,8 +96,8 @@
     document.querySelectorAll("[data-prix-double]").forEach((el) => { el.hidden = true; });
     document.querySelectorAll("[data-paiement]").forEach((el) => {
       el.textContent = tr("Secure payment by ", "Paiement sécurisé par ") + moyens()
-        + (exact() ? "" : tr(" · prices in " + CURRENCIES[st.currency].label + " are estimates, the exact amount is shown at checkout",
-          " · prix en " + CURRENCIES[st.currency].label + " indicatifs, le montant exact s'affiche au paiement"))
+        + (exact() ? "" : tr(" · prices in " + CURRENCIES[st.currency].label + " at the live rate, the exact amount is shown at checkout",
+          " · prix en " + CURRENCIES[st.currency].label + " au taux du moment, le montant exact s'affiche au paiement"))
         + (el.dataset.paiement ? " · " + el.dataset.paiement : "");
     });
     const s = document.getElementById("devise");
@@ -129,16 +129,24 @@
     + ".devise-pick select{font-size:.8rem;padding:.25em .4em}}";
   document.head.appendChild(css);
 
+  // Taux du moment : ceux du serveur de la boutique (/taux, relus toutes les 5 minutes), sinon open.er-api.com.
+  const API = typeof PAY_API !== "undefined" ? PAY_API
+    : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8767" : "https://api.pasapasfrench.com";
+  const FRAIS = 3e5;
   async function taux() {
     const saved = store.get("rates", null);
-    const apply = (r) => Object.keys(CURRENCIES).forEach((k) => { if (CURRENCIES[k].perUSD && r[k]) CURRENCIES[k].perUSD = r[k]; });
-    if (saved && Date.now() - saved.at < 864e5) return apply(saved.rates);
-    try {
-      const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
-      if (d.result !== "success") throw new Error();
-      store.set("rates", { at: Date.now(), rates: d.rates });
-      apply(d.rates);
-    } catch { if (saved) apply(saved.rates); }
+    const apply = (r) => Object.keys(CURRENCIES).forEach((k) => { if (CURRENCIES[k].perUSD && +r[k] > 0) CURRENCIES[k].perUSD = +r[k]; });
+    if (saved && Date.now() - saved.at < FRAIS) return apply(saved.rates);
+    for (const url of [API && API + "/taux", "https://open.er-api.com/v6/latest/USD"]) {
+      if (!url) continue;
+      try {
+        const d = await (await fetch(url)).json();
+        if (!d.rates || (d.result && d.result !== "success")) continue;
+        store.set("rates", { at: Date.now(), rates: d.rates });
+        return apply(d.rates);
+      } catch { /* source suivante */ }
+    }
+    if (saved) apply(saved.rates);
   }
   async function pays() {
     const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 3500);
@@ -151,6 +159,7 @@
   selecteur();
   rendre();
   taux().then(rendre);
+  setInterval(() => taux().then(rendre), FRAIS);
   // the products on sale right now (js/promo.js, next to this script): old price struck through, new price, countdown
   if (ICI) {
     const s = document.createElement("script");
