@@ -1708,3 +1708,7 @@ body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 .lp-group > .lp-group-text { flex: 1; }
 .lp-group { margin-top: 1.5em; }
 @media (max-width: 560px) { .lp-group > .lp-group-text { flex: 1 1 calc(100% - 4.2rem); } }
+.next-steps-head { margin-top: 1.2em; font-weight: 600; color: var(--bleu, #1f2d6b); }
+.next-steps li > span:first-child { flex: 1 1 14em; }
+.next-steps small { display: inline-block; margin-top: .15em; }
+.next-steps small.ok { color: var(--vert); font-weight: 600; }
