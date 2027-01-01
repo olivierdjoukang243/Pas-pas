@@ -374,7 +374,7 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-book],[data-day],[data-week],[data-pick],[data-join],[data-leave],[data-book-credit],[data-cancel-plan],[data-goto-plans],[data-back-time]");
   if (!el) return;
   const d = el.dataset;
-  if ("book" in d) openBooking(d.book || null);
+  if ("book" in d) { track("achat", d.book || "live-30", el.closest(".next-steps") ? "(test)" : ""); openBooking(d.book || null); }
   else if (d.day) { booking.day = d.day; renderBooking(); bringIntoView($("#bkTimes")); }
   else if (d.week) {
     const days = [...new Set((freeSlots || []).map(localDay))];
@@ -399,7 +399,7 @@ document.addEventListener("click", (e) => {
 // a live card opens with the keyboard too (Enter or Space)
 document.addEventListener("keydown", (e) => {
   const c = e.target.closest && e.target.closest(".live-card[data-book]");
-  if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openBooking(c.dataset.book); }
+  if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); track("achat", c.dataset.book); openBooking(c.dataset.book); }
 });
 modal.addEventListener("change", (e) => {
   if (!$("#bookForm") || !e.target.closest("#bookForm")) return;

@@ -911,9 +911,12 @@ function qtyMax(p) { return p.kind === "exam" && !isPre(p) && p.packs > 1 ? p.pa
 function qtyOf() { const q = parseInt(($("#coQty") || {}).value, 10); return q > 0 ? q : 1; }
 function withQty(p, q) { return q > 1 ? { ...p, usd: p.usd * q, xaf: p.xaf * q, ...(p.promo ? { was_usd: p.was_usd * q, was_xaf: p.was_xaf * q } : {}) } : p; }
 
+let buyFrom = "";       // where the Buy click came from: a page of the site, or "(test)" for the level test result
 function openBuy(id, draft = null) {
   const p = byId(id);
   if (!p || !buyable(p)) return;      // a product that can be neither delivered nor pre-ordered is never sold
+  if (!draft) track("achat", p.id, buyFrom);
+  buyFrom = "";
   const pre = isPre(p);
   checkoutDraft = draft;
   openModal(`<form class="checkout" id="checkoutForm" data-product="${p.id}" novalidate>
@@ -1318,6 +1321,7 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-test-start]")) return;
   testStep = testFirst();
   testDraw = drawStep(LEVEL_TEST.steps[testStep]);
+  track("test");
   renderTestStep();
 });
 
@@ -1454,6 +1458,7 @@ function testResultFr(finishedAll) {
 }
 
 function testResult(finishedAll) {
+  track("test_fini");
   if (FR) return testResultFr(finishedAll);
   // where to start: the first step missed, or an earlier one passed but too slowly
   const slowStep = testDone.find((d) => d.slow);
@@ -1655,7 +1660,7 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-buy],[data-level],[data-tb-level],[data-group],[data-modal-close],[data-test],[data-goto-level],[data-free]");
   if (!el) return;
   const d = el.dataset;
-  if (d.buy) openBuy(d.buy);
+  if (d.buy) { buyFrom = el.closest(".next-steps") ? "(test)" : ""; openBuy(d.buy); }
   else if (d.group) openNext(d.group);
   else if (d.tbLevel) { state.tbLevel = d.tbLevel; renderTextbooks(); }
   else if (d.level) { state.level = d.level; store.set("level", d.level); renderLevelTabs(); renderLevelPanel();
@@ -1768,6 +1773,7 @@ if (PAY_API) fetch(`${PAY_API}/stock`).then((r) => r.json()).then((d) => {
   if (b && byId(b)) {
     if (byId(b).kind === "manual") { state.tbLevel = manualLevel(byId(b)); renderTextbooks(); }   // its level's tab behind the window
     history.replaceState(null, "", location.pathname + location.hash);
+    try { const r = new URL(document.referrer); if (r.hostname === location.hostname) buyFrom = r.pathname; } catch (e) {}
     // the window opens with the sale price if there is one (at most 1.5 s of waiting)
     Promise.race([PROMOS, new Promise((ok) => setTimeout(ok, 1500))]).then(() => setTimeout(() => openBuy(b), 100)); } }
 // ?test: the level test opens at once (link in the follow-up email of the free module).
