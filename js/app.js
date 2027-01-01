@@ -74,6 +74,16 @@ const CURRENCIES = {
   KES: { label: "KSh KES", perUSD: 129, whole: true },
   PHP: { label: "₱ PHP", perUSD: 57, whole: true },
   SGD: { label: "$ SGD", perUSD: 1.33 },
+  // the currencies of the local payment methods offered at checkout (Pix, Mercado Pago, Nequi, Yape, DuitNow, AlipayHK…)
+  BRL: { label: "R$ BRL", perUSD: 5.5 },
+  ARS: { label: "$ ARS", perUSD: 1200, whole: true },
+  MXN: { label: "$ MXN", perUSD: 18 },
+  COP: { label: "$ COP", perUSD: 4100, whole: true },
+  PEN: { label: "S/ PEN", perUSD: 3.7 },
+  MYR: { label: "RM MYR", perUSD: 4.4 },
+  HKD: { label: "HK$ HKD", perUSD: 7.8 },
+  CNY: { label: "¥ CNY", perUSD: 7.2 },
+  DKK: { label: "kr DKK", perUSD: 6.9 },
 };
 const RATES_FRESH = 3e5;
 async function refreshRates() {
@@ -114,7 +124,8 @@ const EURO = ["AT", "BE", "HR", "CY", "EE", "FI", "FR", "DE", "GR", "IE", "IT", 
 function currencyFor(code) {
   if (["CM", "GA", "GQ", "CG", "CF", "TD"].includes(code)) return "XAF";
   if (["CI", "SN", "BJ", "BF", "ML", "NE", "TG", "GW"].includes(code)) return "XOF";
-  const own = { NG: "NGN", GH: "GHS", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", IN: "INR", ZA: "ZAR", KE: "KES", PH: "PHP", SG: "SGD" }[code];
+  const own = { NG: "NGN", GH: "GHS", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", IN: "INR", ZA: "ZAR", KE: "KES", PH: "PHP", SG: "SGD",
+    BR: "BRL", AR: "ARS", MX: "MXN", CO: "COP", PE: "PEN", MY: "MYR", HK: "HKD", CN: "CNY", DK: "DKK" }[code];
   if (own) return own;
   if (EURO.includes(code)) return "EUR";
   return "USD";
@@ -135,7 +146,9 @@ function guessLocale() {
   const byZone = { "Africa/Douala": "CM", "Africa/Libreville": "GA", "Africa/Malabo": "GQ", "Africa/Brazzaville": "CG", "Africa/Bangui": "CF", "Africa/Ndjamena": "TD",
     "Africa/Abidjan": "CI", "Africa/Dakar": "SN", "Africa/Lome": "TG", "Africa/Porto-Novo": "BJ", "Africa/Bamako": "ML", "Africa/Ouagadougou": "BF", "Africa/Niamey": "NE",
     "Africa/Accra": "GH", "Europe/London": "GB", "Europe/Dublin": "IE", "Europe/Paris": "FR", "Africa/Johannesburg": "ZA", "Africa/Nairobi": "KE",
-    "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Manila": "PH", "Asia/Singapore": "SG", "Pacific/Auckland": "NZ" };
+    "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Manila": "PH", "Asia/Singapore": "SG", "Pacific/Auckland": "NZ",
+    "America/Sao_Paulo": "BR", "America/Argentina/Buenos_Aires": "AR", "America/Buenos_Aires": "AR", "America/Mexico_City": "MX", "America/Bogota": "CO",
+    "America/Lima": "PE", "Asia/Kuala_Lumpur": "MY", "Asia/Hong_Kong": "HK", "Asia/Shanghai": "CN", "Europe/Copenhagen": "DK" };
   if (byZone[tz]) return localeFor(byZone[tz]);
   if (tz === "Africa/Lagos") return { code: "", currency: "XAF", country: "Other country" }; // Nigeria or Central Africa: settled by the IP lookup
   if (tz.startsWith("Africa/")) return { code: "", currency: "XAF", country: "Other country" };
@@ -409,7 +422,7 @@ const levelOf = (code) => LEVELS.find((l) => l.code === code);
 const fmtUSD = (n) => "$" + n.toLocaleString("en-US");
 const fmtXAF = (n) => n.toLocaleString("en-US").replace(/,/g, " ") + " FCFA";
 const fmtMoney = (value, code) => { const d = CURRENCIES[code]?.whole ? 0 : 2;
-  return value.toLocaleString("en-US", { style: "currency", currency: code, currencyDisplay: ["CAD", "AUD", "NZD", "SGD"].includes(code) ? "symbol" : "narrowSymbol", minimumFractionDigits: d, maximumFractionDigits: d }); };
+  return value.toLocaleString("en-US", { style: "currency", currency: code, currencyDisplay: ["CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "ARS", "COP"].includes(code) ? "symbol" : "narrowSymbol", minimumFractionDigits: d, maximumFractionDigits: d }); };
 
 // Price shown in the selected currency. "≈" marks a conversion; USD and FCFA are exact.
 function amount(usd, xaf, currency = state.currency) {
