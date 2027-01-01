@@ -53,7 +53,8 @@ route();
 // ====== Currencies ======
 // USD and FCFA prices are fixed in the catalogue. XOF has the same parity as XAF.
 // EUR is derived from FCFA (fixed parity 655.957). The others are converted from USD at
-// indicative rates, refreshed once a day from open.er-api.com (free, no key); the values
+// live rates: the shop server's /taux (read from the market every 5 minutes), refreshed here every
+// 5 minutes while the page is open, open.er-api.com if the server does not answer; the values
 // below are the fallback. Mobile money is charged at the FCFA price (Notch Pay); card at
 // the USD price when Whop charges them, otherwise at the FCFA price.
 const XAF_PER_EUR = 655.957;
@@ -74,16 +75,21 @@ const CURRENCIES = {
   PHP: { label: "₱ PHP", perUSD: 57, whole: true },
   SGD: { label: "$ SGD", perUSD: 1.33 },
 };
+const RATES_FRESH = 3e5;
 async function refreshRates() {
   const saved = store.get("rates", null);
-  const apply = (r) => Object.keys(CURRENCIES).forEach((k) => { if (CURRENCIES[k].perUSD && r[k]) CURRENCIES[k].perUSD = r[k]; });
-  if (saved && Date.now() - saved.at < 864e5) return apply(saved.rates);
-  try {
-    const d = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
-    if (d.result !== "success") throw new Error();
-    store.set("rates", { at: Date.now(), rates: d.rates });
-    apply(d.rates);
-  } catch { if (saved) apply(saved.rates); }
+  const apply = (r) => Object.keys(CURRENCIES).forEach((k) => { if (CURRENCIES[k].perUSD && +r[k] > 0) CURRENCIES[k].perUSD = +r[k]; });
+  if (saved && Date.now() - saved.at < RATES_FRESH) return apply(saved.rates);
+  for (const url of [PAY_API && `${PAY_API}/taux`, "https://open.er-api.com/v6/latest/USD"]) {
+    if (!url) continue;
+    try {
+      const d = await (await fetch(url)).json();
+      if (!d.rates || (d.result && d.result !== "success")) continue;
+      store.set("rates", { at: Date.now(), rates: d.rates });
+      return apply(d.rates);
+    } catch { /* next source */ }
+  }
+  if (saved) apply(saved.rates);
 }
 
 // Every country of residence, by its English name. The shop serves English speakers worldwide.
@@ -305,13 +311,13 @@ function renderCurrencyPicker() {
   const box = $("#currencyPicker");
   if (!box) return;
   box.innerHTML = pickerHTML("currency", { label: t("Currency", "Devise"), value: state.currency,
-    options: Object.entries(CURRENCIES).map(([k, c]) => ({ value: k, label: c.label, hint: c.perUSD ? t("estimate", "estimation") : "", keys: currencyName(k) })),
+    options: Object.entries(CURRENCIES).map(([k, c]) => ({ value: k, label: c.label, keys: currencyName(k) })),
     onChange: (v) => {
       state.currency = v; store.set("currencyChoice", v);
       renderCurrencyPicker(); renderPrices(); if ($("#checkoutForm")) renderPayDetails();
       const exactHere = cardUSD() ? ["USD", "XAF", "XOF"].includes(v) : ["XAF", "XOF"].includes(v);
-      announce(t(`Prices are now shown in ${CURRENCIES[v].label}.${exactHere ? "" : cardUSD() ? " These are estimates. Card payments are charged in US dollars." : " These are estimates. Every payment is charged in FCFA."}`,
-        `Les prix sont maintenant affichés en ${CURRENCIES[v].label}.${exactHere ? "" : cardUSD() ? " Ce sont des estimations : la carte se paie en dollars US." : " Ce sont des estimations : tout paiement se fait en FCFA."}`));
+      announce(t(`Prices are now shown in ${CURRENCIES[v].label}.${exactHere ? "" : cardUSD() ? " Converted at the live rate. Card payments are charged in US dollars." : " Converted at the live rate. Every payment is charged in FCFA."}`,
+        `Les prix sont maintenant affichés en ${CURRENCIES[v].label}.${exactHere ? "" : cardUSD() ? " Convertis au taux du moment : la carte se paie en dollars US." : " Convertis au taux du moment : tout paiement se fait en FCFA."}`));
       flashUpdated();
     } });
 }
@@ -1798,6 +1804,7 @@ renderLevelTabs();
 })();
 renderPrices();
 refreshRates().then(renderPrices);
+setInterval(() => refreshRates().then(renderPrices), RATES_FRESH);   // live rates while the page stays open
 // Products on sale right now (js/promo.js): the shop server's sale prices replace the catalogue's on this page;
 // the server charges them at checkout whatever the page shows.
 const PROMOS = new Promise((done) => {
