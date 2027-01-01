@@ -1566,18 +1566,30 @@ document.addEventListener("submit", (e) => {
 // Published automatically: the server checks that the link comes from a real order, runs the
 // filter in js/review-filter.js, and publishes at once, whatever the rating. js/reviews.js
 // can hold reviews collected elsewhere (with the author's agreement); both lists are shown.
+// A review of a course followed online keeps the progress measured by the server when it was
+// written (parts opened out of the parts of the course), never typed by the student.
 let reviewList = typeof REVIEWS !== "undefined" ? [...REVIEWS] : [];
+const REVIEW_LEVELS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"];
 
 async function loadReviews() {
-  if (SHOP.api) {
-    try { reviewList = [...reviewList, ...((await (await fetch(`${SHOP.api}/reviews`)).json()).reviews || [])]; } catch { /* keep the local list */ }
+  if (PAY_API) {
+    try { reviewList = [...reviewList, ...((await (await fetch(`${PAY_API}/reviews`)).json()).reviews || [])]; } catch { /* keep the local list */ }
   } else if (DEMO) reviewList = [...reviewList, ...store.get("demoReviews", [])];
   renderReviews();
 }
 
+// "Started at A0 · Goal: TCF Canada · 12 of 18 parts opened"
+function reviewFacts(r) {
+  const out = [];
+  if (r.start_level) out.push(t(`Started at ${r.start_level}`, `Niveau de départ : ${r.start_level}`));
+  if (r.goal) out.push(t(`Goal: ${r.goal}`, `Objectif : ${r.goal}`));
+  if (r.progress && r.progress.total) out.push(t(`${r.progress.done} of ${r.progress.total} parts opened when writing`,
+    `${r.progress.done} parties ouvertes sur ${r.progress.total} au moment de l’avis`));
+  return out;
+}
+
 function renderReviews() {
-  if (!$("#reviews")) return;
-  // near the exam offers: the 3 latest reviews of 4 or 5 stars, verified buyers only (no invented review)
+  // near the offers: the 3 latest reviews of 4 or 5 stars, verified buyers only (no invented review)
   const proof = $("#proofReviews");
   if (proof) {
     const best = [...reviewList].filter((r) => r.rating >= 4).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
@@ -1585,21 +1597,29 @@ function renderReviews() {
     proof.innerHTML = best.map((r) => `<figure class="review mini-review"><div class="stars" aria-label="${r.rating} / 5">${"★".repeat(r.rating)}</div>
       <blockquote>${esc(r.text.length > 220 ? r.text.slice(0, 217) + "…" : r.text)}</blockquote><figcaption>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ""}</figcaption></figure>`).join("");
   }
+  if (!$("#reviews")) return;
   if (!reviewList.length) { $("#reviews").hidden = true; return; }
   const list = [...reviewList].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  const avg = list.reduce((t, r) => t + r.rating, 0) / list.length;
-  $("#reviewSummary").textContent = `${avg.toFixed(1)} out of 5 from ${list.length} review${list.length > 1 ? "s" : ""} by verified buyers. Every review is published, good or bad.`;
-  $("#reviewList").innerHTML = list.map((r) => `<figure class="review">
-    <div class="stars" aria-label="${r.rating} out of 5">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+  const avg = list.reduce((n, r) => n + r.rating, 0) / list.length;
+  const avgTxt = FR ? avg.toFixed(1).replace(".", ",") : avg.toFixed(1);
+  $("#reviewSummary").textContent = t(`${avgTxt} out of 5 from ${list.length} review${list.length > 1 ? "s" : ""} by verified buyers. Every review is published, good or bad.`,
+    `${avgTxt} sur 5 d’après ${list.length} avis d’acheteurs vérifiés. Chaque avis est publié, bon ou mauvais.`);
+  $("#reviewList").innerHTML = list.map((r) => {
+    const facts = reviewFacts(r);
+    return `<figure class="review">
+    <div class="stars" aria-label="${r.rating} ${t("out of 5", "sur 5")}">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
     <blockquote>${esc(r.text)}</blockquote>
-    <figcaption>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ""}${byId(r.product) ? ` · ${esc(byId(r.product).name)}` : ""} · <span class="verified">Verified purchase</span></figcaption>
-    ${r.reply ? `<p class="review-reply"><b>Olivier:</b> ${esc(r.reply)}</p>` : ""}
-  </figure>`).join("");
+    ${facts.length ? `<p class="review-facts">${facts.map(esc).join(" · ")}</p>` : ""}
+    <figcaption>${esc(r.name)}${r.country ? `, ${esc(r.country)}` : ""}${byId(r.product) ? ` · ${esc(L(byId(r.product), "name"))}` : ""} · <span class="verified">${t("Verified purchase", "Achat vérifié")}</span></figcaption>
+    ${r.reply ? `<p class="review-reply"><b>Olivier${t(":", " :")}</b> ${esc(r.reply)}</p>` : ""}
+  </figure>`;
+  }).join("");
   $("#reviews").hidden = false;
   document.getElementById("reviewLd")?.remove();
   const ld = document.createElement("script");
   ld.type = "application/ld+json"; ld.id = "reviewLd";
-  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Course", name: "Pas à Pas FRENCH — French for English speakers, Introduction to Advanced",
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Course",
+    name: t("Pas à Pas FRENCH — French for English speakers, Introduction to Advanced", "Pas à Pas FRENCH — préparation aux examens de français et cours en direct"),
     provider: { "@type": "Person", name: "Olivier Djoukang" },
     aggregateRating: { "@type": "AggregateRating", ratingValue: avg.toFixed(1), reviewCount: list.length },
     review: list.map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.name }, datePublished: r.date,
@@ -1607,44 +1627,71 @@ function renderReviews() {
   document.head.appendChild(ld);
 }
 
-// The link in the review email: ?review=<token>. The token ties the review to one order.
-function openReview(token) {
-  openModal(`<form class="checkout" id="reviewForm" data-token="${esc(token)}" novalidate>
-    <p class="eyebrow">Your review${DEMO ? " · demo" : ""}</p>
-    <h2>How is your French going?</h2>
-    <div class="star-pick" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rating" value="${n}"><span aria-hidden="true">★</span><span class="sr-only">${n} star${n > 1 ? "s" : ""}</span></label>`).join("")}</div>
-    <label for="rvText">Your review<textarea id="rvText" name="text" rows="5" maxlength="1200" placeholder="What did you like? What was hard? What can you do now?"></textarea></label>
+// The link in the review email (or in My Journey): ?review=<token>. The token ties the review to one order.
+// The server says what the form must ask: the first name only if it wasn't given at purchase, the country
+// of the order, and the progress of a course followed online.
+async function openReview(token) {
+  let info = {};
+  if (PAY_API) {
+    openModal(`<div class="checkout"><p>${t("Loading…", "Chargement…")}</p></div>`);
+    try {
+      const res = await fetch(`${PAY_API}/reviews/form?t=${encodeURIComponent(token)}&lang=${LANG}`);
+      info = await res.json().catch(() => ({}));
+      if (!res.ok) return openModal(`<div class="checkout"><h2>${t("Your review", "Votre avis")}</h2><p>${esc(info.error || t("This review link is not valid.", "Ce lien d’avis n’est pas valable."))}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
+    } catch {
+      return openModal(`<div class="checkout"><h2>${t("Your review", "Votre avis")}</h2><p>${t("We couldn’t open the form just now. Please try again in a moment.", "Le formulaire ne s’ouvre pas pour le moment. Réessayez dans un instant.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
+    }
+    if (info.done) return openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t("You have already reviewed this order.", "Vous avez déjà donné votre avis sur cette commande.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
+  }
+  const p = info.progress;
+  const country = info.country || (state.country === "Other country" ? "" : state.country) || "";
+  openModal(`<form class="checkout" id="reviewForm" data-token="${esc(token)}" data-name-known="${info.name ? 1 : ""}" novalidate>
+    <p class="eyebrow">${t("Your review", "Votre avis")}${DEMO ? " · demo" : ""}</p>
+    <h2>${t("How is your French going?", "Comment avance votre français ?")}</h2>
+    ${info.product_name ? `<p class="muted">${esc(info.product_name)}</p>` : ""}
+    ${p ? `<div class="review-progress"><p><b>${t(`You have opened ${p.done} of the ${p.total} parts.`, `Vous avez ouvert ${p.done} des ${p.total} parties.`)}</b></p>
+      <div class="rv-bar" aria-hidden="true"><i style="width:${Math.round(100 * p.done / Math.max(1, p.total))}%"></i></div>
+      <p class="note">${t("The online edition follows your progress in real time: you find it at any moment in My Journey. It will be shown with your review.", "L’édition en ligne suit votre progression en temps réel : vous la retrouvez à tout moment dans Mon parcours. Elle sera indiquée avec votre avis.")}</p></div>` : ""}
+    <div class="star-pick" role="radiogroup" aria-label="${t("Rating", "Note")}">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rating" value="${n}"><span aria-hidden="true">★</span><span class="sr-only">${n} ${t(n > 1 ? "stars" : "star", n > 1 ? "étoiles" : "étoile")}</span></label>`).join("")}</div>
+    <label for="rvText">${t("Your review", "Votre avis")}<textarea id="rvText" name="text" rows="5" maxlength="1200" placeholder="${t("What did you like? What was hard? What can you do now?", "Qu’est-ce qui vous a plu ? Qu’est-ce qui a été difficile ? Que savez-vous faire maintenant ?")}"></textarea></label>
     <div class="form-grid">
-      <label for="rvName">First name<input id="rvName" name="name" autocomplete="given-name"></label>
-      <label for="rvCountry">Country<input id="rvCountry" name="country" autocomplete="country-name" value="${esc(state.country === "Other country" ? "" : state.country)}"></label>
+      ${info.name ? "" : `<label for="rvName">${t("First name", "Prénom")}<input id="rvName" name="name" autocomplete="given-name" maxlength="40"></label>`}
+      <label for="rvCountry">${t("Country", "Pays")}<input id="rvCountry" name="country" autocomplete="country-name" maxlength="60" value="${esc(country)}"></label>
+      <label for="rvLevel">${t("Your level when you started (optional)", "Votre niveau au départ (facultatif)")}<select id="rvLevel" name="start_level"><option value="">${t("Not sure", "Je ne sais pas")}</option>${REVIEW_LEVELS.map((l) => `<option>${l}</option>`).join("")}</select></label>
+      <label for="rvGoal">${t("Your goal (optional)", "Votre objectif (facultatif)")}<input id="rvGoal" name="goal" maxlength="80" placeholder="${t("e.g. TCF Canada, work, travel", "ex. : TCF Canada, travail, voyage")}"></label>
     </div>
-    <label class="check"><input type="checkbox" name="consent"> I agree to have my review published on this site with my first name and country.</label>
+    <label class="check"><input type="checkbox" name="consent"> ${info.name
+      ? t(`I agree to have my review published on this site with my first name (${esc(info.name)}) and country.`, `J’accepte que mon avis soit publié sur ce site avec mon prénom (${esc(info.name)}) et mon pays.`)
+      : t("I agree to have my review published on this site with my first name and country.", "J’accepte que mon avis soit publié sur ce site avec mon prénom et mon pays.")}</label>
     <p class="form-error" id="rvError" hidden></p>
-    <button class="btn btn-primary btn-block">Publish my review</button>
-    <p class="note">Every review is published, good or bad. A review is only held back if it contains insults, links or contact details. See the <a href="policies.html#reviews" target="_blank">review rules</a>.</p>
+    <button class="btn btn-primary btn-block">${t("Publish my review", "Publier mon avis")}</button>
+    <p class="note">${t("Every review is published, good or bad. A review is only held back if it contains insults, links or contact details.", "Chaque avis est publié, bon ou mauvais. Un avis n’est retenu que s’il contient des insultes, des liens ou des coordonnées.")} <a href="${POLICIES}#reviews" target="_blank">${t("Review rules", "Règles des avis")}</a></p>
   </form>`);
 }
 
 async function submitReview(form) {
   const d = new FormData(form);
+  const known = !!form.dataset.nameKnown;
   const r = { token: form.dataset.token, rating: Number(d.get("rating")), text: String(d.get("text") || "").trim(),
-    name: String(d.get("name") || "").trim(), country: String(d.get("country") || "").trim(), consent: !!d.get("consent") };
-  const problems = reviewProblems(r);
+    country: String(d.get("country") || "").trim(), start_level: String(d.get("start_level") || ""),
+    goal: String(d.get("goal") || "").trim(), consent: !!d.get("consent") };
+  if (!known) r.name = String(d.get("name") || "").trim();
+  const problems = reviewProblems(r, known);
   const err = $("#rvError");
   if (problems.length) { err.innerHTML = problems.map(esc).join("<br>"); err.hidden = false; return; }
-  if (SHOP.api) {
+  if (PAY_API) {
     const btn = form.querySelector("[type=submit], button:not([type])");
     busy(btn, true);
     try {
-      const res = await fetch(`${SHOP.api}/reviews`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
+      const res = await fetch(`${PAY_API}/reviews?lang=${LANG}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) { err.innerHTML = esc(out.error || "We couldn't publish your review."); err.hidden = false; busy(btn, false); return; }
-    } catch { err.textContent = "We couldn't send your review just now. Please try again."; err.hidden = false; busy(btn, false); return; }
+      if (!res.ok) { err.innerHTML = esc(out.error || t("We couldn’t publish your review.", "Votre avis n’a pas pu être publié.")).replace(/\n/g, "<br>"); err.hidden = false; busy(btn, false); return; }
+    } catch { err.textContent = t("We couldn’t send your review just now. Please try again.", "Votre avis n’a pas pu partir pour le moment. Réessayez."); err.hidden = false; busy(btn, false); return; }
   } else if (DEMO) {
-    store.set("demoReviews", [...store.get("demoReviews", []), { ...r, token: undefined, date: new Date().toISOString().slice(0, 10) }]);
+    store.set("demoReviews", [...store.get("demoReviews", []), { ...r, token: undefined, name: r.name || "Demo", date: new Date().toISOString().slice(0, 10) }]);
   }
   history.replaceState(null, "", location.pathname + location.hash);
-  openModal(`<div class="checkout"><h2>Thank you</h2><p>Your review has been published.</p><button class="btn btn-primary" data-modal-close>Close</button></div>`);
+  openModal(`<div class="checkout"><h2>${t("Thank you", "Merci")}</h2><p>${t("Your review has been published.", "Votre avis est publié.")}</p><button class="btn btn-primary" data-modal-close>${t("Close", "Fermer")}</button></div>`);
   reviewList = typeof REVIEWS !== "undefined" ? [...REVIEWS] : [];
   loadReviews();
 }

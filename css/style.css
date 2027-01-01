@@ -386,11 +386,17 @@ details p { margin: .7em 0 0; color: #3b3f4a; }
 .check { display: block; padding-left: 1.7em; text-indent: -1.7em; font-size: .92rem; color: var(--gris); line-height: 1.5; }
 .check input { margin: 0 .6em 0 0; vertical-align: -.1em; text-indent: 0; }
 .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-.review { margin: 0; background: #fff; border-radius: var(--radius); padding: 1.3em; box-shadow: var(--shadow); display: grid; gap: .5em; }
+.review { margin: 0; background: #fff; border-radius: var(--radius); padding: 1.3em; box-shadow: var(--shadow); display: grid; gap: .5em; align-content: start; }
 .review .stars { color: var(--or); letter-spacing: .1em; }
 .review blockquote { margin: 0; }
 .review .verified { color: var(--vert); font-weight: 600; }
 .review-reply { margin: 0; padding: .6em .8em; background: #eef1fb; border-radius: 10px; font-size: .92rem; }
+.review-facts { margin: 0; font-size: .85rem; color: var(--gris); }
+.review-progress { margin: 0 0 1rem; padding: .8em 1em; background: #f4f7ef; border-radius: 10px; }
+.review-progress p { margin: 0; }
+.review-progress .note { margin-top: .5em; }
+.rv-bar { height: 8px; margin-top: .5em; background: #e3e8da; border-radius: 99px; overflow: hidden; }
+.rv-bar i { display: block; height: 100%; background: var(--vert); border-radius: 99px; }
 .star-pick { display: flex; gap: .2em; flex-direction: row; }
 .star-pick label { cursor: pointer; font-size: 2rem; color: #d9d2c4; line-height: 1; }
 .star-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
