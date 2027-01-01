@@ -672,38 +672,41 @@ const DOOR_ICONS = {
 };
 // from: the products whose lowest price the door shows; href or attr: where it leads
 const DOORS = FR ? [
-  { k: "exams", hue: 168, href: "#exams", t: "Examens", d: "DELF, DALF, TCF et TEF : des sujets d'entraînement au format officiel actuel, chronométrés comme le jour J.", free: "Une épreuve gratuite", from: (p) => p.kind === "exam" },
+  { main: true, k: "exams", hue: 168, href: "#exams", t: "Examens", d: "DELF, DALF, TCF et TEF : des sujets d'entraînement au format officiel actuel, chronométrés comme le jour J.", free: "Une épreuve gratuite", from: (p) => p.kind === "exam" },
   { k: "books", hue: 32, href: "livres/index.html", t: "Livres", d: "Des histoires entièrement en français, de A0 à B2. La première histoire de chaque livre est offerte.", free: "Histoire 1 offerte", from: (p) => p.kind === "book" && p.lang === "fr" },
-  { k: "live", hue: 38, href: "#live", t: "Cours en direct", d: "En tête-à-tête avec Olivier, en vidéo : préparer l'oral et l'écrit, ou progresser à votre rythme.", from: (p) => p.kind === "live" },
-  { k: "speaking", hue: 350, href: "prendre-la-parole/", t: "Prendre la parole", d: "Leçons, discours modèles et outils gratuits, puis des guides et une formation complète pour parler en public.", free: "Leçons gratuites", from: (p) => p.kind === "guide" || p.kind === "review" },
+  { main: true, k: "live", hue: 38, href: "#live", t: "Cours en direct", d: "En tête-à-tête avec Olivier, en vidéo : préparer l'oral et l'écrit, ou progresser à votre rythme.", from: (p) => p.kind === "live" },
+  { main: true, k: "speaking", hue: 350, href: "prendre-la-parole/", t: "Prendre la parole", d: "Leçons, discours modèles et outils gratuits, puis des guides et une formation complète pour parler en public.", free: "Leçons gratuites", from: (p) => p.kind === "guide" || p.kind === "review" },
   { k: "test", hue: 228, attr: "data-test", t: "Test de niveau", d: "Grammaire, puis écoute et lecture jusqu'au C2 : votre niveau en quelques minutes, sans compte.", free: "Gratuit" },
   { k: "teacher", hue: 272, href: "#author", t: "Votre professeur", d: "Qui est Olivier, depuis quand il enseigne et comment il prépare ses élèves aux examens." },
 ] : [
-  { k: "courses", hue: 210, href: "#levels", t: "Self-Study Courses", d: "From your first word to C2: step-by-step modules, grammar in plain English and audio in every module.", free: "Module 1 free", from: (p) => p.kind === "part" },
+  { main: true, k: "courses", hue: 210, href: "#levels", t: "Self-Study Courses", d: "From your first word to C2: step-by-step modules, grammar in plain English and audio in every module.", free: "Module 1 free", from: (p) => p.kind === "part" },
   { k: "textbooks", hue: 248, href: "#textbooks", t: "Textbooks", d: "Every course from A0 to C2 as a printable book: PDF + MP3, with an answer key that explains every answer.", from: (p) => p.kind === "manual" },
-  { k: "exams", hue: 168, href: "#exams", t: "Exams", d: "DELF, DALF, TCF and TEF practice tests in the current official format, timed like the real exam.", free: "Free listening paper", from: (p) => p.kind === "exam" },
+  { main: true, k: "exams", hue: 168, href: "#exams", t: "Exams", d: "DELF, DALF, TCF and TEF practice tests in the current official format, timed like the real exam.", free: "Free listening paper", from: (p) => p.kind === "exam" },
   { k: "books", hue: 32, href: "books/index.html", t: "Storybooks", d: "Stories to read in French, from A0 to B2. The first story of every book is free.", free: "Story 1 free", from: (p) => p.kind === "book" && p.lang !== "fr" },
   { k: "speaking", hue: 350, href: "public-speaking/", t: "Public speaking", d: "Guides and a complete course to speak in French at work, in your studies and at life's big moments.", from: (p) => p.kind === "guide" || p.kind === "review" },
-  { k: "live", hue: 38, href: "#live", t: "Live lessons", d: "One-to-one with Olivier, on video: for an exam, an interview, or steady progress at your pace.", from: (p) => p.kind === "live" },
+  { main: true, k: "live", hue: 38, href: "#live", t: "Live lessons", d: "One-to-one with Olivier, on video: for an exam, an interview, or steady progress at your pace.", from: (p) => p.kind === "live" },
 ];
 function renderDoors() {
   const box = $("#doors");
   if (!box) return;
   box.innerHTML = `<div class="block-head"><div><p class="eyebrow">${t("Everything on Pas à Pas", "Tout Pas à Pas")}</p>
       <h2 class="section-title">${t("Where would you like to start?", "Par où voulez-vous commencer ?")}</h2>
-      <p class="sub">${t("Six ways to learn French. Each card opens its section of the site.", "Chaque carte ouvre sa rubrique du site.")}</p></div></div>
-    <div class="doors">${DOORS.map((d) => {
+      <p class="sub">${t("Three ways to learn French, and more to go further. Each card opens its section of the site.", "Trois grandes portes, et de quoi aller plus loin. Chaque carte ouvre sa rubrique du site.")}</p></div></div>
+    <div class="doors">${DOORS.filter((d) => d.main).map(door).join("")}</div>
+    <p class="doors-more-head">${t("Also on Pas à Pas", "Aussi sur Pas à Pas")}</p>
+    <div class="doors doors-more">${DOORS.filter((d) => !d.main).map(door).join("")}</div>`;
+  function door(d) {
       const list = d.from ? PRODUCTS.filter((p) => d.from(p) && p.usd > 0) : [];
       const low = list.length ? list.reduce((a, b) => (b.usd < a.usd ? b : a)) : null;
       const go = d.attr ? `button type="button" ${d.attr}` : `a href="${d.href}"`;
-      return `<${go} class="door" style="--h:${d.hue}">
+      return `<${go} class="door${d.main ? "" : " door-mini"}" style="--h:${d.hue}">
         <span class="door-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${DOOR_ICONS[d.k]}</svg></span>
         ${d.free ? `<span class="door-free">${d.free}</span>` : ""}
         <b class="door-title">${d.t}</b>
         <span class="door-text">${d.d}</span>
         <span class="door-foot">${low ? `<span>${t("From", "À partir de")} <strong>${price(low)}</strong></span>` : "<span></span>"}<span class="door-go">${t("Open", "Ouvrir")} &rarr;</span></span>
       </${d.attr ? "button" : "a"}>`;
-    }).join("")}</div>`;
+  }
 }
 
 function renderMethod() {

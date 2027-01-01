@@ -1723,3 +1723,13 @@ body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 @media (max-width: 600px) { .tb-compare { font-size: .85rem; } .tb-compare th, .tb-compare td { padding: .55em .5em; } .tb-compare tbody th { width: 34%; } }
 .tb-compare th, .tb-compare td { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 960px) { .tb-tabs, .tb-tabs[role] { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doors:not(.doors-more) .door { padding: 1.6em; }
+.doors:not(.doors-more) .door-title { font-size: 1.4rem; }
+.doors-more-head { margin: 1.8rem 0 .7rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.door-mini { padding: 1em 1.1em; gap: .35em; box-shadow: none; border: 1px solid var(--ligne); }
+.door-mini .door-icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+.door-mini .door-icon svg { width: 1.2rem; height: 1.2rem; }
+.door-mini .door-title { font-size: 1.05rem; }
+.door-mini .door-text { font-size: .86rem; }
+.door-mini .door-free { top: 1em; right: 1em; font-size: .7rem; }
+.door-mini .door-foot { padding-top: .5em; font-size: .86rem; }
