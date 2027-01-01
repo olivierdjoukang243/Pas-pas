@@ -23,12 +23,16 @@
     NGN: { label: "₦ NGN", perUSD: 1550, whole: true }, GHS: { label: "₵ GHS", perUSD: 15.5 },
     KES: { label: "KSh KES", perUSD: 129, whole: true }, PHP: { label: "₱ PHP", perUSD: 57, whole: true },
     SGD: { label: "$ SGD", perUSD: 1.33 },
+    BRL: { label: "R$ BRL", perUSD: 5.5 }, ARS: { label: "$ ARS", perUSD: 1200, whole: true }, MXN: { label: "$ MXN", perUSD: 18 },
+    COP: { label: "$ COP", perUSD: 4100, whole: true }, PEN: { label: "S/ PEN", perUSD: 3.7 }, MYR: { label: "RM MYR", perUSD: 4.4 },
+    HKD: { label: "HK$ HKD", perUSD: 7.8 }, CNY: { label: "¥ CNY", perUSD: 7.2 }, DKK: { label: "kr DKK", perUSD: 6.9 },
   };
   const EURO = ["AT", "BE", "HR", "CY", "EE", "FI", "FR", "DE", "GR", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PT", "SK", "SI", "ES"];
   function currencyFor(code) {
     if (["CM", "GA", "GQ", "CG", "CF", "TD"].includes(code)) return "XAF";
     if (["CI", "SN", "BJ", "BF", "ML", "NE", "TG", "GW"].includes(code)) return "XOF";
-    const own = { NG: "NGN", GH: "GHS", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", IN: "INR", ZA: "ZAR", KE: "KES", PH: "PHP", SG: "SGD" }[code];
+    const own = { NG: "NGN", GH: "GHS", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", IN: "INR", ZA: "ZAR", KE: "KES", PH: "PHP", SG: "SGD",
+      BR: "BRL", AR: "ARS", MX: "MXN", CO: "COP", PE: "PEN", MY: "MYR", HK: "HKD", CN: "CNY", DK: "DKK" }[code];
     if (own) return own;
     if (EURO.includes(code)) return "EUR";
     return "USD";
@@ -45,7 +49,9 @@
     const zone = { "Africa/Douala": "CM", "Africa/Libreville": "GA", "Africa/Malabo": "GQ", "Africa/Brazzaville": "CG", "Africa/Bangui": "CF", "Africa/Ndjamena": "TD",
       "Africa/Abidjan": "CI", "Africa/Dakar": "SN", "Africa/Lome": "TG", "Africa/Porto-Novo": "BJ", "Africa/Bamako": "ML", "Africa/Ouagadougou": "BF", "Africa/Niamey": "NE",
       "Africa/Accra": "GH", "Europe/London": "GB", "Europe/Dublin": "IE", "Europe/Paris": "FR", "Africa/Johannesburg": "ZA", "Africa/Nairobi": "KE",
-      "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Manila": "PH", "Asia/Singapore": "SG", "Pacific/Auckland": "NZ" }[tz];
+      "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Manila": "PH", "Asia/Singapore": "SG", "Pacific/Auckland": "NZ",
+      "America/Sao_Paulo": "BR", "America/Argentina/Buenos_Aires": "AR", "America/Buenos_Aires": "AR", "America/Mexico_City": "MX", "America/Bogota": "CO",
+      "America/Lima": "PE", "Asia/Kuala_Lumpur": "MY", "Asia/Hong_Kong": "HK", "Asia/Shanghai": "CN", "Europe/Copenhagen": "DK" }[tz];
     if (zone) return { code: zone, currency: currencyFor(zone) };
     if (tz.startsWith("Africa/")) return { code: "", currency: "XAF" };
     if (tz.startsWith("Europe/")) return { code: "", currency: "EUR" };
@@ -59,7 +65,7 @@
   const NOM_CODE = (() => {
     try {
       const dn = new Intl.DisplayNames(["en"], { type: "region" }), m = {};
-      "CM GA GQ CG CF TD CI SN BJ BF ML NE TG GW NG GH GB CA AU NZ IN ZA KE PH SG US IE FR BE DE IT ES PT NL AT LU CH".split(" ").forEach((c) => { m[dn.of(c)] = c; });
+      "CM GA GQ CG CF TD CI SN BJ BF ML NE TG GW NG GH GB CA AU NZ IN ZA KE PH SG BR AR MX CO PE MY HK CN DK US IE FR BE DE IT ES PT NL AT LU CH".split(" ").forEach((c) => { m[dn.of(c)] = c; });
       return m;
     } catch { return {}; }
   })();
@@ -73,7 +79,7 @@
   const fmtUSD = (n) => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2));
   const fmtXAF = (n) => n.toLocaleString("en-US").replace(/,/g, " ") + " FCFA";
   const fmtMoney = (v, c) => { const d = CURRENCIES[c] && CURRENCIES[c].whole ? 0 : 2;
-    return v.toLocaleString(FR ? "fr-FR" : "en-US", { style: "currency", currency: c, currencyDisplay: ["CAD", "AUD", "NZD", "SGD"].includes(c) ? "symbol" : "narrowSymbol", minimumFractionDigits: d, maximumFractionDigits: d }); };
+    return v.toLocaleString(FR ? "fr-FR" : "en-US", { style: "currency", currency: c, currencyDisplay: ["CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "ARS", "COP"].includes(c) ? "symbol" : "narrowSymbol", minimumFractionDigits: d, maximumFractionDigits: d }); };
   const exact = () => st.currency === "USD" || st.currency === "XAF" || (st.currency === "XOF" && local());
   function montant(usd, xaf) {
     const c = st.currency;
