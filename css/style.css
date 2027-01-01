@@ -1708,3 +1708,28 @@ body .parole-table { min-width: 0; width: auto; max-width: 100%; }
 .lp-group > .lp-group-text { flex: 1; }
 .lp-group { margin-top: 1.5em; }
 @media (max-width: 560px) { .lp-group > .lp-group-text { flex: 1 1 calc(100% - 4.2rem); } }
+.next-steps-head { margin-top: 1.2em; font-weight: 600; color: var(--bleu, #1f2d6b); }
+.next-steps li > span:first-child { flex: 1 1 14em; }
+.next-steps small { display: inline-block; margin-top: .15em; }
+.next-steps small.ok { color: var(--vert); font-weight: 600; }
+.tb-compare { table-layout: fixed; min-width: 0; width: 100%; margin: 0 0 1.6rem; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; font-size: .93rem; }
+.tb-compare th, .tb-compare td { padding: .7em .9em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ligne); }
+.tb-compare tr:last-child th, .tb-compare tr:last-child td { border-bottom: 0; }
+.tb-compare thead th { background: var(--bleu); color: #fff; font-weight: 700; }
+.tb-compare tbody th { color: var(--bleu); font-weight: 600; width: 30%; }
+.tb-compare td.yes::before { content: "✓ "; color: var(--vert); font-weight: 700; }
+.tb-compare td.no { color: var(--gris); }
+.tb-compare td.no::before { content: "— "; }
+@media (max-width: 600px) { .tb-compare { font-size: .85rem; } .tb-compare th, .tb-compare td { padding: .55em .5em; } .tb-compare tbody th { width: 34%; } }
+.tb-compare th, .tb-compare td { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 960px) { .tb-tabs, .tb-tabs[role] { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doors:not(.doors-more) .door { padding: 1.6em; }
+.doors:not(.doors-more) .door-title { font-size: 1.4rem; }
+.doors-more-head { margin: 1.8rem 0 .7rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.door-mini { padding: 1em 1.1em; gap: .35em; box-shadow: none; border: 1px solid var(--ligne); }
+.door-mini .door-icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+.door-mini .door-icon svg { width: 1.2rem; height: 1.2rem; }
+.door-mini .door-title { font-size: 1.05rem; }
+.door-mini .door-text { font-size: .86rem; }
+.door-mini .door-free { top: 1em; right: 1em; font-size: .7rem; }
+.door-mini .door-foot { padding-top: .5em; font-size: .86rem; }
